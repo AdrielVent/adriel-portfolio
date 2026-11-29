@@ -10,12 +10,30 @@
       "date": "Spring 2026",
       "summary": "Forced-convection 15-fin Al 6061-T6 heat sink sized for a 50.8 × 50.8 mm, 100 W CPU in 25 °C ambient air (85 °C limit, 70 °C target). MATLAB resistance model predicts 69.85 °C (0.4485 °C/W) and Fusion 360 steady-state FEA predicts 69.775 °C max; cut mass 27.5% vs. 17-fin baseline (75.3 g to 54.6 g). Bench test pending.",
       "specs": [
-        { "label": "Material", "value": "Al 6061-T6" },
-        { "label": "Fins & spacing", "value": "15 fins · 2.557 mm gap" },
-        { "label": "Predicted temp", "value": "69.85 °C (MATLAB) / 69.775 °C max (Fusion 360)" },
-        { "label": "Mass", "value": "54.6 g (−27.5% vs. 75.3 g baseline)" },
-        { "label": "Format", "value": "STL (844 triangles)" },
-        { "label": "Status", "value": "Modeled & analyzed; bench validation pending" }
+        {
+          "label": "Material",
+          "value": "Al 6061-T6"
+        },
+        {
+          "label": "Fins & spacing",
+          "value": "15 fins · 2.557 mm gap"
+        },
+        {
+          "label": "Predicted temp",
+          "value": "69.85 °C (MATLAB) / 69.775 °C max (Fusion 360)"
+        },
+        {
+          "label": "Mass",
+          "value": "54.6 g (−27.5% vs. 75.3 g baseline)"
+        },
+        {
+          "label": "Format",
+          "value": "STL (844 triangles)"
+        },
+        {
+          "label": "Status",
+          "value": "Modeled & analyzed; bench validation pending"
+        }
       ],
       "caseStudyHref": "heat-sink.html",
       "sourceNote": "Coursework project (ENGG 114 Heat Transfer, Hofstra University). Analysis and simulation only; not bench-tested."
@@ -30,11 +48,26 @@
       "date": "June 2026",
       "summary": "Initial rapid-prototyped locking insert component for the multi-diameter O-ring cutting fixture. Explored toolless snap-pin retention across spool diameter settings.",
       "specs": [
-        { "label": "CAD tool", "value": "Autodesk Inventor" },
-        { "label": "Iteration", "value": "v1 early mechanism prototype" },
-        { "label": "Process", "value": "FDM 3D printing (2 mm clearance initial test)" },
-        { "label": "Format", "value": "glTF 2.0 (.glb)" },
-        { "label": "Status", "value": "Prototyped and iterated" }
+        {
+          "label": "CAD tool",
+          "value": "Autodesk Inventor"
+        },
+        {
+          "label": "Iteration",
+          "value": "v1 early mechanism prototype"
+        },
+        {
+          "label": "Process",
+          "value": "FDM 3D printing (2 mm clearance initial test)"
+        },
+        {
+          "label": "Format",
+          "value": "glTF 2.0 (.glb)"
+        },
+        {
+          "label": "Status",
+          "value": "Prototyped and iterated"
+        }
       ],
       "caseStudyHref": null,
       "sourceNote": "Stellant Systems co-op (June 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
@@ -49,11 +82,26 @@
       "date": "June 2026",
       "summary": "Second iteration of the gasket cutter featuring a dual-post linear guide mechanism to eliminate blade twisting during manual cut strokes.",
       "specs": [
-        { "label": "CAD tool", "value": "Autodesk Inventor" },
-        { "label": "Iteration", "value": "v2 linear guide mechanism" },
-        { "label": "Process", "value": "FDM 3D printing (±0.25 mm printer tolerance target)" },
-        { "label": "Format", "value": "glTF 2.0 (.glb)" },
-        { "label": "Status", "value": "Prototyped; evaluated by manufacturing" }
+        {
+          "label": "CAD tool",
+          "value": "Autodesk Inventor"
+        },
+        {
+          "label": "Iteration",
+          "value": "v2 linear guide mechanism"
+        },
+        {
+          "label": "Process",
+          "value": "FDM 3D printing (±0.25 mm printer tolerance target)"
+        },
+        {
+          "label": "Format",
+          "value": "glTF 2.0 (.glb)"
+        },
+        {
+          "label": "Status",
+          "value": "Prototyped; evaluated by manufacturing"
+        }
       ],
       "caseStudyHref": null,
       "sourceNote": "Stellant Systems co-op (June 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
@@ -65,14 +113,29 @@
       "category": "Fixture & Cutter Tooling",
       "file": "assets/models/gasket-compression-fixture.glb",
       "format": "glb",
-      "date": "July 2026",
+      "date": "Fixture & Cutter Tooling · July 2026",
       "summary": "Third iteration incorporating half-section alignment constraints, blade-block spring coil clearance, and positive clamping to maintain uniform gasket profile under compression.",
       "specs": [
-        { "label": "CAD tool", "value": "Autodesk Inventor" },
-        { "label": "Iteration", "value": "v3 constrained alignment & compression" },
-        { "label": "Standards", "value": "ASME Y14.5 GD&T" },
-        { "label": "Format", "value": "glTF 2.0 (.glb)" },
-        { "label": "Status", "value": "Design reviewed with lead engineer" }
+        {
+          "label": "CAD tool",
+          "value": "Autodesk Inventor"
+        },
+        {
+          "label": "Iteration",
+          "value": "v3 constrained alignment & compression"
+        },
+        {
+          "label": "Standards",
+          "value": "ASME Y14.5 GD&T"
+        },
+        {
+          "label": "Format",
+          "value": "glTF 2.0 (.glb)"
+        },
+        {
+          "label": "Status",
+          "value": "Design reviewed with lead engineer"
+        }
       ],
       "caseStudyHref": null,
       "sourceNote": "Stellant Systems co-op (July 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
@@ -87,11 +150,26 @@
       "date": "August 2026",
       "summary": "Production-ready multi-diameter O-ring cutting fixture assembly incorporating spring plungers, RSS tolerance stack-up analysis, and technician ergonomic feedback. Documented in an Engineering Change Notice (ECN) and released for shop-floor use.",
       "specs": [
-        { "label": "CAD & standards", "value": "Autodesk Inventor · ASME Y14.5 GD&T" },
-        { "label": "Analysis", "value": "RSS tolerance stack-up · 4 FDM iterations" },
-        { "label": "Mechanism", "value": "Spring-plunger positive locking" },
-        { "label": "Format", "value": "glTF 2.0 (.glb)" },
-        { "label": "Status", "value": "In shop-floor use (ECN documented)" }
+        {
+          "label": "CAD & standards",
+          "value": "Autodesk Inventor · ASME Y14.5 GD&T"
+        },
+        {
+          "label": "Analysis",
+          "value": "RSS tolerance stack-up · 4 FDM iterations"
+        },
+        {
+          "label": "Mechanism",
+          "value": "Spring-plunger positive locking"
+        },
+        {
+          "label": "Format",
+          "value": "glTF 2.0 (.glb)"
+        },
+        {
+          "label": "Status",
+          "value": "In shop-floor use (ECN documented)"
+        }
       ],
       "caseStudyHref": null,
       "sourceNote": "Stellant Systems co-op (August 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
@@ -106,11 +184,26 @@
       "date": "July 2026",
       "summary": "Compact test-holder fixture designed to validate silicone mixture ratios, degassing behavior, and curing shrinkage before committing to full production mold runs.",
       "specs": [
-        { "label": "CAD tool", "value": "Autodesk Inventor" },
-        { "label": "Iteration", "value": "v1 mixture & pour test" },
-        { "label": "Process", "value": "FDM 3D printing" },
-        { "label": "Format", "value": "glTF 2.0 (.glb)" },
-        { "label": "Status", "value": "Used for liquid silicone process verification" }
+        {
+          "label": "CAD tool",
+          "value": "Autodesk Inventor"
+        },
+        {
+          "label": "Iteration",
+          "value": "v1 mixture & pour test"
+        },
+        {
+          "label": "Process",
+          "value": "FDM 3D printing"
+        },
+        {
+          "label": "Format",
+          "value": "glTF 2.0 (.glb)"
+        },
+        {
+          "label": "Status",
+          "value": "Used for liquid silicone process verification"
+        }
       ],
       "caseStudyHref": null,
       "sourceNote": "Stellant Systems co-op (July 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
@@ -125,11 +218,26 @@
       "date": "July 2026",
       "summary": "Custom 3D-printed syringe dispensing tool engineered through three FDM iterations to hold and stabilize silicone cartridges for bubble-free, controlled injection into narrow mold cavities.",
       "specs": [
-        { "label": "CAD tool", "value": "Autodesk Inventor" },
-        { "label": "Iteration", "value": "v2 dispensing tool (3 revisions)" },
-        { "label": "Process", "value": "FDM 3D printing" },
-        { "label": "Format", "value": "glTF 2.0 (.glb)" },
-        { "label": "Status", "value": "Built and utilized in molding operations" }
+        {
+          "label": "CAD tool",
+          "value": "Autodesk Inventor"
+        },
+        {
+          "label": "Iteration",
+          "value": "v2 dispensing tool (3 revisions)"
+        },
+        {
+          "label": "Process",
+          "value": "FDM 3D printing"
+        },
+        {
+          "label": "Format",
+          "value": "glTF 2.0 (.glb)"
+        },
+        {
+          "label": "Status",
+          "value": "Built and utilized in molding operations"
+        }
       ],
       "caseStudyHref": null,
       "sourceNote": "Stellant Systems co-op (July 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
@@ -144,11 +252,26 @@
       "date": "August 2026",
       "summary": "Multi-part support holder assembly providing rigid vertical alignment for silicone dispensing tools during cure-stage mold filling.",
       "specs": [
-        { "label": "CAD tool", "value": "Autodesk Inventor" },
-        { "label": "Iteration", "value": "v3 multi-part assembly" },
-        { "label": "Process", "value": "FDM 3D printing" },
-        { "label": "Format", "value": "glTF 2.0 (.glb)" },
-        { "label": "Status", "value": "Built and utilized in molding operations" }
+        {
+          "label": "CAD tool",
+          "value": "Autodesk Inventor"
+        },
+        {
+          "label": "Iteration",
+          "value": "v3 multi-part assembly"
+        },
+        {
+          "label": "Process",
+          "value": "FDM 3D printing"
+        },
+        {
+          "label": "Format",
+          "value": "glTF 2.0 (.glb)"
+        },
+        {
+          "label": "Status",
+          "value": "Built and utilized in molding operations"
+        }
       ],
       "caseStudyHref": null,
       "sourceNote": "Stellant Systems co-op (August 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
@@ -163,10 +286,22 @@
       "date": "November 2026",
       "summary": "Precision two-part mold designed in Autodesk Inventor with ASME Y14.5 GD&T drawings to cast groove-matched silicone gaskets from degassed liquid silicone for an altitude-chamber vacuum leak-test rig.",
       "specs": [
-        { "label": "CAD & standards", "value": "Autodesk Inventor · ASME Y14.5 GD&T" },
-        { "label": "Material / Process", "value": "FDM printed mold · degassed liquid silicone" },
-        { "label": "Format", "value": "glTF 2.0 (.glb)" },
-        { "label": "Status", "value": "Mold printed & injected; leak test pending" }
+        {
+          "label": "CAD & standards",
+          "value": "Autodesk Inventor · ASME Y14.5 GD&T"
+        },
+        {
+          "label": "Material / Process",
+          "value": "FDM printed mold · degassed liquid silicone"
+        },
+        {
+          "label": "Format",
+          "value": "glTF 2.0 (.glb)"
+        },
+        {
+          "label": "Status",
+          "value": "Mold printed & injected; leak test pending"
+        }
       ],
       "caseStudyHref": null,
       "sourceNote": "Stellant Systems co-op (November 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
@@ -181,10 +316,22 @@
       "date": "November 2026",
       "summary": "Custom vacuum seal cover plate designed to interface with the altitude test chamber, featuring bolt clearances and tight groove tolerances to compress the molded silicone gasket uniformly.",
       "specs": [
-        { "label": "CAD tool", "value": "Autodesk Inventor" },
-        { "label": "Interface", "value": "Altitude vacuum chamber sealing interface" },
-        { "label": "Format", "value": "glTF 2.0 (.glb)" },
-        { "label": "Status", "value": "Machining drawings completed; leak test pending" }
+        {
+          "label": "CAD tool",
+          "value": "Autodesk Inventor"
+        },
+        {
+          "label": "Interface",
+          "value": "Altitude vacuum chamber sealing interface"
+        },
+        {
+          "label": "Format",
+          "value": "glTF 2.0 (.glb)"
+        },
+        {
+          "label": "Status",
+          "value": "Machining drawings completed; leak test pending"
+        }
       ],
       "caseStudyHref": null,
       "sourceNote": "Stellant Systems co-op (November 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
@@ -199,10 +346,22 @@
       "date": "November 2026",
       "summary": "Full vacuum-leak test fixture assembly (69 parts, 112 mates) modeling the hermetic unit enclosure, compression cover, and silicone seal under vacuum differential loading.",
       "specs": [
-        { "label": "CAD tool", "value": "Autodesk Inventor" },
-        { "label": "Complexity", "value": "69 parts · 112 mates" },
-        { "label": "Format", "value": "glTF 2.0 (.glb)" },
-        { "label": "Status", "value": "Full rig assembly completed; leak test pending" }
+        {
+          "label": "CAD tool",
+          "value": "Autodesk Inventor"
+        },
+        {
+          "label": "Complexity",
+          "value": "69 parts · 112 mates"
+        },
+        {
+          "label": "Format",
+          "value": "glTF 2.0 (.glb)"
+        },
+        {
+          "label": "Status",
+          "value": "Full rig assembly completed; leak test pending"
+        }
       ],
       "caseStudyHref": null,
       "sourceNote": "Stellant Systems co-op (November 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
@@ -217,10 +376,22 @@
       "date": "Fall 2026",
       "summary": "Combined Hofstra University ASME and SHPE emblem modeled and 3D printed for campus engineering events, recruitment drives, and student chapter outreach.",
       "specs": [
-        { "label": "CAD tool", "value": "Autodesk Inventor" },
-        { "label": "Organizations", "value": "ASME & SHPE, Hofstra University" },
-        { "label": "Format", "value": "glTF 2.0 (.glb)" },
-        { "label": "Status", "value": "3D printed and displayed at chapter events" }
+        {
+          "label": "CAD tool",
+          "value": "Autodesk Inventor"
+        },
+        {
+          "label": "Organizations",
+          "value": "ASME & SHPE, Hofstra University"
+        },
+        {
+          "label": "Format",
+          "value": "glTF 2.0 (.glb)"
+        },
+        {
+          "label": "Status",
+          "value": "3D printed and displayed at chapter events"
+        }
       ],
       "caseStudyHref": null,
       "sourceNote": "Hofstra ASME & SHPE student leadership outreach model (Fall 2026)."
