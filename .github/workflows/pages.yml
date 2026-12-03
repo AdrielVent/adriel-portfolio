@@ -1,10 +1,14 @@
 name: Deploy GitHub Pages
 
+# Release only after the owner has completed the publication review.
+# Never upload the complete repository (including unreviewed work assets).
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
+    inputs:
+      release_reviewed:
+        description: "Confirm employer/publication review and resume review are complete (type APPROVED)"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -16,23 +20,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && inputs.release_reviewed == 'APPROVED'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage reviewed public files only
+        run: |
+          set -eu
+          mkdir -p _site
+          for file in index.html assets/css/styles.css assets/js/portfolio-render.js assets/js/inline-editor.js admin/index.html admin/admin.js admin/admin.css assets/data/site.json assets/data/projects.json assets/data/experience.json assets/data/press.json assets/resume/Adriel_Ventura_Resume.pdf; do
+            test -f "$file"
+            mkdir -p "_site/$(dirname "$file")"
+            cp "$file" "_site/$file"
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
   deploy:
+    needs: build
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-
-      - name: Deploy to GitHub Pages
+      - name: Deploy reviewed artifact
         id: deployment
         uses: actions/deploy-pages@v4
