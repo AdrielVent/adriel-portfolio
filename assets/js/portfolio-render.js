@@ -25,10 +25,14 @@ function renderPortfolio(data,main,nav){
  if((experience.leadership||[]).length){const d=add(ex,"details",null,"recruiter-details");add(d,"summary","Engineering leadership");const ul=add(d,"ul");for(const r of sorted(experience.leadership)){const li=add(ul,"li");add(li,"strong",r.role+" · "+r.org);if(r.dates)add(li,"span"," — "+r.dates);for(const b of r.bullets||[])add(li,"p",b);}}
  if(o.skills?.length){const d=add(ex,"details",null,"recruiter-details");add(d,"summary","Technical skills");add(d,"p",o.skills.join(" · "));}
  const work=section(root,"work","Selected engineering projects");
- const galleryLine=add(work,"p",null,"gallery-link");link(galleryLine,"Browse interactive CAD models", "models.html","more");
- const f=projects.featured||{};const art=add(work,"article");add(art,"p",f.eyebrow,"meta");add(art,"h3",f.title);add(art,"p",f.summary);
- if(f.metrics?.length){const dl=add(art,"dl",null,"facts");for(const m of f.metrics){const d=add(dl,"div");add(d,"dt",m.label);add(d,"dd",m.value);}}
- if(f.href!=="#work")link(art,"Project details",f.href,"more");
+ const f=projects.featured||{};const art=add(work,"article",null,"feature engineering-feature");
+ if(f.image&&safeHref(f.image)){const figure=add(art,"figure",null,"feature-media");const img=add(figure,"img");img.src=safeHref(f.image);img.alt=f.imageAlt||"";img.decoding="async";img.loading="lazy";if(f.imageCaption)add(figure,"figcaption",f.imageCaption);}
+ else art.className+=" feature--text";
+ const details=add(art,"div",null,"feature-content");add(details,"p",f.eyebrow,"meta");add(details,"h3",f.title);add(details,"p",f.summary);
+ if(f.metrics?.length){const dl=add(details,"dl",null,"facts feature-metrics");for(const m of f.metrics){const d=add(dl,"div");add(d,"dt",m.label);add(d,"dd",m.value);}}
+ const projectLinks=add(details,"ul",null,"project-links");if(f.href&&f.href!=="#work")link(add(projectLinks,"li"),"Read the engineering case study",f.href,"more");
+ link(add(projectLinks,"li"),"Browse interactive CAD models","models.html","more");
+ add(work,"h3","Additional projects","subhead");
  const ul=add(work,"ul",null,"work-list");
  for(const p of sorted(projects.projects)){const li=add(ul,"li");const head=add(li,"div");add(head,"h3",p.title);add(head,"p",[p.context,p.dates].filter(Boolean).join(" · "),"meta");const b=add(li,"div",null,"body");add(b,"p",p.summary);if(p.tags?.length)add(b,"p",p.tags.join(" · "),"meta");if(p.image&&safeHref(p.image)){const img=add(b,"img");img.src=safeHref(p.image);img.alt=p.imageAlt||"";img.loading="lazy";}if(p.href)link(b,"Project details",p.href,"more");}
  {const sec=section(root,"press","Press and writing");const ul=add(sec,"ul",null,"press");for(const p of sorted(press.items)){const li=add(ul,"li");const h=add(li,"h3");if(!link(h,p.title,p.href))h.textContent=p.title;add(li,"p",[p.org,p.date].filter(Boolean).join(" · "),"meta");add(li,"p",p.summary);}}

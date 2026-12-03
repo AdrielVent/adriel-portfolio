@@ -95,3 +95,7 @@ Earlier references (bchiang7/v4, MIT MechE Communication Lab guide, BU ENG portf
 Use the existing CAD viewer and actual model geometry, not decorative graphics. Rotation is off by default; separate controls select models. The source library stays editable; the release script emits only individually selected non-employer model records and their assets. The two initial selections are identified as coursework and student-club work in existing repository metadata. This is not a legal clearance determination.
 
 Design references: [MIT MechE portfolio guide](https://mitcommlab.mit.edu/meche/commkit/portfolio/), [NN/g minimalist design](https://www.nngroup.com/articles/aesthetic-minimalist-design/), [three.js GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html).
+
+## Recruiter-facing evidence (December 2026)
+
+Restore the existing academic heat-sink case study and its six referenced coursework figures; the homepage featured image, caption, summary, metrics and link are managed in the project editor. Keep prediction separate from experiment. The case study links to the existing gallery; unreviewed downloadable reports and extra CAD files are not in the release. Collapse design credits rather than letting them compete with the work. References: MIT [MechE portfolio](https://mitcommlab.mit.edu/meche/commkit/portfolio/) and [AeroAstro portfolio](https://mitcommlab.mit.edu/aeroastro/commkit/portfolios/).

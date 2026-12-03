@@ -11,7 +11,7 @@ models:{models:["alpha","beta"].map((id,i)=>({id,order:i+1,title:"Example "+id,c
 experience:{experience:[{id:"exp",order:1,org:"Example company",role:"Student",location:"Example City",dates:"2026",bullets:["Engineering work."]}],leadership:[{id:"lead",order:1,org:"Example club",role:"Member",dates:"2026",bullets:[]}],education:{school:"Example University",degree:"Engineering",expected:"2027",honors:["Example honor"]}},
 press:{items:[{id:"article",order:1,date:"2026",title:"Example article",org:"Example news",summary:"Student story.",href:""}]}
 };
-const allowed=new Set(["index.html","models.html","admin/index.html","admin/admin.js","admin/admin.css","assets/css/styles.css","assets/css/models.css","assets/js/portfolio-render.js","assets/js/inline-editor.js","assets/js/models.js","assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js"]);
+const allowed=new Set(["index.html","models.html","heat-sink.html","assets/js/main.js","admin/index.html","admin/admin.js","admin/admin.css","assets/css/styles.css","assets/css/models.css","assets/js/portfolio-render.js","assets/js/inline-editor.js","assets/js/models.js","assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js"]);
 fixture.models.models[0].publicationApproved=true;
 const syntheticStl="solid example\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid example\n";
 const server=createServer((req,res)=>{
@@ -45,6 +45,10 @@ try{
      assert.ok(await page.locator("#btn-next").isDisabled());
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
      assert.equal(await page.getByRole("button",{name:/Model 2:/}).count(),0);
+     await page.goto(url+"/heat-sink.html");
+     await page.getByRole("heading",{name:/Heat sink for a 100/}).waitFor();
+     assert.ok(await page.getByRole("heading",{name:"Results and limitations",exact:true}).isVisible());
+     assert.ok(await page.getByRole("link",{name:"Inspect the CAD model in 3D"}).isVisible());
      await page.goto(url+"/admin/?mock=1");
      await page.getByText("Mock Local Session: example").waitFor();
      assert.ok(await page.locator("#btn-quick-commit").isDisabled());

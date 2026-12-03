@@ -3,23 +3,30 @@
     "id": "dfma-heatsink",
     "title": "100 W CPU heat sink design study",
     "eyebrow": "Hofstra coursework · Heat transfer",
-    "summary": "Developed a thermal resistance model in MATLAB and evaluated a finned heat sink with CAD and thermal simulation. The 69.85 °C result was a prediction, not experimental validation.",
+    "summary": "Designed a forced-convection heat sink for a 100 W CPU. Compared fin configurations using a MATLAB thermal-resistance model and Fusion 360 simulation. The selected 15-fin concept predicts 69.85 °C without contact resistance; it has not been built or bench tested.",
     "metrics": [
       {
-        "label": "Design load",
+        "label": "Design heat load",
         "value": "100 W"
       },
       {
-        "label": "Predicted temperature",
+        "label": "Chip temperature limit",
+        "value": "85 °C"
+      },
+      {
+        "label": "MATLAB prediction",
         "value": "69.85 °C"
       },
       {
-        "label": "Validation",
-        "value": "Simulation only; not bench tested"
+        "label": "Estimated thermal resistance",
+        "value": "0.4485 °C/W"
       }
     ],
-    "href": "#work",
-    "modelId": ""
+    "href": "heat-sink.html",
+    "modelId": "dfma-heatsink",
+    "image": "assets/projects/heat-sink-render-top.png",
+    "imageAlt": "CAD render of the 15-fin aluminum heat sink assembly",
+    "imageCaption": "15-fin heat sink assembly · Hofstra ENGG 114 coursework"
   },
   "projects": [
     {

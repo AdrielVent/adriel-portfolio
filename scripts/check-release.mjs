@@ -7,7 +7,14 @@ export const releaseFiles=[
   "admin/index.html","admin/admin.js","admin/admin.css","assets/data/site.json","assets/data/projects.json",
   "assets/data/experience.json","assets/data/press.json","assets/resume/Adriel_Ventura_Resume.pdf",
   "models.html","assets/css/models.css","assets/js/models.js",
-  "assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js"
+  "assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js",
+  "heat-sink.html","assets/js/main.js",
+  "assets/projects/heat-sink-render-top.png",
+  "assets/projects/heat-sink-matlab-resistance-mass.png",
+  "assets/projects/heat-sink-convection-sensitivity.png",
+  "assets/projects/heat-sink-fusion-15fin-result.png",
+  "assets/projects/heat-sink-fusion-17fin-result.png",
+  "assets/projects/heat-sink-drawing-15fin.png"
 ];
 const errors=[];
 let publicModels=[];
@@ -44,10 +51,10 @@ function link(value,label){
   const [path,hash]=raw.replace(/^\.\//,"").split("#");
   if(!path){if(!["experience","work","press","contact","main"].includes(hash))errors.push(label+": unknown section.");return;}
   if(!releaseFiles.includes(path))errors.push(label+": file is not approved for this release manifest.");
-  if(hash&&path!=="index.html")errors.push(label+": unexpected local fragment.");
+  if(hash&&path!=="index.html"&&path!=="heat-sink.html")errors.push(label+": unexpected local fragment.");
 }
 if(data.site){link(data.site.resume?.pdf,"Resume");for(const [i,n] of (data.site.nav||[]).entries())link(n.href,"Navigation "+i);for(const [i,c] of (data.site.contacts||[]).entries())link(c.href,"Contact "+i);}
-if(data.projects){link(data.projects.featured?.href,"Featured project");for(const [i,p] of (data.projects.projects||[]).entries()){link(p.href,"Project "+i);link(p.image,"Project image "+i);}}
+if(data.projects){link(data.projects.featured?.href,"Featured project");link(data.projects.featured?.image,"Featured image");for(const [i,p] of (data.projects.projects||[]).entries()){link(p.href,"Project "+i);link(p.image,"Project image "+i);}}
 if(data.press)for(const [i,p] of (data.press.items||[]).entries())link(p.href,"Press "+i);
 if(errors.length){console.error(errors.join("\n"));process.exitCode=1;}
 else{

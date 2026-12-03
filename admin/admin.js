@@ -761,6 +761,9 @@ export function validateSchema(kind, data) {
           errors.push({ path: `projects.featured.${f}`, message: `${f} must be a non-empty string.` });
         }
       }
+      if (!isSafeUrl(data.featured.image, {allowEmpty:true})) errors.push({path:"projects.featured.image",message:"Featured image must be a safe URL."});
+      if (isNonEmptyString(data.featured.image) && !isNonEmptyString(data.featured.imageAlt)) errors.push({path:"projects.featured.imageAlt",message:"Featured image requires descriptive alt text."});
+      if (data.featured.imageCaption!==undefined && typeof data.featured.imageCaption!=="string") errors.push({path:"projects.featured.imageCaption",message:"Caption must be text."});
       if (!Array.isArray(data.featured.metrics)) {
         errors.push({ path: "projects.featured.metrics", message: "metrics must be an array." });
       }
@@ -1528,6 +1531,9 @@ async function initAdminApp() {
         makeField("Eyebrow", makeInput(f.eyebrow, (v) => (f.eyebrow = v))),
         makeField("Title", makeInput(f.title, (v) => (f.title = v)), true),
         makeField("Case Study Link (href)", makeInput(f.href, (v) => (f.href = v))),
+        makeField("Featured image path", makeInput(f.image, (v) => (f.image = v)), true),
+        makeField("Featured image alt text", makeInput(f.imageAlt, (v) => (f.imageAlt = v)), true),
+        makeField("Featured image caption", makeInput(f.imageCaption, (v) => (f.imageCaption = v)), true),
         makeField("Linked Model ID (modelId)", makeInput(f.modelId, (v) => (f.modelId = v))),
         makeField("Summary", makeTextarea(f.summary, (v) => (f.summary = v)), true),
       ]),
