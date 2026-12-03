@@ -11,11 +11,14 @@ models:{models:["alpha","beta"].map((id,i)=>({id,order:i+1,title:"Example "+id,c
 experience:{experience:[{id:"exp",order:1,org:"Example company",role:"Student",location:"Example City",dates:"2026",bullets:["Engineering work."]}],leadership:[{id:"lead",order:1,org:"Example club",role:"Member",dates:"2026",bullets:[]}],education:{school:"Example University",degree:"Engineering",expected:"2027",honors:["Example honor"]}},
 press:{items:[{id:"article",order:1,date:"2026",title:"Example article",org:"Example news",summary:"Student story.",href:""}]}
 };
-const allowed=new Set(["index.html","admin/index.html","admin/admin.js","admin/admin.css","assets/css/styles.css","assets/js/portfolio-render.js","assets/js/inline-editor.js"]);
+const allowed=new Set(["index.html","models.html","admin/index.html","admin/admin.js","admin/admin.css","assets/css/styles.css","assets/css/models.css","assets/js/portfolio-render.js","assets/js/inline-editor.js","assets/js/models.js","assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js"]);
+fixture.models.models[0].publicationApproved=true;
+const syntheticStl="solid example\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid example\n";
 const server=createServer((req,res)=>{
  const pathname=new URL(req.url,"http://localhost").pathname;
  const match=pathname.match(/^\/assets\/data\/(\w+)\.json$/);
  if(match&&fixture[match[1]]){res.writeHead(200,{"Content-Type":"application/json"});return res.end(JSON.stringify(fixture[match[1]]));}
+ if(pathname==="/assets/models/alpha.stl"){res.writeHead(200,{"Content-Type":"model/stl"});return res.end(syntheticStl);}
  const path=pathname==="/"?"index.html":pathname==="/admin/"?"admin/index.html":pathname.slice(1);
  if(!allowed.has(path)){res.writeHead(404);return res.end("Not found");}
  const type=path.endsWith(".js")?"text/javascript":path.endsWith(".css")?"text/css":"text/html";
@@ -36,6 +39,12 @@ try{
      for(const id of ["experience","work","press","contact"])assert.equal(await page.locator("#"+id).count(),1);
      assert.ok(await page.getByRole("link",{name:"View resume (PDF)"}).isVisible());
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     await page.getByRole("link",{name:"Browse interactive CAD models"}).click();
+     await page.getByRole("heading",{name:"Example alpha",exact:true}).waitFor();
+     assert.equal(await page.locator("#models-dial button").count(),1);
+     assert.ok(await page.locator("#btn-next").isDisabled());
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     assert.equal(await page.getByRole("button",{name:/Model 2:/}).count(),0);
      await page.goto(url+"/admin/?mock=1");
      await page.getByText("Mock Local Session: example").waitFor();
      assert.ok(await page.locator("#btn-quick-commit").isDisabled());

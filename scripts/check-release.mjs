@@ -16,7 +16,7 @@ try {
   publicModels=(source.models||[]).filter(m=>m.publicationApproved===true);
   for(const [i,m] of publicModels.entries()){
     if(/mona|itar|export.control|proprietary|stellant|co-op|employer/i.test([m.id,m.title,m.sourceNote].join(" "))) {errors.push("Model "+i+": restricted or employer-origin record cannot be released.");continue;}
-    if(!/^assets\/models\/[a-z0-9][a-z0-9_-]*\\.(stl|glb)$/i.test(m.file||"") || !["stl","glb"].includes(m.format) || !m.file.toLowerCase().endsWith("."+m.format)) {errors.push("Model "+i+": unsupported asset path or format.");continue;}
+    if(!/^assets\/models\/[a-z0-9][a-z0-9_-]*\.(stl|glb)$/i.test(m.file||"") || !["stl","glb"].includes(m.format) || !m.file.toLowerCase().endsWith("."+m.format)) {errors.push("Model "+i+": unsupported asset path or format.");continue;}
     if(!releaseFiles.includes(m.file))releaseFiles.push(m.file);
     const {caseStudyHref,...safe}=m;publicModels[i]=safe;
   }

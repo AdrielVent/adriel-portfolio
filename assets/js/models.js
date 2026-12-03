@@ -78,7 +78,7 @@ async function init() {
   if (btnPrev) btnPrev.disabled = models.length<2;
   if (btnNext) btnNext.disabled = models.length<2;
   try { initRenderer(); }
-  catch { if(statusEl)statusEl.textContent="Interactive 3D is unavailable on this device. Model information remains accessible."; }
+  catch { renderer=null; if(statusEl)statusEl.textContent="Interactive 3D is unavailable on this device. Model information remains accessible."; if(btnPause)btnPause.disabled=true; if(btnReset)btnReset.disabled=true; }
   bindEvents();
   await loadModel(0);
 }
@@ -98,7 +98,7 @@ function buildDial() {
 
     const labelSpan = document.createElement("span");
     // Short label: first two words of title
-    labelSpan.textContent = m.title.split(" ").slice(0, 2).join(" ");
+    labelSpan.textContent = m.title;
 
     btn.appendChild(numSpan);
     btn.appendChild(labelSpan);
