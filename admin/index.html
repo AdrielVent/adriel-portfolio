@@ -12,7 +12,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../assets/css/styles.css" />
-    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="admin.css?v=layout-20261203" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -35,8 +35,7 @@
       <section class="admin-head" aria-labelledby="admin-title">
         <h1 id="admin-title">Portfolio Admin</h1>
         <p class="lede">
-          Owner-only editor for structured portfolio data and sanitized 3D models. Every change is validated against
-          schema and data-boundary rules before serial commits to GitHub.
+          Manage your portfolio in one workspace. Select a section, edit one entry at a time, then review and commit changes.
         </p>
       </section>
 
@@ -63,10 +62,10 @@
         <div class="admin-tabs" role="tablist" id="admin-tablist">
           <button class="button admin-tab" type="button" role="tab" id="tab-projects" aria-selected="true" aria-controls="editor-mount" data-tab="projects">Projects</button>
           <button class="button admin-tab" type="button" role="tab" id="tab-models" aria-selected="false" aria-controls="editor-mount" data-tab="models">3D Models</button>
-          <button class="button admin-tab" type="button" role="tab" id="tab-experience" aria-selected="false" aria-controls="editor-mount" data-tab="experience">Experience</button>
-          <button class="button admin-tab" type="button" role="tab" id="tab-press" aria-selected="false" aria-controls="editor-mount" data-tab="press">Press</button>
-          <button class="button admin-tab" type="button" role="tab" id="tab-site" aria-selected="false" aria-controls="editor-mount" data-tab="site">Site &amp; Links</button>
-          <button class="button admin-tab" type="button" role="tab" id="tab-commit" aria-selected="false" aria-controls="editor-mount" data-tab="commit">Review Queue (0)</button>
+          <button class="button admin-tab" type="button" role="tab" id="tab-experience" aria-selected="false" aria-controls="editor-mount" data-tab="experience">Experience &amp; Leadership</button>
+          <button class="button admin-tab" type="button" role="tab" id="tab-press" aria-selected="false" aria-controls="editor-mount" data-tab="press">Press &amp; Articles</button>
+          <button class="button admin-tab" type="button" role="tab" id="tab-site" aria-selected="false" aria-controls="editor-mount" data-tab="site">Profile &amp; Links</button>
+          <button class="button admin-tab" type="button" role="tab" id="tab-commit" aria-selected="false" aria-controls="editor-mount" data-tab="commit">Review &amp; publish (0)</button>
         </div>
         <div class="admin-bar-actions">
           <span id="quick-commit-status" class="meta" aria-live="polite"></span>
@@ -83,6 +82,6 @@
       </div>
     </footer>
 
-    <script type="module" src="admin.js"></script>
+    <script type="module" src="admin.js?v=layout-20261203"></script>
   </body>
 </html>
