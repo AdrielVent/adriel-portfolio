@@ -1,4 +1,4 @@
-import {readFileSync,existsSync,statSync,cpSync,mkdirSync} from "node:fs";
+import {readFileSync,existsSync,lstatSync,cpSync,mkdirSync,rmSync} from "node:fs";
 import {resolve,dirname} from "node:path";
 import {validateSchema,lintPortfolioPayload} from "../admin/admin.js";
 const root=resolve(import.meta.dirname,"..");
@@ -8,7 +8,7 @@ export const releaseFiles=[
   "assets/data/experience.json","assets/data/press.json","assets/resume/Adriel_Ventura_Resume.pdf"
 ];
 const errors=[];
-for(const path of releaseFiles)if(!existsSync(resolve(root,path))||!statSync(resolve(root,path)).isFile())errors.push("Required release file missing: "+path);
+for(const path of releaseFiles)if(!existsSync(resolve(root,path))||!lstatSync(resolve(root,path)).isFile())errors.push("Required release file missing: "+path);
 const data={};
 for(const kind of ["site","projects","experience","press"]){
   try{
@@ -39,6 +39,7 @@ else{
   console.log("Release validation passed: "+releaseFiles.length+" explicitly listed files, 4 public datasets and local links.");
   if(process.argv.includes("--stage")){
     const out=resolve(root,"_site");
+    rmSync(out,{recursive:true,force:true});
     mkdirSync(out,{recursive:true});
     for(const path of releaseFiles){const target=resolve(out,path);mkdirSync(dirname(target),{recursive:true});cpSync(resolve(root,path),target);}
     console.log("Staged reviewed file list; no model assets included.");

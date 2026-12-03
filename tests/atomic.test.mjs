@@ -7,7 +7,8 @@ function mock({stale=false,fail="",existingModel=false}={}){
  const api=async(method,path,body)=>{
    calls.push({method,path,body});
    if(path===fail)throw Error("simulated failure");
-   if(path==="/git/refs/heads/main")return {object:{sha:method==="PATCH"?"new":stale?"other":"old"}};
+   if(method==="GET"&&path==="/git/ref/heads/main")return {object:{sha:stale?"other":"old"}};
+   if(method==="PATCH"&&path==="/git/refs/heads/main")return {object:{sha:"new"}};
    if(path==="/git/commits/old")return {tree:{sha:"old-tree"}};
    if(path==="/git/trees/old-tree?recursive=1")return {tree:[{path:edit.path,type:"blob",mode:"100644"},...(existingModel?[{path:"assets/models/example.stl",type:"blob",mode:"100644"}]:[])]};
    if(path==="/git/blobs")return {sha:"new-blob"};

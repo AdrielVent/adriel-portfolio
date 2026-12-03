@@ -914,7 +914,7 @@ export async function commitAtomically(ops, api, branch, expectedHead, message, 
   if (!ops.length) return {head:expectedHead,trace:[]};
   if (!expectedHead) throw new Error("No authenticated source revision; sign in again.");
   const refPath = "/git/refs/heads/" + branch.split("/").map(encodeURIComponent).join("/");
-  const latest = await api("GET",refPath);
+  const latest = await api("GET",refPath.replace("/git/refs/","/git/ref/"));
   if (latest.object?.sha !== expectedHead) throw new Error("Repository changed externally. Download a snapshot before reloading.");
   const parent = await api("GET","/git/commits/"+expectedHead);
   if (!parent.tree?.sha) throw new Error("Missing source tree.");
@@ -2656,7 +2656,7 @@ async function initAdminApp() {
       if (!state.isMockMode) {
         const headers = {Authorization: `Bearer ${token}`,Accept:"application/vnd.github+json"};
         try {
-          const branchRef=await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/refs/heads/${(oauth.branch||"main").split("/").map(encodeURIComponent).join("/")}`,{headers,cache:"no-store"});
+          const branchRef=await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/ref/heads/${(oauth.branch||"main").split("/").map(encodeURIComponent).join("/")}`,{headers,cache:"no-store"});
           if(!branchRef.ok)throw new Error("Cannot read current branch.");
           const sourceHead=(await branchRef.json()).object?.sha;
           if(!sourceHead)throw new Error("Missing source revision.");
