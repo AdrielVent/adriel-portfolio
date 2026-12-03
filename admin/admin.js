@@ -1135,8 +1135,28 @@ async function initAdminApp() {
           !(kind === "models" && (state.stagedFiles.size || state.deletedFiles.size))) continue;
       const s = validateSchema(kind, state.current[kind]);
       if (!s.valid) schemaErrors.push(...s.errors);
-      const l = lintPortfolioPayload(kind, state.current[kind]);
-      if (!l.ok) lintErrors.push(...l.errors);
+      // Removing a model or changing its display order must not require editing
+      // unrelated legacy records. Every new or substantively modified model is
+      // still inspected, and the release workflow excludes models by default.
+      if (kind === "models") {
+        const prior = new Map((state.original.models?.models || []).map(m => [m.id,m]));
+        const comparable = m => { const {order,...rest} = m; return JSON.stringify(rest); };
+        (state.current.models?.models || []).forEach((m,i) => {
+          const old = prior.get(m.id);
+          if (!old || comparable(old) !== comparable(m)) {
+            const result = lintPortfolioPayload("models",{models:[m]});
+            lintErrors.push(...result.errors.map(e => ({...e,path:e.path.replace("models.models[0]","models.models["+i+"]")})));
+          }
+        });
+        for (const path of state.deletedFiles) {
+          if ((state.current.models?.models || []).some(m=>m.file===path)) {
+            schemaErrors.push({path:"models",message:"Cannot delete an asset still referenced by a model entry."});
+          }
+        }
+      } else {
+        const l = lintPortfolioPayload(kind, state.current[kind]);
+        if (!l.ok) lintErrors.push(...l.errors);
+      }
     }
     const msgLint = lintCommitMessage(state.commitMessage);
     if (!msgLint.ok) lintErrors.push(...msgLint.errors);
@@ -1705,6 +1725,7 @@ async function initAdminApp() {
     ]);
     uploadPanel.open = Boolean(state.lastUploadReport || state.stagedFiles.size);
     mount.append(uploadPanel);
+    mount.append(el("p",{className:"meta",textContent:"Model edits affect repository source only. Models are excluded from the current public release manifest. Unchanged legacy model warnings do not block removal; new or changed records must pass validation."}));
     if (!data.models.length) mount.append(el("p", { className: "meta", textContent: "No model entries. Add a new entry only for material authorized for public release." }));
 
     data.models.forEach((model, idx) => {
