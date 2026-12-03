@@ -6,7 +6,7 @@ Format after [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-
 
 ## Direction
 
-An editorial engineering portfolio: it should read like a well-set technical report, not a product landing page. Warm paper, near-black text, one muted ink-blue accent. Hierarchy comes from type size, spacing and thin rules. Real CAD renders, plots and drawings provide the visual identity; there is no decorative graphics layer.
+An editorial engineering portfolio: it should read like a well-set technical report, not a product landing page. Solid white, near-black text, one muted ink-blue accent. Hierarchy comes from type size, spacing and thin rules. Real CAD renders, plots and drawings provide the visual identity; there is no decorative graphics layer.
 
 One light theme only. The only dark surface is the `--plate` behind the transparent CAD render, so the light-grey part stays visible.
 
@@ -14,18 +14,18 @@ One light theme only. The only dark surface is the `--plate` behind the transpar
 
 | Token | Value | Use |
 |---|---|---|
-| `--paper` | `#f7f4ee` | Page background |
-| `--paper-2` | `#efebe3` | Selected table row, equation blocks |
+| `--paper` | `#ffffff` | Page background |
+| `--paper-2` | `#f2f5f8` | Selected table row, equation blocks |
 | `--plate` | `#2b2a27` | Backdrop for the transparent heat sink render and 3D viewer only |
 | `--ink` | `#1c1b19` | Headings, strong text, section rules |
 | `--ink-2` | `#45423c` | Body text |
-| `--muted` | `#625e55` | Captions, metadata, dates |
-| `--rule` | `#d8d2c6` | Hairlines between rows |
-| `--rule-strong` | `#b9b2a4` | Boxes around notes, path steps, files list |
+| `--muted` | `#52606d` | Captions, metadata, dates |
+| `--rule` | `#d9e0e7` | Hairlines between rows |
+| `--rule-strong` | `#b8c3cf` | Boxes around notes, path steps, files list |
 | `--accent` | `#2d4a6b` | Links, "assumed" values |
 | `--accent-hover` | `#1b3350` | Link hover |
 
-All text pairs pass WCAG AA (4.5:1) on `--paper`; checked with an automated contrast scan at four widths (Oct 2026).
+Text token contrast on the solid white background was checked against WCAG AA (4.5:1) in Dec 2026.
 
 ## Type
 
@@ -48,10 +48,10 @@ Each kind of content has its own shape. There are no repeated rounded cards.
 | Content | Pattern |
 |---|---|
 | Header | Name (home link) left, four text links right. Wraps to two short lines on phones; 44px tap targets |
-| Intro | h1 name, one plain paragraph, three links. No hero image |
+| Intro | Name wordmark, concise tagline, one paragraph, availability, direct resume/email/LinkedIn actions. No hero image |
 | Featured project | Two columns: render on the plate (7fr) and a definition list of objective / contribution / result (5fr) |
 | Other projects | Ruled rows: title and context on the left (15rem), problem / contribution / status on the right |
-| Experience | Ordered list of ruled rows: dates and location in a left column (13rem), role, organization and bullets on the right |
+| Experience | Compact ordered list of ruled rows near the top of the homepage; role and one short description. Skills and honors are expandable. |
 | Tools | Ruled table linking each tool to the place it was used. On phones each tool becomes a stacked block |
 | Contact | Short About paragraph next to a labelled list of links |
 | Case study | Title and lede, render plus a facts box, an in-page contents list, then numbered chapters in a fixed order (problem, role, approach, decisions, analysis, simulation/testing, results/limitations, next) |
@@ -71,7 +71,7 @@ Breakpoints: 860px (two columns collapse to one; the render is capped at 26rem t
 
 ## Not used
 
-Boxed or filled buttons, blueprint grids, crosshairs, HUD graphics, neon, gradients, glows, glassmorphism, giant hero sections, skill percentages, counters, badge walls, typewriter text, scroll hijacking, custom cursors, decorative animation (including typing effects; the typewriter feel comes from type only), stock or AI imagery, a dark-mode toggle.
+Filled buttons outside the primary homepage resume action, blueprint grids, crosshairs, HUD graphics, neon, gradients, glows, glassmorphism, giant hero sections, skill percentages, counters, badge walls, typewriter text, scroll hijacking, custom cursors, decorative animation (including typing effects; the typewriter feel comes from type only), stock or AI imagery, a dark-mode toggle.
 
 ## References
 
