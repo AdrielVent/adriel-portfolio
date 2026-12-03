@@ -1,0 +1,43 @@
+/* Public homepage: render the same JSON files edited in /admin/. No HTML injection. */
+(function(){
+"use strict";
+function safeHref(v){if(typeof v!=="string")return "";const s=v.trim();if(/^#[A-Za-z0-9_-]+$/.test(s))return s;if(/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(s))return s;if(/^https:\/\//i.test(s)){try{const u=new URL(s);return u.protocol==="https:"&&!u.username&&!u.password?s:"";}catch{return "";}}return /^(?:assets\/[a-zA-Z0-9_./-]+|[a-z0-9_-]+\.html(?:#[a-zA-Z0-9_-]+)?)$/.test(s)&&!s.includes("..")?s:"";}
+function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined&&text!==null)e.textContent=String(text);if(cls)e.className=cls;return e;}
+function add(parent,tag,text,cls){const e=node(tag,text,cls);parent.append(e);return e;}
+function link(parent,label,href,cls){const s=safeHref(href);if(!s||!label)return;const a=add(parent,"a",label,cls);a.href=s;return a;}
+function list(parent,items,cls){const ul=add(parent,"ul",null,cls);for(const item of items||[])if(item)add(ul,"li",item);return ul;}
+function section(parent,id,title){const s=add(parent,"section",null,"section wrap");s.id=id;const h=add(s,"div",null,"section-head");add(h,"h2",title);return s;}
+function sorted(items){return [...(items||[])].sort((a,b)=>(a.order||0)-(b.order||0));}
+function renderPortfolio(data,main,nav){
+ const {site,projects,experience,press}=data;
+ const o=site.owner||{},ed=experience.education||{};
+ const root=node("div");
+ const intro=add(root,"section",null,"intro wrap recruiter-intro");
+ add(intro,"p",o.headline,"intro-eyebrow");add(intro,"h1",o.name);add(intro,"p",o.tagline,"intro-tagline");add(intro,"p",o.bio,"lede");add(intro,"p",o.availability,"intro-availability");
+ const actions=add(intro,"ul",null,"recruiter-actions");const resume=safeHref(site.resume?.pdf);
+ if(resume)link(add(actions,"li"),"View resume (PDF)",resume,"recruiter-action recruiter-action--primary");
+ for(const c of site.contacts||[])if(/email|linkedin/i.test(c.label))link(add(actions,"li"),c.label,c.href,"recruiter-action");
+ const ex=section(root,"experience","Experience");ex.className+=" recruiter-experience";
+ const roles=add(ex,"ol",null,"roles compact-roles");
+ function role(r){const li=add(roles,"li");add(li,"p",r.dates,"role-when");const body=add(li,"div");add(body,"h3",r.role);add(body,"p",[r.org,r.location].filter(Boolean).join(" · "),"org");for(const b of r.bullets||[])add(body,"p",b);}
+ sorted(experience.experience).forEach(role);
+ const li=add(roles,"li");add(li,"p",ed.expected,"role-when");const body=add(li,"div");add(body,"h3",ed.degree);add(body,"p",[ed.school,ed.location].filter(Boolean).join(" · "),"org");add(body,"p",(ed.honors||[]).join(" · "));
+ if((experience.leadership||[]).length){const d=add(ex,"details",null,"recruiter-details");add(d,"summary","Engineering leadership");const ul=add(d,"ul");for(const r of sorted(experience.leadership)){const li=add(ul,"li");add(li,"strong",r.role+" · "+r.org);if(r.dates)add(li,"span"," — "+r.dates);for(const b of r.bullets||[])add(li,"p",b);}}
+ if(o.skills?.length){const d=add(ex,"details",null,"recruiter-details");add(d,"summary","Technical skills");add(d,"p",o.skills.join(" · "));}
+ const work=section(root,"work","Selected engineering projects");
+ const f=projects.featured||{};const art=add(work,"article");add(art,"p",f.eyebrow,"meta");add(art,"h3",f.title);add(art,"p",f.summary);
+ if(f.metrics?.length){const dl=add(art,"dl",null,"facts");for(const m of f.metrics){const d=add(dl,"div");add(d,"dt",m.label);add(d,"dd",m.value);}}
+ if(f.href!=="#work")link(art,"Project details",f.href,"more");
+ const ul=add(work,"ul",null,"work-list");
+ for(const p of sorted(projects.projects)){const li=add(ul,"li");const head=add(li,"div");add(head,"h3",p.title);add(head,"p",[p.context,p.dates].filter(Boolean).join(" · "),"meta");const b=add(li,"div",null,"body");add(b,"p",p.summary);if(p.tags?.length)add(b,"p",p.tags.join(" · "),"meta");if(p.image&&safeHref(p.image)){const img=add(b,"img");img.src=safeHref(p.image);img.alt=p.imageAlt||"";img.loading="lazy";}if(p.href)link(b,"Project details",p.href,"more");}
+ if(press.items?.length){const sec=section(root,"press","Press and writing");const ul=add(sec,"ul",null,"press");for(const p of sorted(press.items)){const li=add(ul,"li");const h=add(li,"h3");if(!link(h,p.title,p.href))h.textContent=p.title;add(li,"p",[p.org,p.date].filter(Boolean).join(" · "),"meta");add(li,"p",p.summary);}}
+ const contact=section(root,"contact","Contact");const contacts=add(contact,"ul",null,"contact-list");if(resume){const li=add(contacts,"li");add(li,"span","Resume");link(li,site.resume.updated?"PDF · "+site.resume.updated:"View resume",resume);}
+ for(const c of site.contacts||[]){const li=add(contacts,"li");add(li,"span",c.label);link(li,c.value||c.label,c.href);}
+ main.replaceChildren(...root.children);
+ if(nav){const n=node("ul",null,"site-nav");for(const x of site.nav||[])if(safeHref(x.href))link(add(n,"li"),x.label,x.href);nav.replaceChildren(...n.children);}
+ const brand=document.querySelector(".site-name");if(brand)brand.textContent=o.name;
+ document.title=o.name+" | "+(o.headline||"Engineering portfolio");
+}
+async function init(){try{const data=Object.fromEntries(await Promise.all(["site","projects","experience","press"].map(async k=>{const r=await fetch("assets/data/"+k+".json",{cache:"no-cache"});if(!r.ok)throw Error("Data unavailable");return [k,await r.json()];})));renderPortfolio(data,document.getElementById("main"),document.querySelector(".site-nav"));}catch(e){const s=document.getElementById("portfolio-load-status");if(s)s.textContent="Detailed portfolio temporarily unavailable. Resume and contact links remain available.";}}
+if(typeof document!=="undefined")init();
+})();

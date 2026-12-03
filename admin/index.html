@@ -35,7 +35,7 @@
       <section class="admin-head" aria-labelledby="admin-title">
         <h1 id="admin-title">Portfolio Admin</h1>
         <p class="lede">
-          Manage your portfolio in one workspace. Select a section, edit one entry at a time, then review and commit changes.
+          Manage your portfolio in one workspace. Select a section, edit one entry at a time, then review and commit changes. Public deployment is a separate reviewed release.
         </p>
       </section>
 
@@ -52,6 +52,12 @@
             <button class="button" type="button" id="btn-mock-reset" hidden>Reset mock session</button>
           </div>
         </div>
+        <div id="admin-token-panel" class="admin-notice" hidden>
+          <p>Owner access: use a repository-scoped GitHub token with Contents read/write permission in your own browser. It is stored for this tab only, never in portfolio files. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub instructions</a>.</p>
+          <label for="admin-token-input">GitHub token</label>
+          <input id="admin-token-input" class="admin-input" type="password" autocomplete="off" spellcheck="false">
+          <button type="button" class="button" id="btn-token">Verify owner access</button>
+        </div>
         <p id="tbc-notice" class="admin-notice" hidden></p>
         <p id="lock-notice" class="admin-notice" hidden></p>
       </section>
@@ -65,11 +71,11 @@
           <button class="button admin-tab" type="button" role="tab" id="tab-experience" aria-selected="false" aria-controls="editor-mount" data-tab="experience">Experience &amp; Leadership</button>
           <button class="button admin-tab" type="button" role="tab" id="tab-press" aria-selected="false" aria-controls="editor-mount" data-tab="press">Press &amp; Articles</button>
           <button class="button admin-tab" type="button" role="tab" id="tab-site" aria-selected="false" aria-controls="editor-mount" data-tab="site">Profile &amp; Links</button>
-          <button class="button admin-tab" type="button" role="tab" id="tab-commit" aria-selected="false" aria-controls="editor-mount" data-tab="commit">Review &amp; publish (0)</button>
+          <button class="button admin-tab" type="button" role="tab" id="tab-commit" aria-selected="false" aria-controls="editor-mount" data-tab="commit">Review changes (0)</button>
         </div>
         <div class="admin-bar-actions">
           <span id="quick-commit-status" class="meta" aria-live="polite"></span>
-          <button class="button" type="button" id="btn-quick-commit" disabled>Save &amp; Commit</button>
+          <button class="button" type="button" id="btn-quick-commit" disabled>Save source changes</button>
         </div>
       </nav>
 
@@ -82,6 +88,6 @@
       </div>
     </footer>
 
-    <script type="module" src="admin.js?v=layout-20261203"></script>
+    <script type="module" src="admin.js?v=unified-20261203"></script>
   </body>
 </html>

@@ -1039,7 +1039,8 @@ async function initAdminApp() {
   const state = {
     isMockMode,
     mockRole,
-    activeTab: "projects",
+    activeTab: ["site","projects","models","experience","press","commit"].includes(params.get("tab")) ? params.get("tab") : "site",
+    sourceShas: new Map(),
     recordViews: new Map(),
     recordViewKeys: new Map(),
     missingFiles: [],
@@ -1111,6 +1112,9 @@ async function initAdminApp() {
     lintSummary: document.getElementById("lint-summary"),
     btnSignIn: document.getElementById("btn-signin"),
     btnSignOut: document.getElementById("btn-signout"),
+    btnToken: document.getElementById("btn-token"),
+    tokenInput: document.getElementById("admin-token-input"),
+    tokenPanel: document.getElementById("admin-token-panel"),
     btnMockReset: document.getElementById("btn-mock-reset"),
     btnQuickCommit: document.getElementById("btn-quick-commit"),
     quickCommitStatus: document.getElementById("quick-commit-status"),
@@ -1127,6 +1131,8 @@ async function initAdminApp() {
     const schemaErrors = [];
     const lintErrors = [];
     for (const kind of DATA_KINDS) {
+      if (JSON.stringify(state.original[kind]) === JSON.stringify(state.current[kind]) &&
+          !(kind === "models" && (state.stagedFiles.size || state.deletedFiles.size))) continue;
       const s = validateSchema(kind, state.current[kind]);
       if (!s.valid) schemaErrors.push(...s.errors);
       const l = lintPortfolioPayload(kind, state.current[kind]);
@@ -1163,6 +1169,7 @@ async function initAdminApp() {
     els.lockNotice.textContent = "";
     els.lockNotice.classList.remove("admin-notice--denied");
     els.btnMockReset.hidden = !state.isMockMode;
+    if (els.tokenPanel) els.tokenPanel.hidden = editable || state.isMockMode;
 
     if (state.auth.status === "authorized") {
       els.authStatus.textContent = state.isMockMode
@@ -1184,7 +1191,7 @@ async function initAdminApp() {
       els.lockNotice.textContent =
         "403 Access Denied: " + state.auth.detail + " All editing and committing controls are locked.";
     } else if (state.auth.status === "unconfigured") {
-      els.authStatus.textContent = "OAuth Setup Pending [TBC]";
+      els.authStatus.textContent = "OAuth not configured — owner access available below";
       els.authDetail.textContent = `Target repo: ${oauth.githubOwner || "AdrielVent"}/${oauth.githubRepo || "adriel-portfolio"} (${oauth.branch || "main"})`;
       els.btnSignIn.hidden = false;
       els.btnSignIn.disabled = true;
@@ -1230,11 +1237,11 @@ async function initAdminApp() {
 
   function renderLintAndCounts() {
     const ops = getPendingOps();
-    els.tabCommit.textContent = `Review & publish (${ops.length})`;
+    els.tabCommit.textContent = `Review changes (${ops.length})`;
 
     const { schemaErrors, lintErrors, total } = getAllDiagnostics();
     if (els.btnQuickCommit) {
-      els.btnQuickCommit.disabled = !isEditingAllowed() || total > 0;
+      els.btnQuickCommit.disabled = !isEditingAllowed() || total > 0 || ops.length === 0;
     }
     els.lintSummary.replaceChildren();
     if (total === 0) {
@@ -2013,6 +2020,7 @@ async function initAdminApp() {
         makeField("School", makeInput(edu.school, (v) => (edu.school = v))),
         makeField("Expected Graduation", makeInput(edu.expected, (v) => (edu.expected = v))),
         makeField("Degree", makeInput(edu.degree, (v) => (edu.degree = v)), true),
+        makeField("Location (optional)", makeInput(edu.location, (v) => (edu.location = v))),
       ]),
     ]);
 
@@ -2126,8 +2134,10 @@ async function initAdminApp() {
         el("div", { className: "admin-grid" }, [
           makeField("Name", makeInput(site.owner.name, (v) => (site.owner.name = v))),
           makeField("Location", makeInput(site.owner.location, (v) => (site.owner.location = v))),
-          makeField("Citizenship", makeInput(site.owner.citizenship, (v) => (site.owner.citizenship = v))),
           makeField("Availability", makeInput(site.owner.availability, (v) => (site.owner.availability = v))),
+          makeField("Headline", makeInput(site.owner.headline, (v) => (site.owner.headline = v)), true),
+          makeField("Tagline", makeInput(site.owner.tagline, (v) => (site.owner.tagline = v)), true),
+          makeField("Technical skills (comma separated)", makeInput((site.owner.skills || []).join(", "), (v) => (site.owner.skills = v.split(",").map(s=>s.trim()).filter(Boolean))), true),
           makeField("Resume PDF Path", makeInput(site.resume.pdf, (v) => (site.resume.pdf = v))),
           makeField("Resume Updated", makeInput(site.resume.updated, (v) => (site.resume.updated = v))),
           makeField("Bio", makeTextarea(site.owner.bio, (v) => (site.owner.bio = v)), true),
@@ -2269,12 +2279,12 @@ async function initAdminApp() {
           el("h3", { className: "admin-block-title", textContent: "OAuth & Repository Target" }),
         ]),
         el("div", { className: "admin-grid" }, [
-          makeField("GitHub Owner", makeInput(site.oauth.githubOwner, (v) => (site.oauth.githubOwner = v))),
-          makeField("GitHub Repo", makeInput(site.oauth.githubRepo, (v) => (site.oauth.githubRepo = v))),
-          makeField("Branch", makeInput(site.oauth.branch, (v) => (site.oauth.branch = v))),
-          makeField("Allowed Login", makeInput(site.oauth.allowedLogin, (v) => (site.oauth.allowedLogin = v))),
-          makeField("OAuth Client ID", makeInput(site.oauth.clientId, (v) => (site.oauth.clientId = v))),
-          makeField("OAuth Proxy URL", makeInput(site.oauth.proxyUrl, (v) => (site.oauth.proxyUrl = v))),
+          makeField("GitHub Owner", makeInput(site.oauth.githubOwner, () => {}, {readOnly:true})),
+          makeField("GitHub Repo", makeInput(site.oauth.githubRepo, () => {}, {readOnly:true})),
+          makeField("Branch", makeInput(site.oauth.branch, () => {}, {readOnly:true})),
+          makeField("Allowed Login", makeInput(site.oauth.allowedLogin, () => {}, {readOnly:true})),
+          makeField("OAuth Client ID", makeInput(site.oauth.clientId, () => {}, {readOnly:true})),
+          makeField("OAuth Proxy URL", makeInput(site.oauth.proxyUrl, () => {}, {readOnly:true})),
         ]),
       ]),
     ]);
@@ -2487,7 +2497,7 @@ async function initAdminApp() {
       return;
     }
 
-    const oauth = state.current.site.oauth;
+    const oauth = state.original.site.oauth;
     const branch = oauth.branch || "main";
 
     try {
@@ -2518,11 +2528,14 @@ async function initAdminApp() {
           async getFileSha(path) {
             const url = `${baseApi}/${path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(branch)}`;
             const res = await fetch(url, { headers, cache: "no-store" });
-            if (res.status === 404) return null;
-            if (!res.ok) {
-              throw new Error(`GET ${path} failed (${res.status})`);
+            if (res.status === 404) {
+              if (state.sourceShas.has(path)) throw new Error("Source file removed externally; reload before editing.");
+              return null;
             }
-            return res.json();
+            if (!res.ok) throw new Error(`GET ${path} failed (${res.status})`);
+            const remote = await res.json();
+            if (state.sourceShas.has(path) && state.sourceShas.get(path) !== remote.sha) throw new Error("Source changed externally; reload before editing.");
+            return remote;
           },
           async putFile(path, contentBase64, sha) {
             const url = `${baseApi}/${path.split("/").map(encodeURIComponent).join("/")}`;
@@ -2537,7 +2550,9 @@ async function initAdminApp() {
               const errBody = await res.text();
               throw new Error(`PUT ${path} failed (${res.status}): ${errBody.slice(0, 200)}`);
             }
-            return res.json();
+            const result = await res.json();
+            if (result.content?.sha && state.sourceShas.has(path)) state.sourceShas.set(path,result.content.sha);
+            return result;
           },
           async deleteFile(path, sha) {
             const url = `${baseApi}/${path.split("/").map(encodeURIComponent).join("/")}`;
@@ -2575,7 +2590,7 @@ async function initAdminApp() {
         );
       }
       if (els.quickCommitStatus) {
-        els.quickCommitStatus.textContent = `Committed ${ops.length} file(s).`;
+        els.quickCommitStatus.textContent = `Committed ${ops.length} file(s). Public release requires separate review in GitHub Actions.`;
       }
     } catch (err) {
       state.commitLog.push(`${new Date().toISOString()} | ERROR: ${err.message}`);
@@ -2588,7 +2603,7 @@ async function initAdminApp() {
   }
 
   async function verifyGitHubAccess(token) {
-    const oauth = state.current.site.oauth || {};
+    const oauth = state.original.site.oauth || {};
     const owner = oauth.githubOwner || "AdrielVent";
     const repo = oauth.githubRepo || "adriel-portfolio";
     const allowedLogin = oauth.allowedLogin || owner;
@@ -2633,7 +2648,35 @@ async function initAdminApp() {
     }
 
     const canPush = Boolean(repoMeta?.permissions?.push || repoMeta?.permissions?.admin);
-    if (user?.login === allowedLogin && canPush) {
+    if (user?.login?.toLowerCase() === allowedLogin.toLowerCase() && canPush) {
+      if (!state.isMockMode) {
+        const headers = {Authorization: `Bearer ${token}`,Accept:"application/vnd.github+json"};
+        try {
+          const loaded = await Promise.all(DATA_KINDS.map(async kind => {
+            const path = DATA_FILES[kind];
+            const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}?ref=${encodeURIComponent(oauth.branch || "main")}`;
+            const response = await fetch(url,{headers,cache:"no-store"});
+            if (!response.ok) throw new Error("Could not load "+path);
+            const blob = await response.json();
+            if (blob.encoding !== "base64" || !blob.sha) throw new Error("Unexpected source response");
+            const decoded = new TextDecoder().decode(Uint8Array.from(atob(blob.content.replace(/\s/g,"")), c=>c.charCodeAt(0)));
+            return {kind,path,sha:blob.sha,data:JSON.parse(decoded)};
+          }));
+          for (const record of loaded) {
+            state.original[record.kind] = deepClone(record.data);
+            state.current[record.kind] = deepClone(record.data);
+            state.sourceShas.set(record.path,record.sha);
+          }
+          state.missingFiles = [];
+          state.stagedFiles.clear(); state.deletedFiles.clear(); state.orphanCandidateFiles.clear();
+          state.lastUploadReport = null;
+        } catch {
+          window.sessionStorage.removeItem(OAUTH_TOKEN_KEY);
+          state.auth = {status:"denied",login:null,token:null,detail:"Could not load current GitHub data; editing is locked to prevent stale overwrites."};
+          renderAll();
+          return;
+        }
+      }
       state.auth = {
         status: "authorized",
         login: user.login,
@@ -2682,8 +2725,12 @@ async function initAdminApp() {
       return;
     }
 
+    const sessionToken = window.sessionStorage.getItem(OAUTH_TOKEN_KEY);
+    if (sessionToken && !params.get("code")) {
+      await verifyGitHubAccess(sessionToken);
+      return;
+    }
     if (!configComplete) {
-      window.sessionStorage.removeItem(OAUTH_TOKEN_KEY);
       state.auth = {
         status: "unconfigured",
         login: null,
@@ -2777,7 +2824,22 @@ async function initAdminApp() {
     renderAll();
   }
 
-  // Event listeners
+  // A token entered here stays in this browser session.
+  if (els.btnToken && els.tokenInput) {
+    els.btnToken.addEventListener("click", async () => {
+      const token = els.tokenInput.value.trim();
+      els.tokenInput.value = "";
+      if (!token) return;
+      els.btnToken.disabled = true;
+      try {
+        await verifyGitHubAccess(token);
+        if (state.auth.status === "authorized") window.sessionStorage.setItem(OAUTH_TOKEN_KEY, token);
+      } catch {
+        state.auth = {status:"denied",login:null,token:null,detail:"Could not verify owner access or load current source data."};
+        renderAll();
+      } finally { els.btnToken.disabled = false; }
+    });
+  }
   els.btnSignIn.addEventListener("click", async () => {
     if (state.isMockMode) {
       window.sessionStorage.removeItem(MOCK_SIGNED_OUT_KEY);
@@ -2835,7 +2897,7 @@ async function initAdminApp() {
     els.btnQuickCommit.addEventListener("click", async () => {
       await executeCommit(
         (state.commitMessage || "").trim() || "chore(portfolio): update site content via /admin",
-        { allowActiveTabFallback: true },
+        { allowActiveTabFallback: false },
       );
     });
   }
