@@ -1,33 +1,26 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Adriel Ventura, mechanical engineering</title>
-    <meta
-      name="description"
-      content="Adriel Ventura: Hofstra mechanical engineering student, aerospace concentration, graduating December 2027. Selected engineering projects, resume and contact information."
-    />
-    <link rel="canonical" href="https://adrielvent.github.io/adriel-portfolio/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Adriel Ventura, mechanical engineering" />
-    <meta property="og:description" content="Mechanical engineering student at Hofstra. Design, thermal analysis and aerospace hardware. Seeking Summer 2027 internships." />
-    <meta property="og:url" content="https://adrielvent.github.io/adriel-portfolio/" />
-    <meta property="og:image" content="https://adrielvent.github.io/adriel-portfolio/assets/images/og-card.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,600&family=Courier+Prime&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261203-recruiter" />
-    <link rel="stylesheet" href="assets/css/inline-editor.css" />
+    <meta name="description" content="Adriel Ventura: Hofstra mechanical engineering student, aerospace concentration, graduating December 2027. Selected engineering projects, resume and contact information.">
+    <link rel="canonical" href="https://adrielvent.github.io/adriel-portfolio/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Adriel Ventura, mechanical engineering">
+    <meta property="og:description" content="Mechanical engineering student at Hofstra. Design, thermal analysis and aerospace hardware. Seeking Summer 2027 internships.">
+    <meta property="og:url" content="https://adrielvent.github.io/adriel-portfolio/">
+    <meta property="og:image" content="https://adrielvent.github.io/adriel-portfolio/assets/images/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261203-recruiter">
+    <link rel="stylesheet" href="assets/css/inline-editor.css">
     <script type="importmap">
       { "imports": { "three": "./assets/vendor/three.module.min.js" } }
     </script>
   </head>
-  <body>
+  <body class="">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -88,7 +81,7 @@
             <p class="role-when">Student leadership</p>
             <div>
               <h3>Hofstra engineering organizations</h3>
-              <p>HESC Chair · ASME Co-President and Social Media Manager · SHPE and AIAA chapter leadership.</p>
+              <p>HESC Chair · ASME Co-President and Social Media Manager · SHPE and AIAA President/Chapter Revamp Lead.</p>
             </div>
           </li>
           <li>
@@ -112,7 +105,7 @@
               <li>Nominee, Aviation Week <a href="https://aviation.informaexhibitions.com/20-20/">20 Twenties</a>, Class of 2027 (university nomination, Oct 2026; winners announced Jan 2027)</li>
               <li>3rd Place ($150), Hofstra Lion's Den Pitch Competition (Nov 2026)</li>
               <li>Siemens Student Ambassador (Nov 2026)</li>
-              <li>One of 27 participants advancing to the live Rockwell Automation &times; SHPE AI Hackathon (Oct 2026)</li>
+              <li>One of 27 participants advancing to the live Rockwell Automation × SHPE AI Hackathon (Oct 2026)</li>
               <li>Hofstra SHPE: Chapter Winner ($300), SHPE National's <em>SHPE's Got Talent</em> (Oct 2026)</li>
             </ul>
           </div>
@@ -138,21 +131,10 @@
 
         <article class="feature" aria-labelledby="hs-title">
           <figure class="feature-media">
-            <div
-              class="viewer plate"
-              id="home-stage"
-              data-stl="assets/models/dfma-heatsink-body.stl"
-              data-label="3D model of the 15-fin heat sink, rotating slowly. Drag to turn it."
-            >
-              <img
-                src="assets/projects/heat-sink-render-top.png"
-                alt="CAD render of the 15-fin aluminum heat sink"
-                width="948"
-                height="881"
-                fetchpriority="high"
-              />
-            </div>
-            <button class="button spin-toggle" type="button" id="spin-toggle" hidden>Rotate</button>
+            <div class="viewer plate is-live" id="home-stage" data-stl="assets/models/dfma-heatsink-body.stl" data-label="3D model of the 15-fin heat sink, rotating slowly. Drag to turn it.">
+              <img src="assets/projects/heat-sink-render-top.png" alt="CAD render of the 15-fin aluminum heat sink" width="948" height="881" fetchpriority="high">
+            <canvas tabindex="0" role="img" aria-label="3D model of the 15-fin heat sink, rotating slowly. Drag to turn it." data-engine="three.js r164" width="698" height="649"></canvas></div>
+            <button class="button spin-toggle" type="button" id="spin-toggle">Pause rotation</button>
             <p class="visually-hidden" id="home-status" aria-live="polite"></p>
           </figure>
           <div>
@@ -161,7 +143,7 @@
             <dl class="facts">
               <div>
                 <dt>Objective</dt>
-                <dd>Keep a 50.8&nbsp;mm CPU at or below 85&nbsp;&deg;C while it dissipates 100&nbsp;W in 25&nbsp;&deg;C air, on the existing mounts.</dd>
+                <dd>Keep a 50.8&nbsp;mm CPU at or below 85&nbsp;°C while it dissipates 100&nbsp;W in 25&nbsp;°C air, on the existing mounts.</dd>
               </div>
               <div>
                 <dt>My contribution</dt>
@@ -169,7 +151,7 @@
               </div>
               <div>
                 <dt>Result</dt>
-                <dd>A 15-fin Al-6061 design predicted at 69.85&nbsp;&deg;C (MATLAB). Not built or bench tested; the case study shows where the prediction could be wrong.</dd>
+                <dd>A 15-fin Al-6061 design predicted at 69.85&nbsp;°C (MATLAB). Not built or bench tested; the case study shows where the prediction could be wrong.</dd>
               </div>
             </dl>
             <a class="more" href="heat-sink.html">Read the case study</a>
@@ -180,7 +162,7 @@
           <li>
             <div>
               <h3>Lunar rover thermal control</h3>
-              <p class="meta">NASA L'SPACE Mission Concept Academy · Thermal Subsystem, Team 6 · Sep 2026 &ndash; Dec 2026</p>
+              <p class="meta">NASA L'SPACE Mission Concept Academy · Thermal Subsystem, Team 6 · Sep 2026 – Dec 2026</p>
             </div>
             <div class="body">
               <p>
@@ -225,13 +207,7 @@
                 <a href="assets/projects/fea-shaft-collar-stress.jpg">a shaft collar</a>. Evaluated stress concentrations, displacement distributions, and factor of safety.
               </p>
               <figure class="figure-white">
-                <img
-                  src="assets/projects/fea-table-displacement.jpg"
-                  alt="SOLIDWORKS displacement plot of a four-leg table under a distributed load on its top; legend maximum 0.014 mm"
-                  width="1600"
-                  height="854"
-                  loading="lazy"
-                />
+                <img src="assets/projects/fea-table-displacement.jpg" alt="SOLIDWORKS displacement plot of a four-leg table under a distributed load on its top; legend maximum 0.014 mm" width="1600" height="854" loading="lazy">
                 <figcaption>Table study: 0.014&nbsp;mm maximum displacement.</figcaption>
               </figure>
             </div>
@@ -239,11 +215,11 @@
           <li>
             <div>
               <h3>CONFIRM: evidence-gated troubleshooting</h3>
-              <p class="meta">Rockwell Automation &times; SHPE AI Hackathon · 2026 · with Miguel Gutierrez</p>
+              <p class="meta">Rockwell Automation × SHPE AI Hackathon · 2026 · with Miguel Gutierrez</p>
             </div>
             <div class="body">
               <p>
-                A support-call workflow that tests one hypothesis at a time: a 90%+ evidence match proceeds, 60&ndash;90%
+                A support-call workflow that tests one hypothesis at a time: a 90%+ evidence match proceeds, 60–90%
                 warns the technician, and under 60% hands off to a person. <strong>Status.</strong> One of 27 advancing to the live SHPE x Rockwell AI Hackathon.
               </p>
             </div>
@@ -294,7 +270,7 @@
           </li>
           <li>
             <h3><a href="https://thehofstrachronicle.com/staff_name/adriel-ventura/">Stories for The Hofstra Chronicle</a></h3>
-            <p class="meta">2025 &ndash; present</p>
+            <p class="meta">2025 – present</p>
             <p>
               <a href="https://thehofstrachronicle.com/115177/news/taste-of-the-neighborhood-connects-hofstra-students-with-local-restaurants/">Taste of the Neighborhood</a> (Sep 2026),
               <a href="https://thehofstrachronicle.com/110662/news/hofstra-university-scores-five-year-partnership-with-new-york-islanders-and-ubs-arena/">Hofstra's five-year partnership with the Islanders and UBS Arena</a> (Feb 2026),
@@ -336,10 +312,11 @@
           <li>Resume layout: <a href="https://github.com/jakegut/resume">jakegut/resume</a>, based on <a href="https://github.com/sb2nov/resume">sb2nov/resume</a>.</li>
           <li>Design references, no code copied: <a href="https://github.com/TimWitzdam/astro-minimal-portfolio-template">TimWitzdam/astro-minimal-portfolio-template</a>, <a href="https://github.com/moeyua/astro-theme-typography">moeyua/astro-theme-typography</a>, <a href="https://github.com/lowinertia/free-to-engineer-portfolio-template">lowinertia/free-to-engineer-portfolio-template</a>, <a href="https://github.com/pacocoursey/paco">pacocoursey/paco</a>, <a href="https://github.com/riggraz/no-style-please">riggraz/no-style-please</a>, <a href="https://github.com/edwardtufte/tufte-css">edwardtufte/tufte-css</a>. Details in <a href="https://github.com/AdrielVent/adriel-portfolio/blob/main/DESIGN.md">DESIGN.md</a>.</li>
         </ul>
-      </div>
+      <p class="meta admin-trigger-wrap"><button type="button" id="admin-login-btn" class="admin-trigger-btn" aria-label="Log into direct on-page editor">Admin Mode</button></p></div>
     </footer>
 
-    <script defer src="assets/js/main.js"></script>
-    <script defer src="assets/js/inline-editor.js"></script>
-  </body>
-</html>
+    <script defer="" src="assets/js/main.js"></script>
+    <script defer="" src="assets/js/inline-editor.js"></script>
+  
+
+</body></html>
