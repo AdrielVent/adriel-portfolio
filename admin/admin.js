@@ -1040,6 +1040,8 @@ async function initAdminApp() {
     isMockMode,
     mockRole,
     activeTab: "projects",
+    recordViews: new Map(),
+    recordViewKeys: new Map(),
     missingFiles: [],
     original: createEmptyDefaults(),
     current: createEmptyDefaults(),
@@ -1228,7 +1230,7 @@ async function initAdminApp() {
 
   function renderLintAndCounts() {
     const ops = getPendingOps();
-    els.tabCommit.textContent = `Review Queue (${ops.length})`;
+    els.tabCommit.textContent = `Review & publish (${ops.length})`;
 
     const { schemaErrors, lintErrors, total } = getAllDiagnostics();
     if (els.btnQuickCommit) {
@@ -1593,7 +1595,7 @@ async function initAdminApp() {
       el("p", {
         className: "meta",
         textContent:
-          "Enforces lowercase kebab-case slug, glTF 2.0 header (0x46546c67) + Chunk 0 JSON (0x4e4f534a), and zero internal part codes, SKUs, fastener sizes, EMI refs, initials, or rough CAD names.",
+          "Only upload independently owned or explicitly release-approved models. Existing filename, format and metadata checks are enforced; they do not establish export-control compliance or permission to publish.",
       }),
       makeField("Select .glb or .stl file", fileInput, true),
     ]);
@@ -1663,7 +1665,7 @@ async function initAdminApp() {
     if (state.orphanCandidateFiles.size > 0) {
       const cleanupWrap = el("div", { className: "admin-sublist", id: "orphan-file-cleanup" }, [
         el("div", { className: "admin-sublist-head" }, [
-          el("h4", { textContent: "Delete orphaned file(s) from assets/models/ on commit" }),
+          el("h4", { textContent: "Optional: delete underlying model files on commit" }),
         ]),
       ]);
       for (const orphanPath of state.orphanCandidateFiles) {
@@ -1686,10 +1688,17 @@ async function initAdminApp() {
           ]),
         );
       }
-      uploadBox.append(cleanupWrap);
+      cleanupWrap.append(el("p", { className: "meta", textContent: "This removes unreferenced assets from the current repository version only. It does not remove Git history or establish permission to publish." }));
+      cleanupWrap.classList.add("admin-removal-box");
+      mount.append(cleanupWrap);
     }
 
-    mount.append(uploadBox);
+    const uploadPanel = el("details", { className: "admin-disclosure" }, [
+      el("summary", { textContent: "Upload & inspect an approved model" }), uploadBox,
+    ]);
+    uploadPanel.open = Boolean(state.lastUploadReport || state.stagedFiles.size);
+    mount.append(uploadPanel);
+    if (!data.models.length) mount.append(el("p", { className: "meta", textContent: "No model entries. Add a new entry only for material authorized for public release." }));
 
     data.models.forEach((model, idx) => {
       const formatSelect = el(
@@ -1715,20 +1724,20 @@ async function initAdminApp() {
       const deleteBtn = el("button", {
         type: "button",
         className: "button",
-        textContent: "Delete",
+        textContent: "Remove model entry",
         disabled: !editable,
         onClick: () => {
+          if (!isEditingAllowed()) return;
+          if (!window.confirm(`Remove "${model.title || model.id}" from the library? This only stages the entry removal. Deleting the underlying file is a separate step.`)) return;
           const removedFile = model.file;
           data.models.splice(idx, 1);
           data.models = normalizeOrders(data.models);
-          if (removedFile && state.stagedFiles.has(removedFile)) {
+          if (removedFile && !data.models.some((m) => m.file === removedFile)) {
             state.stagedFiles.delete(removedFile);
-          } else if (
-            removedFile &&
-            removedFile.startsWith("assets/models/") &&
-            !data.models.some((m) => m.file === removedFile)
-          ) {
-            state.orphanCandidateFiles.add(removedFile);
+            if (removedFile.startsWith("assets/models/") &&
+                (state.original.models?.models || []).some((m) => m.file === removedFile)) {
+              state.orphanCandidateFiles.add(removedFile);
+            }
           }
           renderAll();
         },
@@ -1781,6 +1790,10 @@ async function initAdminApp() {
           ),
           makeField("Source Note", makeInput(model.sourceNote, (v) => (model.sourceNote = v)), true),
           makeField("Summary", makeTextarea(model.summary, (v) => (model.summary = v)), true),
+          makeField("Viewer context (optional)", makeInput(model.context, (v) => (model.context = v)), true),
+          makeField("Engineering problem (optional)", makeTextarea(model.problem, (v) => (model.problem = v)), true),
+          makeField("My contribution (optional)", makeTextarea(model.contribution, (v) => (model.contribution = v)), true),
+          makeField("Validation / status (optional)", makeInput(model.status, (v) => (model.status = v)), true),
         ]),
       ]);
 
@@ -2248,8 +2261,9 @@ async function initAdminApp() {
     });
     mount.append(navBlock);
 
-    // OAuth config
-    mount.append(
+    // OAuth config — keep advanced settings separate from everyday edits.
+    const advanced = el("details", { className: "admin-disclosure" }, [
+      el("summary", { textContent: "Advanced: OAuth & repository configuration" }),
       el("div", { className: "admin-block" }, [
         el("div", { className: "admin-block-head" }, [
           el("h3", { className: "admin-block-title", textContent: "OAuth & Repository Target" }),
@@ -2263,7 +2277,8 @@ async function initAdminApp() {
           makeField("OAuth Proxy URL", makeInput(site.oauth.proxyUrl, (v) => (site.oauth.proxyUrl = v))),
         ]),
       ]),
-    );
+    ]);
+    mount.append(advanced);
   }
 
   function renderCommitTab(mount) {
@@ -2358,6 +2373,57 @@ async function initAdminApp() {
     }
   }
 
+  // UI-only record navigation. All forms remain mounted and all data stays in
+  // the existing editor state; changing selection never edits a record.
+  function organizeRecordGroups(mount) {
+    const groups = [];
+    let group = null;
+    for (const node of Array.from(mount.children)) {
+      if (node.classList.contains("admin-section-bar")) {
+        group = { heading: node.querySelector("h2")?.textContent || state.activeTab, records: [] };
+        groups.push(group);
+      } else if (node.hasAttribute("data-item-id")) {
+        if (!group) {
+          group = { heading: state.activeTab, records: [] };
+          groups.push(group);
+        }
+        group.records.push(node);
+      }
+    }
+    for (const { heading, records } of groups) {
+      if (!records.length) continue;
+      const key = state.activeTab + ":" + heading;
+      const ids = records.map((node) => node.dataset.itemId);
+      const previous = state.recordViewKeys.get(key);
+      let selected = state.recordViews.get(key);
+      const added = previous && ids.find((id) => !previous.includes(id));
+      if (added && selected !== "*") selected = added;
+      if (selected !== "*" && !ids.includes(selected)) selected = ids[0];
+      state.recordViewKeys.set(key, ids);
+      const picker = el("select", { className: "admin-select", "aria-label": "Select " + heading + " record" }, [
+        ...records.map((node) => el("option", {
+          value: node.dataset.itemId,
+          textContent: node.querySelector(".admin-block-title")?.textContent || node.dataset.itemId,
+        })),
+        el("option", { value: "*", textContent: "Show all (" + records.length + ")" }),
+      ]);
+      const count = el("p", { className: "meta", "aria-live": "polite" });
+      function applySelection(value) {
+        state.recordViews.set(key, value);
+        picker.value = value;
+        records.forEach((node) => { node.hidden = value !== "*" && node.dataset.itemId !== value; });
+        count.textContent = value === "*" ? "Showing all " + records.length + " entries" :
+          "Editing " + (ids.indexOf(value) + 1) + " of " + records.length + " entries";
+      }
+      picker.addEventListener("change", () => applySelection(picker.value));
+      const toolbar = el("div", { className: "admin-record-picker" }, [
+        makeField(heading === "3D Models" ? "Select a 3D model" : "Select an entry", picker, true), count,
+      ]);
+      mount.insertBefore(toolbar, records[0]);
+      applySelection(selected);
+    }
+  }
+
   function renderCurrentTab() {
     const mount = els.editorMount;
     mount.replaceChildren();
@@ -2369,6 +2435,7 @@ async function initAdminApp() {
     else if (state.activeTab === "press") renderPressTab(mount);
     else if (state.activeTab === "site") renderSiteTab(mount);
     else if (state.activeTab === "commit") renderCommitTab(mount);
+    organizeRecordGroups(mount);
   }
 
   function renderAll() {
