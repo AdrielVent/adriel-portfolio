@@ -2490,7 +2490,8 @@ async function initAdminApp() {
       if (added && selected !== "*") selected = added;
       if (selected !== "*" && !ids.includes(selected)) selected = ids[0];
       state.recordViewKeys.set(key, ids);
-      const picker = el("select", { className: "admin-select", "aria-label": "Select " + heading + " record" }, [
+      const pickerLabel = heading === "3D Models" ? "Select a 3D model" : "Select an entry: " + heading;
+      const picker = el("select", { className: "admin-select" }, [
         ...records.map((node) => el("option", {
           value: node.dataset.itemId,
           textContent: node.querySelector(".admin-block-title")?.textContent || node.dataset.itemId,
@@ -2507,7 +2508,7 @@ async function initAdminApp() {
       }
       picker.addEventListener("change", () => applySelection(picker.value));
       const toolbar = el("div", { className: "admin-record-picker" }, [
-        makeField(heading === "3D Models" ? "Select a 3D model" : "Select an entry", picker, true), count,
+        makeField(pickerLabel, picker, true), count,
       ]);
       mount.insertBefore(toolbar, records[0]);
       applySelection(selected);

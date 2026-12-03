@@ -41,8 +41,12 @@ try{
      assert.ok(await page.locator("#btn-quick-commit").isDisabled());
      await page.getByLabel("Headline",{exact:true}).fill("Edited headline");
      await page.getByRole("tab",{name:"3D Models"}).click();
-     await page.getByLabel("Select a 3D model").selectOption("beta");
+     const picker=page.getByRole("combobox",{name:"Select a 3D model",exact:true});
+     await picker.selectOption("beta");
+     assert.equal(await picker.inputValue(),"beta");
      const record=page.locator('[data-item-id="beta"]');
+     assert.ok(await record.isVisible());
+     assert.ok(await page.locator('[data-item-id="alpha"]').isHidden());
      await record.getByLabel("Title",{exact:true}).fill("Edited model");
      await record.getByRole("button",{name:"Move up"}).click();
      await record.getByRole("button",{name:"Remove model entry"}).click();
