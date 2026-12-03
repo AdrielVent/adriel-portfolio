@@ -1,20 +1,20 @@
 /* Adriel Ventura, engineering portfolio
-   Editorial: warm paper, near-black ink, one muted ink-blue accent.
+   Editorial: solid white, near-black ink, one muted ink-blue accent.
    Source Serif 4 for major headings, Source Sans 3 for everything else,
    monospace for notation; Courier Prime for controls (typed labels).
    Rules in DESIGN.md. */
 
 /* 1. Tokens -------------------------------------------------------------- */
 :root {
-  --paper: #f7f4ee;
-  --paper-2: #efebe3;      /* table heads, quiet fills */
+  --paper: #ffffff;
+  --paper-2: #f2f5f8;      /* table heads, quiet fills */
   --plate: #2b2a27;        /* backdrop for CAD renders only */
   --ink: #1c1b19;
   --ink-2: #45423c;        /* body copy */
-  --muted: #625e55;        /* metadata; 5.6:1 on paper */
-  --rule: #d8d2c6;
-  --rule-strong: #b9b2a4;
-  --accent: #2d4a6b;       /* links; 8.4:1 on paper */
+  --muted: #52606d;        /* metadata; AA on paper */
+  --rule: #d9e0e7;
+  --rule-strong: #b8c3cf;
+  --accent: #2d4a6b;       /* links; AA on paper */
   --accent-hover: #1b3350;
 
   --serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
@@ -393,4 +393,35 @@ main { counter-reset: chapter; }
   .feature-media, .work-list figure { display: none; }
   figure img { max-height: 75mm; width: auto; }
   a { color: #000; }
+}
+
+/* Recruiter-first homepage: concise experience, direct contact. */
+.recruiter-intro { padding-block: clamp(2rem, 5vw, 3.5rem) 0; }
+.intro-eyebrow, .intro-availability { color: var(--muted); font-size: var(--small); }
+.intro-eyebrow { font-family: var(--type); margin-bottom: 0.65rem; }
+.recruiter-intro h1 { margin-bottom: 0.35rem; }
+.intro-tagline { color: var(--accent); font: 600 clamp(1.3rem, 3vw, 1.75rem)/1.35 var(--sans); margin-bottom: 0.65rem; }
+.recruiter-intro .lede { margin-bottom: 0.75rem; }
+.intro-availability { margin-bottom: 1rem; }
+.recruiter-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; list-style: none; margin: 0; padding: 0; }
+.recruiter-actions li { margin: 0; }
+.recruiter-action { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.55rem 1rem; border: 1px solid var(--accent); color: var(--accent); font-weight: 600; text-decoration: none; }
+.recruiter-action--primary { color: var(--paper); background: var(--accent); }
+.recruiter-action:hover { background: var(--paper-2); text-decoration: underline; }
+.recruiter-action--primary:hover { color: var(--paper); background: var(--accent-hover); }
+.recruiter-intro .intro-links { margin-top: 0.45rem; }
+.recruiter-experience { padding-top: clamp(2.5rem, 5vw, 3.5rem); }
+.recruiter-experience .section-head { margin-bottom: 1rem; }
+.compact-roles > li { padding: 0.9rem 0; gap: 0.25rem 2rem; }
+.compact-roles p { margin-bottom: 0; }
+.compact-roles .org { margin-bottom: 0.15rem; }
+.recruiter-details { border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
+.recruiter-details summary { min-height: 44px; padding-block: 0.65rem; cursor: pointer; color: var(--accent); font-weight: 600; }
+.recruiter-details[open] > :not(summary) { margin-bottom: 1rem; }
+.recruiter-details .columns { padding: 0.75rem 0; }
+@media (max-width: 600px) {
+  .recruiter-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recruiter-actions li:first-child { grid-column: 1 / -1; }
+  .recruiter-action { width: 100%; }
+  .compact-roles > li { padding: 0.8rem 0; }
 }
