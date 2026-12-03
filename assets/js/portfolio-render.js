@@ -30,11 +30,11 @@ function renderPortfolio(data,main,nav){
  if(f.href!=="#work")link(art,"Project details",f.href,"more");
  const ul=add(work,"ul",null,"work-list");
  for(const p of sorted(projects.projects)){const li=add(ul,"li");const head=add(li,"div");add(head,"h3",p.title);add(head,"p",[p.context,p.dates].filter(Boolean).join(" · "),"meta");const b=add(li,"div",null,"body");add(b,"p",p.summary);if(p.tags?.length)add(b,"p",p.tags.join(" · "),"meta");if(p.image&&safeHref(p.image)){const img=add(b,"img");img.src=safeHref(p.image);img.alt=p.imageAlt||"";img.loading="lazy";}if(p.href)link(b,"Project details",p.href,"more");}
- if(press.items?.length){const sec=section(root,"press","Press and writing");const ul=add(sec,"ul",null,"press");for(const p of sorted(press.items)){const li=add(ul,"li");const h=add(li,"h3");if(!link(h,p.title,p.href))h.textContent=p.title;add(li,"p",[p.org,p.date].filter(Boolean).join(" · "),"meta");add(li,"p",p.summary);}}
+ {const sec=section(root,"press","Press and writing");const ul=add(sec,"ul",null,"press");for(const p of sorted(press.items)){const li=add(ul,"li");const h=add(li,"h3");if(!link(h,p.title,p.href))h.textContent=p.title;add(li,"p",[p.org,p.date].filter(Boolean).join(" · "),"meta");add(li,"p",p.summary);}}
  const contact=section(root,"contact","Contact");const contacts=add(contact,"ul",null,"contact-list");if(resume){const li=add(contacts,"li");add(li,"span","Resume");link(li,site.resume.updated?"PDF · "+site.resume.updated:"View resume",resume);}
  for(const c of site.contacts||[]){const li=add(contacts,"li");add(li,"span",c.label);link(li,c.value||c.label,c.href);}
  main.replaceChildren(...root.children);
- if(nav){const n=node("ul",null,"site-nav");for(const x of site.nav||[])if(safeHref(x.href))link(add(n,"li"),x.label,x.href);nav.replaceChildren(...n.children);}
+ if(nav){const n=node("ul",null,"site-nav");for(const x of site.nav||[])if(safeHref(x.href)&&(!x.href.startsWith("#")||main.querySelector(x.href)))link(add(n,"li"),x.label,x.href);nav.replaceChildren(...n.children);}
  const brand=document.querySelector(".site-name");if(brand)brand.textContent=o.name;
  document.title=o.name+" | "+(o.headline||"Engineering portfolio");
 }

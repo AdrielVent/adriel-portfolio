@@ -910,6 +910,46 @@ export function buildCommitOperations({
   return ops;
 }
 
+export async function commitAtomically(ops, api, branch, expectedHead, message) {
+  if (!ops.length) return {head:expectedHead,trace:[]};
+  if (!expectedHead) throw new Error("No authenticated source revision; sign in again.");
+  const refPath = "/git/refs/heads/" + branch.split("/").map(encodeURIComponent).join("/");
+  const latest = await api("GET",refPath);
+  if (latest.object?.sha !== expectedHead) throw new Error("Repository changed externally. Download a snapshot before reloading.");
+  const parent = await api("GET","/git/commits/"+expectedHead);
+  if (!parent.tree?.sha) throw new Error("Missing source tree.");
+  const listing = await api("GET","/git/trees/"+parent.tree.sha+"?recursive=1");
+  if (listing.truncated || !Array.isArray(listing.tree)) throw new Error("Cannot verify complete source tree.");
+  const existing = new Map(listing.tree.map(item=>[item.path,item]));
+  const entries = [], seen = new Set();
+  for (const op of ops) {
+    if (seen.has(op.path)) throw new Error("Duplicate operation path.");
+    seen.add(op.path);
+    const model = /^assets\/models\/[a-z0-9][a-z0-9-]*\.(?:glb|stl|gltf)$/i.test(op.path);
+    const json = Object.values(DATA_FILES).includes(op.path);
+    if ((!json && !model) || (op.action==="delete" && !model)) throw new Error("Path outside editable source.");
+    const old = existing.get(op.path);
+    if (old && (old.type!=="blob" || old.mode==="120000")) throw new Error("Refusing to replace non-regular file.");
+    if (op.action==="delete") {
+      if (old) entries.push({path:op.path,mode:old.mode,type:"blob",sha:null});
+      continue;
+    }
+    if (op.action!=="upsert") throw new Error("Unsupported operation.");
+    if (model && old) throw new Error("A model file already has that name. Use a unique approved filename.");
+    const blob = await api("POST","/git/blobs",{content:op.contentBase64,encoding:"base64"});
+    if (!blob.sha) throw new Error("GitHub did not return a blob SHA.");
+    entries.push({path:op.path,mode:"100644",type:"blob",sha:blob.sha});
+  }
+  if (!entries.length) return {head:expectedHead,trace:[]};
+  const next = await api("POST","/git/trees",{base_tree:parent.tree.sha,tree:entries});
+  if (!next.sha) throw new Error("GitHub did not return a tree SHA.");
+  const commit = await api("POST","/git/commits",{message,tree:next.sha,parents:[expectedHead]});
+  if (!commit.sha) throw new Error("GitHub did not return a commit SHA.");
+  const updated = await api("PATCH",refPath,{sha:commit.sha,force:false});
+  if (updated.object?.sha!==commit.sha) throw new Error("Could not verify branch update. Check GitHub before retrying.");
+  return {head:commit.sha,trace:entries.map(e=>({step:e.sha?"PUT":"DELETE",path:e.path,commitSha:commit.sha}))};
+}
+
 export async function commitOperationsSerially(ops, transport) {
   const trace = [];
   const committed = [];
@@ -1040,6 +1080,9 @@ async function initAdminApp() {
     isMockMode,
     mockRole,
     activeTab: ["site","projects","models","experience","press","commit"].includes(params.get("tab")) ? params.get("tab") : "site",
+    sourceHead: null,
+    saving: false,
+    uploading: false,
     sourceShas: new Map(),
     recordViews: new Map(),
     recordViewKeys: new Map(),
@@ -1124,7 +1167,7 @@ async function initAdminApp() {
   };
 
   function isEditingAllowed() {
-    return state.auth.status === "authorized";
+    return state.auth.status === "authorized" && !state.saving && !state.uploading;
   }
 
   function getAllDiagnostics() {
@@ -1158,7 +1201,7 @@ async function initAdminApp() {
         if (!l.ok) lintErrors.push(...l.errors);
       }
     }
-    const msgLint = lintCommitMessage(state.commitMessage);
+    const msgLint = lintCommitMessage(state.commitMessage || "chore(portfolio): update site content via /admin");
     if (!msgLint.ok) lintErrors.push(...msgLint.errors);
     return { schemaErrors, lintErrors, total: schemaErrors.length + lintErrors.length };
   }
@@ -1199,7 +1242,7 @@ async function initAdminApp() {
       els.btnSignIn.hidden = true;
       els.btnSignIn.disabled = true;
       els.btnSignOut.hidden = false;
-      els.btnSignOut.disabled = false;
+      els.btnSignOut.disabled = state.saving || state.uploading;
     } else if (state.auth.status === "denied") {
       els.authStatus.textContent = "Access Denied (403)";
       els.authDetail.textContent = state.auth.detail;
@@ -1213,7 +1256,7 @@ async function initAdminApp() {
     } else if (state.auth.status === "unconfigured") {
       els.authStatus.textContent = "OAuth not configured — owner access available below";
       els.authDetail.textContent = `Target repo: ${oauth.githubOwner || "AdrielVent"}/${oauth.githubRepo || "adriel-portfolio"} (${oauth.branch || "main"})`;
-      els.btnSignIn.hidden = false;
+      els.btnSignIn.hidden = true;
       els.btnSignIn.disabled = true;
       els.btnSignOut.hidden = true;
       els.tbcNotice.hidden = false;
@@ -1221,7 +1264,7 @@ async function initAdminApp() {
         document.createTextNode(
           "[TBC] site.json oauth.clientId and/or oauth.proxyUrl are not configured yet. Follow ",
         ),
-        el("a", { href: "../docs/ADMIN_OAUTH_SETUP.md", textContent: "docs/ADMIN_OAUTH_SETUP.md" }),
+        el("a", { href: "https://github.com/AdrielVent/adriel-portfolio/blob/main/docs/ADMIN_OAUTH_SETUP.md", textContent: "docs/ADMIN_OAUTH_SETUP.md" }),
         document.createTextNode(" to register your GitHub OAuth App and deploy oauth-proxy/."),
       );
       els.lockNotice.hidden = false;
@@ -1293,7 +1336,8 @@ async function initAdminApp() {
   function updateStatusAndCommitControls() {
     renderLintAndCounts();
     if (state.activeTab === "commit") {
-      renderCurrentTab();
+      const button = document.getElementById("btn-commit");
+      if (button) button.disabled = !isEditingAllowed() || getAllDiagnostics().total > 0 || getPendingOps().length === 0;
     }
   }
 
@@ -1366,6 +1410,7 @@ async function initAdminApp() {
         textContent: "Delete",
         disabled: !editable,
         onClick: () => {
+          if (!isEditingAllowed() || !window.confirm("Remove this entry from the draft?")) return;
           const next = arr.filter((_, i) => i !== idx);
           onUpdate(normalizeOrders(next));
           renderAll();
@@ -1579,8 +1624,15 @@ async function initAdminApp() {
       disabled: !editable,
       onChange: async (e) => {
         const file = e.target.files?.[0];
-        if (!file) return;
-        const buf = await file.arrayBuffer();
+        if (!file || !isEditingAllowed()) return;
+        if (!window.confirm("Only proceed if this file is independently owned or explicitly approved for public release. The GitHub repository is public.")) { e.target.value=""; return; }
+        if (file.size > 10 * 1024 * 1024) { window.alert("Use a model under 10 MiB."); e.target.value=""; return; }
+        state.uploading = true;
+        renderAll();
+        let buf;
+        try { buf = await file.arrayBuffer(); }
+        catch { state.uploading=false; window.alert("Could not read this file."); renderAll(); return; }
+        state.uploading = false;
         const report = inspectGlbArrayBuffer(file.name, buf);
         state.lastUploadReport = {
           filename: file.name,
@@ -2320,7 +2372,7 @@ async function initAdminApp() {
 
     mount.append(
       el("div", { className: "admin-section-bar" }, [
-        el("h2", { textContent: "Review Queue & Serial Commit" }),
+        el("h2", { textContent: "Review pending source changes" }),
       ]),
     );
 
@@ -2343,7 +2395,7 @@ async function initAdminApp() {
     }
 
     const commitMessageInput = makeInput(
-      state.commitMessage || "chore(portfolio): update site content via /admin",
+      state.commitMessage,
       (v) => {
         state.commitMessage = v;
       },
@@ -2473,13 +2525,14 @@ async function initAdminApp() {
     for (const tab of els.tabs) {
       const selected = tab.dataset.tab === state.activeTab;
       tab.setAttribute("aria-selected", selected ? "true" : "false");
+      tab.disabled = state.saving || state.uploading;
     }
     renderAuthPanel();
     renderLintAndCounts();
     renderCurrentTab();
   }
 
-  async function executeCommit(commitMessage, { allowActiveTabFallback = false } = {}) {
+  async function executeCommit(commitMessage) {
     if (!isEditingAllowed()) return;
     const diag = getAllDiagnostics();
     if (diag.total > 0) {
@@ -2496,21 +2549,7 @@ async function initAdminApp() {
       return;
     }
 
-    let ops = getPendingOps();
-    if (ops.length === 0 && allowActiveTabFallback && DATA_KINDS.includes(state.activeTab)) {
-      const activeKind = state.activeTab;
-      const nextStr = JSON.stringify(state.current[activeKind], null, 2) + "\n";
-      ops = [
-        {
-          action: "upsert",
-          path: DATA_FILES[activeKind],
-          kind: "json",
-          dataKind: activeKind,
-          contentBase64: encodeUtf8Base64(nextStr),
-          allowMissingSha: true,
-        },
-      ];
-    }
+    const ops = getPendingOps();
     if (ops.length === 0) {
       if (els.quickCommitStatus) {
         els.quickCommitStatus.textContent = "No pending edits to commit.";
@@ -2520,107 +2559,42 @@ async function initAdminApp() {
 
     const oauth = state.original.site.oauth;
     const branch = oauth.branch || "main";
-
-    try {
-      let transport;
-      if (state.isMockMode) {
-        transport = {
-          async getFileSha(path) {
-            return { sha: `mock-sha-${path.replace(/[^a-z0-9]/gi, "-")}` };
-          },
-          async putFile(path) {
-            return { commit: { sha: `mock-commit-${Date.now().toString(16)}` } };
-          },
-          async deleteFile(path) {
-            return { commit: { sha: `mock-delete-${Date.now().toString(16)}` } };
-          },
-        };
-      } else {
-        const token = state.auth.token;
-        const headers = {
-          Authorization: `Bearer ${token}`,
-          Accept: "application/vnd.github+json",
-          "X-GitHub-Api-Version": "2026-03-10",
-          "Content-Type": "application/json",
-        };
-        const baseApi = `https://api.github.com/repos/${encodeURIComponent(oauth.githubOwner)}/${encodeURIComponent(oauth.githubRepo)}/contents`;
-
-        transport = {
-          async getFileSha(path) {
-            const url = `${baseApi}/${path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(branch)}`;
-            const res = await fetch(url, { headers, cache: "no-store" });
-            if (res.status === 404) {
-              if (state.sourceShas.has(path)) throw new Error("Source file removed externally; reload before editing.");
-              return null;
-            }
-            if (!res.ok) throw new Error(`GET ${path} failed (${res.status})`);
-            const remote = await res.json();
-            if (state.sourceShas.has(path) && state.sourceShas.get(path) !== remote.sha) throw new Error("Source changed externally; reload before editing.");
-            return remote;
-          },
-          async putFile(path, contentBase64, sha) {
-            const url = `${baseApi}/${path.split("/").map(encodeURIComponent).join("/")}`;
-            const payload = { message: commitMessage, content: contentBase64, branch };
-            if (sha) payload.sha = sha;
-            const res = await fetch(url, {
-              method: "PUT",
-              headers,
-              body: JSON.stringify(payload),
-            });
-            if (!res.ok) {
-              const errBody = await res.text();
-              throw new Error(`PUT ${path} failed (${res.status}): ${errBody.slice(0, 200)}`);
-            }
-            const result = await res.json();
-            if (result.content?.sha && state.sourceShas.has(path)) state.sourceShas.set(path,result.content.sha);
-            return result;
-          },
-          async deleteFile(path, sha) {
-            const url = `${baseApi}/${path.split("/").map(encodeURIComponent).join("/")}`;
-            const res = await fetch(url, {
-              method: "DELETE",
-              headers,
-              body: JSON.stringify({ message: commitMessage, sha, branch }),
-            });
-            if (!res.ok) {
-              const errBody = await res.text();
-              throw new Error(`DELETE ${path} failed (${res.status}): ${errBody.slice(0, 200)}`);
-            }
-            return res.json();
-          },
-        };
-      }
-
-      const { trace } = await commitOperationsSerially(ops, transport);
-      for (const t of trace) {
-        state.commitLog.push(
-          `${new Date().toISOString()} | ${t.step} ${t.path}${t.sha ? ` (sha=${t.sha})` : ""}${t.commitSha ? ` -> commit ${t.commitSha}` : ""}`,
-        );
-      }
-      for (const kind of DATA_KINDS) {
-        state.original[kind] = deepClone(state.current[kind]);
-      }
-      state.stagedFiles.clear();
-      state.deletedFiles.clear();
-      state.orphanCandidateFiles.clear();
-
-      if (state.isMockMode) {
-        window.sessionStorage.setItem(
-          MOCK_STORE_KEY,
-          JSON.stringify({ data: state.current, commitLog: state.commitLog }),
-        );
-      }
-      if (els.quickCommitStatus) {
-        els.quickCommitStatus.textContent = `Committed ${ops.length} file(s). Public release requires separate review in GitHub Actions.`;
-      }
-    } catch (err) {
-      state.commitLog.push(`${new Date().toISOString()} | ERROR: ${err.message}`);
-      if (els.quickCommitStatus) {
-        els.quickCommitStatus.textContent = `Commit error: ${err.message}`;
-      }
-    }
-
+    state.saving=true;
+    if (els.quickCommitStatus) els.quickCommitStatus.textContent="Saving source changes…";
     renderAll();
+    try {
+      let trace;
+      if (state.isMockMode) {
+        const result = await commitOperationsSerially(ops,{
+          async getFileSha(path){return {sha:"mock-"+path};},
+          async putFile(){return {commit:{sha:"mock-commit"}};},
+          async deleteFile(){return {commit:{sha:"mock-delete"}};}
+        });
+        trace=result.trace;
+      } else {
+        const headers={Authorization:`Bearer ${state.auth.token}`,Accept:"application/vnd.github+json","Content-Type":"application/json"};
+        const root=`https://api.github.com/repos/${encodeURIComponent(oauth.githubOwner)}/${encodeURIComponent(oauth.githubRepo)}`;
+        const api=async(method,path,body)=>{
+          const response=await fetch(root+path,{method,headers,cache:"no-store",...(body?{body:JSON.stringify(body)}:{})});
+          if(!response.ok) throw new Error(`GitHub ${method} failed (HTTP ${response.status}). Check access and repository state.`);
+          return response.json();
+        };
+        const result=await commitAtomically(ops,api,branch,state.sourceHead,commitMessage);
+        state.sourceHead=result.head;
+        trace=result.trace;
+      }
+      for (const t of trace) state.commitLog.push(`${new Date().toISOString()} | ${t.step} ${t.path} ${t.commitSha||""}`);
+      for (const kind of DATA_KINDS) state.original[kind]=deepClone(state.current[kind]);
+      state.stagedFiles.clear();state.deletedFiles.clear();state.orphanCandidateFiles.clear();state.lastUploadReport=null;
+      if (state.isMockMode) window.sessionStorage.setItem(MOCK_STORE_KEY,JSON.stringify({data:state.current,commitLog:state.commitLog}));
+      if (els.quickCommitStatus) els.quickCommitStatus.textContent=`Saved ${ops.length} operation(s). Public release requires separate review in GitHub Actions.`;
+    } catch(err) {
+      state.commitLog.push(`${new Date().toISOString()} | ERROR: ${err.message}`);
+      if (els.quickCommitStatus) els.quickCommitStatus.textContent=`Save failed: ${err.message} Draft retained.`;
+    } finally {
+      state.saving=false;
+      renderAll();
+    }
   }
 
   async function verifyGitHubAccess(token) {
@@ -2673,9 +2647,13 @@ async function initAdminApp() {
       if (!state.isMockMode) {
         const headers = {Authorization: `Bearer ${token}`,Accept:"application/vnd.github+json"};
         try {
+          const branchRef=await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/refs/heads/${(oauth.branch||"main").split("/").map(encodeURIComponent).join("/")}`,{headers,cache:"no-store"});
+          if(!branchRef.ok)throw new Error("Cannot read current branch.");
+          const sourceHead=(await branchRef.json()).object?.sha;
+          if(!sourceHead)throw new Error("Missing source revision.");
           const loaded = await Promise.all(DATA_KINDS.map(async kind => {
             const path = DATA_FILES[kind];
-            const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}?ref=${encodeURIComponent(oauth.branch || "main")}`;
+            const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}?ref=${encodeURIComponent(sourceHead)}`;
             const response = await fetch(url,{headers,cache:"no-store"});
             if (!response.ok) throw new Error("Could not load "+path);
             const blob = await response.json();
@@ -2688,6 +2666,7 @@ async function initAdminApp() {
             state.current[record.kind] = deepClone(record.data);
             state.sourceShas.set(record.path,record.sha);
           }
+          state.sourceHead=sourceHead;
           state.missingFiles = [];
           state.stagedFiles.clear(); state.deletedFiles.clear(); state.orphanCandidateFiles.clear();
           state.lastUploadReport = null;
@@ -2748,7 +2727,8 @@ async function initAdminApp() {
 
     const sessionToken = window.sessionStorage.getItem(OAUTH_TOKEN_KEY);
     if (sessionToken && !params.get("code")) {
-      await verifyGitHubAccess(sessionToken);
+      try { await verifyGitHubAccess(sessionToken); }
+      catch { window.sessionStorage.removeItem(OAUTH_TOKEN_KEY); state.auth={status:"denied",login:null,token:null,detail:"Network verification failed. Retry owner access."}; renderAll(); }
       return;
     }
     if (!configComplete) {
@@ -2892,11 +2872,16 @@ async function initAdminApp() {
   });
 
   els.btnSignOut.addEventListener("click", () => {
+    if (state.saving || state.uploading) return;
+    if (getPendingOps().length && !window.confirm("Sign out and discard unsaved changes?")) return;
     window.sessionStorage.removeItem(OAUTH_TOKEN_KEY);
     window.sessionStorage.removeItem(OAUTH_STATE_KEY);
     if (state.isMockMode) {
       window.sessionStorage.setItem(MOCK_SIGNED_OUT_KEY, "1");
     }
+    state.current=deepClone(state.original);
+    state.stagedFiles.clear(); state.deletedFiles.clear(); state.orphanCandidateFiles.clear();
+    state.sourceHead=null; state.lastUploadReport=null;
     state.auth = {
       status: "signed_out",
       login: null,
@@ -2925,10 +2910,14 @@ async function initAdminApp() {
 
   for (const tab of els.tabs) {
     tab.addEventListener("click", () => {
+      if (state.saving || state.uploading) return;
       state.activeTab = tab.dataset.tab;
       renderAll();
     });
   }
 
+  window.addEventListener("beforeunload",e=>{
+    if(state.saving || state.uploading || getPendingOps().length){e.preventDefault();e.returnValue="";}
+  });
   await initAuth();
 }
