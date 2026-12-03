@@ -336,3 +336,85 @@
     gap: 0.1rem 0.5rem;
   }
 }
+
+/* Admin-only workspace layout. Public portfolio styles are unchanged. */
+.admin-main {
+  display: grid;
+  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem 2rem;
+  max-width: 76rem;
+}
+.admin-main > .admin-head,
+.admin-main > .admin-auth-panel,
+.admin-main > .admin-lint-summary { grid-column: 1 / -1; }
+.admin-main > .admin-auth-panel,
+.admin-main > .admin-lint-summary { margin-block: 0; }
+.admin-tabs-wrap {
+  position: sticky;
+  top: 1rem;
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+  padding: 0.75rem 0;
+  gap: 1rem;
+}
+.admin-tabs {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+}
+.admin-tabs .admin-tab {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  white-space: normal;
+  justify-content: flex-start;
+}
+.admin-tabs .admin-tab[aria-selected="true"] {
+  background: var(--paper-2);
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  text-decoration: none;
+}
+.admin-bar-actions { flex-direction: column; align-items: stretch; }
+.admin-bar-actions #btn-quick-commit { min-height: 44px; }
+.admin-editor { grid-column: 2; min-width: 0; padding: 0; }
+.admin-editor .admin-block,
+.admin-record-picker,
+.admin-removal-box,
+.admin-disclosure {
+  background: var(--paper-2);
+  border: 1px solid var(--rule-strong);
+  padding: 1rem;
+  margin-block: 0 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.admin-editor .admin-block .admin-block { background: transparent; }
+.admin-editor .admin-block[hidden] { display: none !important; }
+.admin-record-picker { background: #fff; }
+.admin-record-picker .meta { margin: 0.5rem 0 0; }
+.admin-disclosure > summary { cursor: pointer; font-weight: 600; min-height: 44px; padding-block: 0.55rem; }
+.admin-disclosure[open] > summary { margin-bottom: 0.75rem; }
+.admin-disclosure > .admin-upload-box,
+.admin-disclosure > .admin-block { margin: 0; }
+.admin-removal-box { border-left: 3px solid #a12626; background: #fff; }
+.admin-row-actions button { min-height: 44px; }
+.admin-input:focus-visible, .admin-select:focus-visible, .admin-textarea:focus-visible,
+.admin-main button:focus-visible, .admin-disclosure summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .admin-main { display: block; }
+  .admin-main > .admin-auth-panel, .admin-main > .admin-lint-summary { margin-block: 1rem; }
+  .admin-tabs-wrap { position: static; margin-block: 1rem; }
+  .admin-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-tabs .admin-tab { font-size: 1rem; }
+  .admin-editor { padding-top: 0.5rem; }
+  .admin-editor .admin-block, .admin-record-picker, .admin-disclosure, .admin-removal-box { padding: 0.85rem; }
+}
