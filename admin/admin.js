@@ -910,7 +910,7 @@ export function buildCommitOperations({
   return ops;
 }
 
-export async function commitAtomically(ops, api, branch, expectedHead, message) {
+export async function commitAtomically(ops, api, branch, expectedHead, message, requiredModelPaths=[]) {
   if (!ops.length) return {head:expectedHead,trace:[]};
   if (!expectedHead) throw new Error("No authenticated source revision; sign in again.");
   const refPath = "/git/refs/heads/" + branch.split("/").map(encodeURIComponent).join("/");
@@ -922,10 +922,16 @@ export async function commitAtomically(ops, api, branch, expectedHead, message) 
   if (listing.truncated || !Array.isArray(listing.tree)) throw new Error("Cannot verify complete source tree.");
   const existing = new Map(listing.tree.map(item=>[item.path,item]));
   const entries = [], seen = new Set();
+  const staged = new Set(ops.filter(op=>op.action==="upsert").map(op=>op.path));
+  const removed = new Set(ops.filter(op=>op.action==="delete").map(op=>op.path));
+  for(const path of requiredModelPaths) {
+    const old=existing.get(path);
+    if(removed.has(path) || (!staged.has(path) && (!old || old.type!=="blob" || old.mode==="120000"))) throw new Error("Model file is missing or invalid; select a real approved asset before saving.");
+  }
   for (const op of ops) {
     if (seen.has(op.path)) throw new Error("Duplicate operation path.");
     seen.add(op.path);
-    const model = /^assets\/models\/[a-z0-9][a-z0-9-]*\.(?:glb|stl|gltf)$/i.test(op.path);
+    const model = /^assets\/models\/[a-z0-9][a-z0-9_-]*\.(?:glb|stl|gltf)$/i.test(op.path);
     const json = Object.values(DATA_FILES).includes(op.path);
     if ((!json && !model) || (op.action==="delete" && !model)) throw new Error("Path outside editable source.");
     const old = existing.get(op.path);
@@ -1187,6 +1193,7 @@ async function initAdminApp() {
         (state.current.models?.models || []).forEach((m,i) => {
           const old = prior.get(m.id);
           if (!old || comparable(old) !== comparable(m)) {
+            if (!/^assets\/models\/[a-z0-9][a-z0-9_-]*\.(?:glb|stl|gltf)$/i.test(m.file||"")) schemaErrors.push({path:"models.models["+i+"].file",message:"Select a relative model asset in assets/models/."});
             const result = lintPortfolioPayload("models",{models:[m]});
             lintErrors.push(...result.errors.map(e => ({...e,path:e.path.replace("models.models[0]","models.models["+i+"]")})));
           }
@@ -2579,7 +2586,9 @@ async function initAdminApp() {
           if(!response.ok) throw new Error(`GitHub ${method} failed (HTTP ${response.status}). Check access and repository state.`);
           return response.json();
         };
-        const result=await commitAtomically(ops,api,branch,state.sourceHead,commitMessage);
+        const oldModels=new Map((state.original.models?.models||[]).map(m=>[m.id,m]));
+        const requiredModelPaths=(state.current.models?.models||[]).filter(m=>!oldModels.has(m.id)||oldModels.get(m.id).file!==m.file).map(m=>m.file);
+        const result=await commitAtomically(ops,api,branch,state.sourceHead,commitMessage,requiredModelPaths);
         state.sourceHead=result.head;
         trace=result.trace;
       }

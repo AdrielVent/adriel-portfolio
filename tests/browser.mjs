@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {readFileSync} from "node:fs";
+import {resolve} from "node:path";
+import {chromium,webkit} from "playwright";
+const root=resolve(import.meta.dirname,"..");
+const fixture={
+site:{owner:{name:"Example Student",location:"Example City",citizenship:"Not listed",availability:"Seeking internships",headline:"Mechanical engineering",tagline:"Design. Analyze. Build.",bio:"Example bio.",skills:["CAD"]},nav:[{label:"Projects",href:"#work"}],resume:{pdf:"assets/resume/example.pdf",updated:"Today"},contacts:[{label:"Email",value:"Contact",href:"mailto:example@example.com"}],oauth:{githubOwner:"example",githubRepo:"example",branch:"main",allowedLogin:"example",clientId:"",proxyUrl:""}},
+projects:{featured:{id:"feature",title:"Featured design",eyebrow:"Coursework",summary:"Engineering study.",metrics:[],href:"#work",modelId:""},projects:[{id:"project-a",order:1,group:"mechanical",title:"Example project",dates:"2026",context:"Coursework",summary:"Engineering study.",image:"",imageAlt:"",href:"",tags:[]}]},
+models:{models:["alpha","beta"].map((id,i)=>({id,order:i+1,title:"Example "+id,category:"Design",file:"assets/models/"+id+".stl",format:"stl",date:"2026",summary:"Engineering model.",specs:[{label:"Format",value:"STL"}],caseStudyHref:null,sourceNote:""}))},
+experience:{experience:[{id:"exp",order:1,org:"Example company",role:"Student",location:"Example City",dates:"2026",bullets:["Engineering work."]}],leadership:[{id:"lead",order:1,org:"Example club",role:"Member",dates:"2026",bullets:[]}],education:{school:"Example University",degree:"Engineering",expected:"2027",honors:["Example honor"]}},
+press:{items:[{id:"article",order:1,date:"2026",title:"Example article",org:"Example news",summary:"Student story.",href:""}]}
+};
+const allowed=new Set(["index.html","admin/index.html","admin/admin.js","admin/admin.css","assets/css/styles.css","assets/js/portfolio-render.js","assets/js/inline-editor.js"]);
+const server=createServer((req,res)=>{
+ const pathname=new URL(req.url,"http://localhost").pathname;
+ const match=pathname.match(/^\/assets\/data\/(\w+)\.json$/);
+ if(match&&fixture[match[1]]){res.writeHead(200,{"Content-Type":"application/json"});return res.end(JSON.stringify(fixture[match[1]]));}
+ const path=pathname==="/"?"index.html":pathname==="/admin/"?"admin/index.html":pathname.slice(1);
+ if(!allowed.has(path)){res.writeHead(404);return res.end("Not found");}
+ const type=path.endsWith(".js")?"text/javascript":path.endsWith(".css")?"text/css":"text/html";
+ res.writeHead(200,{"Content-Type":type});res.end(readFileSync(resolve(root,path)));
+});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const url="http://127.0.0.1:"+server.address().port;
+try{
+ for(const [name,engine,viewport] of [["Chromium",chromium,{width:1280,height:800}],["WebKit mobile",webkit,{width:390,height:844}]]){
+   const browser=await engine.launch({headless:true});
+   try{
+     const context=await browser.newContext({viewport});
+     await context.route("**/*",route=>route.request().url().startsWith(url)?route.continue():route.abort());
+     const page=await context.newPage();const errors=[];page.on("pageerror",error=>errors.push(error.message));
+     page.on("dialog",d=>d.accept());
+     await page.goto(url+"/");
+     await page.getByRole("heading",{name:"Example Student",exact:true}).waitFor();
+     for(const id of ["experience","work","press","contact"])assert.equal(await page.locator("#"+id).count(),1);
+     assert.ok(await page.getByRole("link",{name:"View resume (PDF)"}).isVisible());
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     await page.goto(url+"/admin/?mock=1");
+     await page.getByText("Mock Local Session: example").waitFor();
+     assert.ok(await page.locator("#btn-quick-commit").isDisabled());
+     await page.getByLabel("Headline",{exact:true}).fill("Edited headline");
+     await page.getByRole("tab",{name:"3D Models"}).click();
+     await page.getByLabel("Select a 3D model").selectOption("beta");
+     const record=page.locator('[data-item-id="beta"]');
+     await record.getByLabel("Title",{exact:true}).fill("Edited model");
+     await record.getByRole("button",{name:"Move up"}).click();
+     await record.getByRole("button",{name:"Remove model entry"}).click();
+     assert.equal(await page.locator('[data-item-id="beta"]').count(),0);
+     await page.locator("#orphan-file-cleanup input").check();
+     await page.getByRole("tab",{name:"Projects",exact:true}).click();
+     await page.locator('[data-item-id="project-a"]').getByLabel("Title",{exact:true}).fill("Edited project");
+     await page.getByRole("tab",{name:"Experience & Leadership"}).click();
+     await page.locator('[data-item-id="exp"]').getByLabel("Role",{exact:true}).fill("Edited role");
+     await page.getByRole("tab",{name:"Press & Articles"}).click();
+     await page.locator('[data-item-id="article"]').getByLabel("Title",{exact:true}).fill("Edited article");
+     await page.getByRole("tab",{name:/Review changes/}).click();
+     const msg=page.getByLabel("Commit message");
+     await msg.fill("");await msg.pressSequentially("Test draft save");
+     assert.equal(await msg.inputValue(),"Test draft save");
+     await page.locator("#btn-commit").click();
+     await page.getByText(/Saved \d+ operation/).waitFor();
+     assert.ok(await page.locator("#btn-quick-commit").isDisabled());
+     await page.reload();await page.getByText("Mock Local Session: example").waitFor();
+     await page.getByRole("tab",{name:"Profile & Links"}).click();
+     assert.equal(await page.getByLabel("Headline",{exact:true}).inputValue(),"Edited headline");
+     const denied=await context.newPage();
+     await denied.goto(url+"/admin/?mock=1&mockRole=nonowner");
+     await denied.getByText("Access Denied (403)",{exact:true}).waitFor();
+     assert.ok(await denied.getByLabel("Headline",{exact:true}).isDisabled());
+     assert.ok(await denied.locator("#btn-quick-commit").isDisabled());
+     assert.deepEqual(errors,[]);
+     console.log(name+": homepage, responsive width, mock authentication, model selection/reorder/removal, draft editing, commit typing, persistence and owner gate passed.");
+   }finally{await browser.close();}
+ }
+}finally{server.close();}

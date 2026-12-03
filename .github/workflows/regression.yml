@@ -1,0 +1,27 @@
+name: Portfolio regression tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate public release and atomic save logic
+        run: |
+          node --experimental-default-type=module --test tests/atomic.test.mjs
+          node --experimental-default-type=module scripts/check-release.mjs
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Browser regression tests (synthetic data only)
+        run: node tests/browser.mjs

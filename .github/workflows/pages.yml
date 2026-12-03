@@ -26,15 +26,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Stage reviewed public files only
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and stage reviewed files
         run: |
-          set -eu
-          mkdir -p _site
-          for file in index.html assets/css/styles.css assets/js/portfolio-render.js assets/js/inline-editor.js admin/index.html admin/admin.js admin/admin.css assets/data/site.json assets/data/projects.json assets/data/experience.json assets/data/press.json assets/resume/Adriel_Ventura_Resume.pdf; do
-            test -f "$file"
-            mkdir -p "_site/$(dirname "$file")"
-            cp "$file" "_site/$file"
-          done
+          node --experimental-default-type=module --test tests/atomic.test.mjs
+          node --experimental-default-type=module scripts/check-release.mjs --stage
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
