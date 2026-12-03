@@ -36,7 +36,8 @@
         }
       ],
       "caseStudyHref": "heat-sink.html",
-      "sourceNote": "Coursework project (ENGG 114 Heat Transfer, Hofstra University). Analysis and simulation only; not bench-tested."
+      "sourceNote": "Coursework project (ENGG 114 Heat Transfer, Hofstra University). Analysis and simulation only; not bench-tested.",
+      "publicationApproved": true
     },
     {
       "id": "cutter-lock-insert",
@@ -70,7 +71,8 @@
         }
       ],
       "caseStudyHref": null,
-      "sourceNote": "Stellant Systems co-op (June 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
+      "sourceNote": "Stellant Systems co-op (June 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown.",
+      "publicationApproved": false
     },
     {
       "id": "gasket-cutter-fixture",
@@ -104,7 +106,8 @@
         }
       ],
       "caseStudyHref": null,
-      "sourceNote": "Stellant Systems co-op (June 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
+      "sourceNote": "Stellant Systems co-op (June 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown.",
+      "publicationApproved": false
     },
     {
       "id": "gasket-compression-fixture",
@@ -138,7 +141,8 @@
         }
       ],
       "caseStudyHref": null,
-      "sourceNote": "Stellant Systems co-op (July 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
+      "sourceNote": "Stellant Systems co-op (July 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown.",
+      "publicationApproved": false
     },
     {
       "id": "gasket-cutter-assembly",
@@ -172,7 +176,8 @@
         }
       ],
       "caseStudyHref": null,
-      "sourceNote": "Stellant Systems co-op (August 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
+      "sourceNote": "Stellant Systems co-op (August 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown.",
+      "publicationApproved": false
     },
     {
       "id": "test-holder-fixture",
@@ -206,7 +211,8 @@
         }
       ],
       "caseStudyHref": null,
-      "sourceNote": "Stellant Systems co-op (July 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
+      "sourceNote": "Stellant Systems co-op (July 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown.",
+      "publicationApproved": false
     },
     {
       "id": "syringe-pouring-fixture",
@@ -240,7 +246,8 @@
         }
       ],
       "caseStudyHref": null,
-      "sourceNote": "Stellant Systems co-op (July 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
+      "sourceNote": "Stellant Systems co-op (July 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown.",
+      "publicationApproved": false
     },
     {
       "id": "fixture-holder-assembly",
@@ -274,7 +281,8 @@
         }
       ],
       "caseStudyHref": null,
-      "sourceNote": "Stellant Systems co-op (August 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
+      "sourceNote": "Stellant Systems co-op (August 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown.",
+      "publicationApproved": false
     },
     {
       "id": "leak-test-gasket-mold",
@@ -304,7 +312,8 @@
         }
       ],
       "caseStudyHref": null,
-      "sourceNote": "Stellant Systems co-op (November 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
+      "sourceNote": "Stellant Systems co-op (November 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown.",
+      "publicationApproved": false
     },
     {
       "id": "leak-test-fixture-cover",
@@ -334,7 +343,8 @@
         }
       ],
       "caseStudyHref": null,
-      "sourceNote": "Stellant Systems co-op (November 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
+      "sourceNote": "Stellant Systems co-op (November 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown.",
+      "publicationApproved": false
     },
     {
       "id": "leak-test-fixture-printed",
@@ -364,7 +374,8 @@
         }
       ],
       "caseStudyHref": null,
-      "sourceNote": "Stellant Systems co-op (November 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown."
+      "sourceNote": "Stellant Systems co-op (November 2026). Published with written supervisor clearance; metadata scrubbed, no company drawings or part numbers shown.",
+      "publicationApproved": false
     },
     {
       "id": "asme-shpe",
@@ -394,7 +405,8 @@
         }
       ],
       "caseStudyHref": null,
-      "sourceNote": "Hofstra ASME & SHPE student leadership outreach model (Fall 2026)."
+      "sourceNote": "Hofstra ASME & SHPE student leadership outreach model (Fall 2026).",
+      "publicationApproved": true
     }
   ]
 }

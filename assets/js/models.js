@@ -17,7 +17,8 @@ import { GLTFLoader } from "../vendor/GLTFLoader.js";
 // ── State ─────────────────────────────────────────────────────────────────
 let models = [];
 let current = 0;
-let spinning = true;
+let spinning = false;
+let loadVersion = 0;
 let dragStart = null;
 let swipeStart = null;
 let renderer = null;
@@ -37,6 +38,7 @@ let dragYaw = 0;
 const app       = document.getElementById("models-app");
 const stage     = document.getElementById("model-stage");
 const statusEl  = document.getElementById("viewer-status");
+const messageEl = document.getElementById("gallery-message");
 const liveEl    = document.getElementById("models-live");
 const dialEl    = document.getElementById("models-dial");
 const counter   = document.getElementById("model-counter");
@@ -56,24 +58,28 @@ init();
 
 async function init() {
   try {
-    const res = await fetch("assets/data/models.json?v=20261127d");
+    const res = await fetch("assets/data/models.json", {cache:"no-cache"});
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
-    models = Array.isArray(data) ? data : (data.models || []);
+    models = (Array.isArray(data) ? data : (data.models || [])).filter(m=>m.publicationApproved===true && !/mona|itar|export.control|proprietary|stellant|co-op|employer/i.test([m.id,m.title,m.sourceNote].join(" "))).sort((a,b)=>(a.order||0)-(b.order||0));
   } catch (e) {
-    if (statusEl) statusEl.textContent = "Could not load model list.";
+    if (messageEl) messageEl.textContent = "Could not load the model library. Try refreshing.";
     return;
   }
 
   if (!Array.isArray(models) || models.length === 0) {
-    if (statusEl) statusEl.textContent = "No models found.";
+    if (messageEl) messageEl.textContent = "No models are currently published.";
     return;
   }
 
+  if (messageEl) messageEl.textContent = models.length + (models.length===1?" model":" models");
   buildDial();
-  initRenderer();
-  bindEvents();
   if (app) app.hidden = false;
+  if (btnPrev) btnPrev.disabled = models.length<2;
+  if (btnNext) btnNext.disabled = models.length<2;
+  try { initRenderer(); }
+  catch { if(statusEl)statusEl.textContent="Interactive 3D is unavailable on this device. Model information remains accessible."; }
+  bindEvents();
   await loadModel(0);
 }
 
@@ -154,11 +160,7 @@ function initRenderer() {
   // Keyboard rotate
   canvas.addEventListener("keydown", onKey);
 
-  // Touch swipe on the stage for carousel navigation
-  if (stage) {
-    stage.addEventListener("pointerdown", onSwipeStart, { passive: true });
-    stage.addEventListener("pointerup", onSwipeEnd);
-  }
+  // Drag rotates geometry. Model changes use the separate selection controls.
 }
 
 function resize() {
@@ -209,7 +211,7 @@ function setSpin(on) {
     btnPause.setAttribute("aria-pressed", String(on));
     btnPause.textContent = on ? "Pause rotation" : "Resume rotation";
   }
-  if (on) startSpin(); else stopSpin();
+  if (on && renderer) startSpin(); else stopSpin();
 }
 
 // ── Model loading + disposal ──────────────────────────────────────────────
@@ -218,18 +220,18 @@ function disposeGroup(grp) {
   grp.traverse(function (obj) {
     if (obj.geometry) obj.geometry.dispose();
     if (obj.material) {
-      if (Array.isArray(obj.material)) {
-        obj.material.forEach(function (mat) { mat.dispose(); });
-      } else {
-        obj.material.dispose();
+      for (const mat of Array.isArray(obj.material)?obj.material:[obj.material]){
+        for(const value of Object.values(mat))if(value?.isTexture)value.dispose();
+        mat.dispose();
       }
     }
   });
-  pivot.remove(grp);
+  if(pivot)pivot.remove(grp);
 }
 
 async function loadModel(idx) {
   const m = models[idx];
+  const version = ++loadVersion;
   current = idx;
 
   updateInfo(m, idx);
@@ -237,8 +239,10 @@ async function loadModel(idx) {
 
   if (liveEl) liveEl.textContent = "Model " + (idx + 1) + " of " + models.length + ": " + m.title;
 
+  if (!renderer) return;
   disposeGroup(meshGroup);
   meshGroup = null;
+  render();
 
   if (statusEl) statusEl.textContent = "Loading model\u2026";
   stopSpin();
@@ -246,6 +250,7 @@ async function loadModel(idx) {
   try {
     const fileType = m.format || m.type || (m.file && m.file.endsWith(".stl") ? "stl" : "glb");
     const group = await loadFile(m.file, fileType);
+    if(version!==loadVersion){disposeGroup(group);return;}
     meshGroup = group;
 
     // Centre and normalise
@@ -259,9 +264,8 @@ async function loadModel(idx) {
     if (statusEl) statusEl.textContent = "Drag to rotate \u00b7 arrow keys turn \u00b7 R resets view";
 
     setSpin(spinning);
-    startSpin();
   } catch (err) {
-    if (statusEl) statusEl.textContent = "Model could not be loaded.";
+    if (version===loadVersion && statusEl) statusEl.textContent = "Model could not be loaded. Select another model or refresh.";
   }
 }
 

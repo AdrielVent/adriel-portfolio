@@ -1,13 +1,28 @@
-import {readFileSync,existsSync,lstatSync,cpSync,mkdirSync,rmSync} from "node:fs";
+import {readFileSync,existsSync,lstatSync,cpSync,mkdirSync,rmSync,writeFileSync} from "node:fs";
 import {resolve,dirname} from "node:path";
 import {validateSchema,lintPortfolioPayload} from "../admin/admin.js";
 const root=resolve(import.meta.dirname,"..");
 export const releaseFiles=[
   "index.html","assets/css/styles.css","assets/js/portfolio-render.js","assets/js/inline-editor.js",
   "admin/index.html","admin/admin.js","admin/admin.css","assets/data/site.json","assets/data/projects.json",
-  "assets/data/experience.json","assets/data/press.json","assets/resume/Adriel_Ventura_Resume.pdf"
+  "assets/data/experience.json","assets/data/press.json","assets/resume/Adriel_Ventura_Resume.pdf",
+  "models.html","assets/css/models.css","assets/js/models.js",
+  "assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js"
 ];
 const errors=[];
+let publicModels=[];
+try {
+  const source=JSON.parse(readFileSync(resolve(root,"assets/data/models.json"),"utf8"));
+  publicModels=(source.models||[]).filter(m=>m.publicationApproved===true);
+  for(const [i,m] of publicModels.entries()){
+    if(/mona|itar|export.control|proprietary|stellant|co-op|employer/i.test([m.id,m.title,m.sourceNote].join(" "))) {errors.push("Model "+i+": restricted or employer-origin record cannot be released.");continue;}
+    if(!/^assets\/models\/[a-z0-9][a-z0-9_-]*\\.(stl|glb)$/i.test(m.file||"") || !["stl","glb"].includes(m.format) || !m.file.toLowerCase().endsWith("."+m.format)) {errors.push("Model "+i+": unsupported asset path or format.");continue;}
+    if(!releaseFiles.includes(m.file))releaseFiles.push(m.file);
+    const {caseStudyHref,...safe}=m;publicModels[i]=safe;
+  }
+  const schema=validateSchema("models",{models:publicModels}),lint=lintPortfolioPayload("models",{models:publicModels});
+  for(const e of [...schema.errors,...lint.errors])errors.push("Public model: "+e.path+" did not pass validation.");
+}catch {errors.push("Could not validate model publication list.");}
 for(const path of releaseFiles)if(!existsSync(resolve(root,path))||!lstatSync(resolve(root,path)).isFile())errors.push("Required release file missing: "+path);
 const data={};
 for(const kind of ["site","projects","experience","press"]){
@@ -36,12 +51,13 @@ if(data.projects){link(data.projects.featured?.href,"Featured project");for(cons
 if(data.press)for(const [i,p] of (data.press.items||[]).entries())link(p.href,"Press "+i);
 if(errors.length){console.error(errors.join("\n"));process.exitCode=1;}
 else{
-  console.log("Release validation passed: "+releaseFiles.length+" explicitly listed files, 4 public datasets and local links.");
+  console.log("Release validation passed: "+releaseFiles.length+" explicitly listed files, 4 public datasets, "+publicModels.length+" selected models and local links.");
   if(process.argv.includes("--stage")){
     const out=resolve(root,"_site");
     rmSync(out,{recursive:true,force:true});
     mkdirSync(out,{recursive:true});
     for(const path of releaseFiles){const target=resolve(out,path);mkdirSync(dirname(target),{recursive:true});cpSync(resolve(root,path),target);}
-    console.log("Staged reviewed file list; no model assets included.");
+    writeFileSync(resolve(out,"assets/data/models.json"),JSON.stringify({models:publicModels},null,2)+"\n");
+    console.log("Staged reviewed files and "+publicModels.length+" individually selected models; full admin model data is not included.");
   }
 }

@@ -13,7 +13,7 @@ function renderPortfolio(data,main,nav){
  const o=site.owner||{},ed=experience.education||{};
  const root=node("div");
  const intro=add(root,"section",null,"intro wrap recruiter-intro");
- add(intro,"p",o.headline,"intro-eyebrow");add(intro,"h1",o.name);add(intro,"p",o.tagline,"intro-tagline");add(intro,"p",o.bio,"lede");add(intro,"p",o.availability,"intro-availability");
+ add(intro,"p",o.headline,"intro-eyebrow");add(intro,"h1",o.name);if(o.tagline)add(intro,"p",o.tagline,"intro-tagline");add(intro,"p",o.bio,"lede");add(intro,"p",o.availability,"intro-availability");
  const actions=add(intro,"ul",null,"recruiter-actions");const resume=safeHref(site.resume?.pdf);
  if(resume)link(add(actions,"li"),"View resume (PDF)",resume,"recruiter-action recruiter-action--primary");
  for(const c of site.contacts||[])if(/email|linkedin/i.test(c.label))link(add(actions,"li"),c.label,c.href,"recruiter-action");
@@ -25,6 +25,7 @@ function renderPortfolio(data,main,nav){
  if((experience.leadership||[]).length){const d=add(ex,"details",null,"recruiter-details");add(d,"summary","Engineering leadership");const ul=add(d,"ul");for(const r of sorted(experience.leadership)){const li=add(ul,"li");add(li,"strong",r.role+" · "+r.org);if(r.dates)add(li,"span"," — "+r.dates);for(const b of r.bullets||[])add(li,"p",b);}}
  if(o.skills?.length){const d=add(ex,"details",null,"recruiter-details");add(d,"summary","Technical skills");add(d,"p",o.skills.join(" · "));}
  const work=section(root,"work","Selected engineering projects");
+ const galleryLine=add(work,"p",null,"gallery-link");link(galleryLine,"Browse interactive CAD models", "models.html","more");
  const f=projects.featured||{};const art=add(work,"article");add(art,"p",f.eyebrow,"meta");add(art,"h3",f.title);add(art,"p",f.summary);
  if(f.metrics?.length){const dl=add(art,"dl",null,"facts");for(const m of f.metrics){const d=add(dl,"div");add(d,"dt",m.label);add(d,"dd",m.value);}}
  if(f.href!=="#work")link(art,"Project details",f.href,"more");

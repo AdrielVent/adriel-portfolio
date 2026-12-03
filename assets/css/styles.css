@@ -425,3 +425,8 @@ main { counter-reset: chapter; }
   .recruiter-action { width: 100%; }
   .compact-roles > li { padding: 0.8rem 0; }
 }
+
+/* CAD is the visual focus; keep supporting navigation quiet. */
+.gallery-link { margin: 0 0 1.25rem; }
+.recruiter-actions .recruiter-action:not(.recruiter-action--primary) { border-color: transparent; padding-inline: .5rem; text-decoration: underline; }
+.models-stage { background: var(--plate); }

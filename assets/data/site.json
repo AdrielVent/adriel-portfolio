@@ -5,7 +5,7 @@
     "citizenship": "Not listed",
     "availability": "Expected graduation: December 2027 · Seeking Summer 2027 internships",
     "headline": "Mechanical engineering · Aerospace",
-    "tagline": "Design. Analyze. Build.",
+    "tagline": "",
     "bio": "Mechanical engineering student at Hofstra University, focused on aerospace hardware, thermal analysis and mechanical design.",
     "skills": [
       "SOLIDWORKS",
@@ -27,6 +27,10 @@
     {
       "label": "Projects",
       "href": "#work"
+    },
+    {
+      "label": "3D Models",
+      "href": "models.html"
     },
     {
       "label": "Resume",

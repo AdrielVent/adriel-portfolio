@@ -48,7 +48,7 @@ Each kind of content has its own shape. There are no repeated rounded cards.
 | Content | Pattern |
 |---|---|
 | Header | Name (home link) left, four text links right. Wraps to two short lines on phones; 44px tap targets |
-| Intro | Name wordmark, concise tagline, one paragraph, availability, direct resume/email/LinkedIn actions. No hero image |
+| Intro | Name wordmark, plain engineering description, availability, direct resume/email/LinkedIn links. The CAD gallery is linked from the header and projects. |
 | Featured project | Two columns: render on the plate (7fr) and a definition list of objective / contribution / result (5fr) |
 | Other projects | Ruled rows: title and context on the left (15rem), problem / contribution / status on the right |
 | Experience | Compact ordered list of ruled rows near the top of the homepage; role and one short description. Skills and honors are expandable. |
@@ -89,3 +89,9 @@ Looked at before the October 2026 editorial redesign. They were inputs, not temp
 | [iaolo/iA-Fonts](https://github.com/iaolo/iA-Fonts) (commit c658867) | OFL, plus iA usage guidelines | Looked at and **not used**: its guidelines ask that themes not imitate iA Writer, so the typewriter face is Courier Prime instead |
 
 Earlier references (bchiang7/v4, MIT MechE Communication Lab guide, BU ENG portfolio guide, three-cad-viewer) are listed in `SOURCES.md`.
+
+## Gallery restoration (December 2026)
+
+Use the existing CAD viewer and actual model geometry, not decorative graphics. Rotation is off by default; separate controls select models. The source library stays editable; the release script emits only individually selected non-employer model records and their assets. The two initial selections are identified as coursework and student-club work in existing repository metadata. This is not a legal clearance determination.
+
+Design references: [MIT MechE portfolio guide](https://mitcommlab.mit.edu/meche/commkit/portfolio/), [NN/g minimalist design](https://www.nngroup.com/articles/aesthetic-minimalist-design/), [three.js GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html).

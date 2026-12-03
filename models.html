@@ -1,530 +1,61 @@
 <!doctype html>
-<html lang="en" data-darkreader-mode="dynamic" data-darkreader-scheme="dark" data-darkreader-proxy-injected="true"><head><style class="darkreader darkreader--root-vars" media="screen"></style><style class="darkreader darkreader--variables" media="screen">:root {
-   --darkreader-neutral-background: var(--darkreader-background-ffffff, #181a1b);
-   --darkreader-neutral-text: var(--darkreader-text-000000, #e8e6e3);
-   --darkreader-selection-background: var(--darkreader-background-0060d4, #004daa);
-   --darkreader-selection-text: var(--darkreader-text-ffffff, #e8e6e3);
-}</style><style class="darkreader darkreader--inline" media="screen">[data-darkreader-inline-bgcolor] {
-  background-color: var(--darkreader-inline-bgcolor) !important;
-}
-[data-darkreader-inline-bgimage] {
-  background-image: var(--darkreader-inline-bgimage) !important;
-}
-[data-darkreader-inline-border] {
-  border-color: var(--darkreader-inline-border) !important;
-}
-[data-darkreader-inline-border-bottom] {
-  border-bottom-color: var(--darkreader-inline-border-bottom) !important;
-}
-[data-darkreader-inline-border-left] {
-  border-left-color: var(--darkreader-inline-border-left) !important;
-}
-[data-darkreader-inline-border-right] {
-  border-right-color: var(--darkreader-inline-border-right) !important;
-}
-[data-darkreader-inline-border-top] {
-  border-top-color: var(--darkreader-inline-border-top) !important;
-}
-[data-darkreader-inline-boxshadow] {
-  box-shadow: var(--darkreader-inline-boxshadow) !important;
-}
-[data-darkreader-inline-color] {
-  color: var(--darkreader-inline-color) !important;
-}
-[data-darkreader-inline-fill] {
-  fill: var(--darkreader-inline-fill) !important;
-}
-[data-darkreader-inline-stroke] {
-  stroke: var(--darkreader-inline-stroke) !important;
-}
-[data-darkreader-inline-outline] {
-  outline-color: var(--darkreader-inline-outline) !important;
-}
-[data-darkreader-inline-stopcolor] {
-  stop-color: var(--darkreader-inline-stopcolor) !important;
-}
-[data-darkreader-inline-bg] {
-  background: var(--darkreader-inline-bg) !important;
-}
-[data-darkreader-inline-border-short] {
-  border: var(--darkreader-inline-border-short) !important;
-}
-[data-darkreader-inline-border-bottom-short] {
-  border-bottom: var(--darkreader-inline-border-bottom-short) !important;
-}
-[data-darkreader-inline-border-left-short] {
-  border-left: var(--darkreader-inline-border-left-short) !important;
-}
-[data-darkreader-inline-border-right-short] {
-  border-right: var(--darkreader-inline-border-right-short) !important;
-}
-[data-darkreader-inline-border-top-short] {
-  border-top: var(--darkreader-inline-border-top-short) !important;
-}
-[data-darkreader-inline-invert] {
-    filter: invert(100%) hue-rotate(180deg);
-}</style><style class="darkreader darkreader--invert" media="screen">c-wiz div > svg > circle, .jfk-bubble.gtx-bubble, .captcheck_answer_label > input + img, span#closed_text > img[src^="https://www.gstatic.com/images/branding/googlelogo"], span[data-href^="https://www.hcaptcha.com/"] > #icon, img.Wirisformula, a[data-testid="headerMediumLogo"]>svg, .d2l-navigation-link-image-container, .d2l-iframe-loading-container, div.mc-ip-hide[style*="background: rgb(255, 255, 255) !important"], [style*="color: rgb(0, 0, 1) !important;"] {
-    filter: invert(100%) hue-rotate(180deg) contrast(90%) !important;
-}</style><style class="darkreader darkreader--text" media="screen"></style><style class="darkreader darkreader--user-agent" media="screen">@layer darkreader {
-html {
-    background-color: var(--darkreader-background-ffffff, #181a1b) !important;
-}
-html {
-    color-scheme: dark !important;
-}
-iframe {
-    color-scheme: dark !important;
-}
-html, body {
-    background-color: var(--darkreader-background-ffffff, #181a1b);
-}
-html, body {
-    border-color: var(--darkreader-border-4c4c4c, #736b5e);
-    color: var(--darkreader-text-000000, #e8e6e3);
-}
-a {
-    color: var(--darkreader-text-0040ff, #3391ff);
-}
-table {
-    border-color: var(--darkreader-border-808080, #545b5e);
-}
-mark {
-    color: var(--darkreader-text-000000, #e8e6e3);
-}
-::placeholder {
-    color: var(--darkreader-text-a9a9a9, #b2aba1);
-}
-input:-webkit-autofill,
-textarea:-webkit-autofill,
-select:-webkit-autofill {
-    background-color: var(--darkreader-background-faffbd, #404400) !important;
-    color: var(--darkreader-text-000000, #e8e6e3) !important;
-}
-::selection {
-    background-color: var(--darkreader-background-0060d4, #004daa) !important;
-    color: var(--darkreader-text-ffffff, #e8e6e3) !important;
-}
-::-moz-selection {
-    background-color: var(--darkreader-background-0060d4, #004daa) !important;
-    color: var(--darkreader-text-ffffff, #e8e6e3) !important;
-}
-}</style><style class="darkreader darkreader--fallback" media="screen"></style><style class="darkreader darkreader-layers" media="screen">@layer darkreader</style>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>3D Models Library — Adriel Ventura</title>
-    <meta name="description" content="Interactive 3D Models Library: 12 engineering CAD assemblies from Adriel Ventura's co-op at Stellant Systems and coursework at Hofstra. Rotate and inspect every model in the browser.">
-    <link rel="canonical" href="https://adrielvent.github.io/adriel-portfolio/models.html">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="3D Models Library — Adriel Ventura">
-    <meta property="og:description" content="12 engineering CAD assemblies, rotatable in-browser.">
-    <meta property="og:url" content="https://adrielvent.github.io/adriel-portfolio/models.html">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;family=Courier+Prime&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/styles.css"><style class="darkreader darkreader--sync" media="screen"></style>
-    <link rel="stylesheet" href="assets/css/models.css"><style class="darkreader darkreader--sync" media="screen"></style>
-    <link rel="stylesheet" href="assets/css/inline-editor.css"><style class="darkreader darkreader--sync" media="screen"></style>
-    <script type="importmap">
-      { "imports": { "three": "./assets/vendor/three.module.min.js" } }
-    </script>
-  <meta name="darkreader" content="dd27b025f5ca4edbb00213129eef207f"><style class="darkreader darkreader--override" media="screen">c-wiz div {
-    --action-items-action-item-background-color: var(--darkreader-neutral-background) !important;
-}
-.jfk-bubble.gtx-bubble {
-    background-color: white !important;
-}
-.vimvixen-hint {
-    background-color: var(--darkreader-background-ffd76e, #684b00) !important;
-    border-color: var(--darkreader-background-c59d00, #9e7e00) !important;
-    color: var(--darkreader-text-302505, #d7d4cf) !important;
-}
-#vimvixen-console-frame {
-    color-scheme: light !important;
-}
-::placeholder {
-    opacity: 0.5 !important;
-}
-#edge-translate-panel-body,
-.MuiTypography-body1,
-.nfe-quote-text {
-    color: var(--darkreader-neutral-text) !important;
-}
-gr-main-header {
-    background-color: var(--darkreader-background-add8e6, #1b4958) !important;
-}
-.tou-z65h9k,
-.tou-mignzq,
-.tou-1b6i2ox,
-.tou-lnqlqk {
-    background-color: var(--darkreader-neutral-background) !important;
-}
-.tou-75mvi {
-    background-color: var(--darkreader-background-cfecf5, #0f3a47) !important;
-}
-.tou-ta9e87,
-.tou-1w3fhi0,
-.tou-1b8t2us,
-.tou-py7lfi,
-.tou-1lpmd9d,
-.tou-1frrtv8,
-.tou-17ezmgn {
-    background-color: var(--darkreader-background-f5f5f5, #1e2021) !important;
-}
-.tou-uknfeu {
-    background-color: var(--darkreader-background-faedda, #432c09) !important;
-}
-.tou-6i3zyv {
-    background-color: var(--darkreader-background-85c3d8, #245d70) !important;
-}
-div.mermaid-viewer-control-panel .btn {
-    background-color: var(--darkreader-neutral-background);
-    fill: var(--darkreader-neutral-text);
-}
-svg g rect.er {
-    fill: var(--darkreader-neutral-background) !important;
-}
-svg g rect.er.entityBox {
-    fill: var(--darkreader-neutral-background) !important;
-}
-svg g rect.er.attributeBoxOdd {
-    fill: var(--darkreader-neutral-background) !important;
-}
-svg g rect.er.attributeBoxEven {
-    fill: var(--darkreader-selection-background);
-    fill-opacity: 0.8 !important;
-}
-svg rect.er.relationshipLabelBox {
-    fill: var(--darkreader-neutral-background) !important;
-}
-svg g g.nodes rect,
-svg g g.nodes polygon {
-    fill: var(--darkreader-neutral-background) !important;
-}
-svg g rect.task {
-    fill: var(--darkreader-selection-background) !important;
-}
-svg line.messageLine0,
-svg line.messageLine1 {
-    stroke: var(--darkreader-neutral-text) !important;
-}
-div.mermaid .actor {
-    fill: var(--darkreader-neutral-background) !important;
-}
-mitid-authenticators-code-app > .code-app-container {
-    background-color: white !important;
-    padding-top: 1rem;
-}
-iframe#unpaywall[src$="unpaywall.html"] {
-    color-scheme: light !important;
-}
-select {
-    --darkreader-bg--form-control-background-color: rgba(22, 22, 22, 0) !important;
-}
-body#tumblr {
-    --darkreader-bg--secondary-accent: 31, 32, 34 !important;
-    --darkreader-bg--white: 23, 23, 23 !important;
-    --darkreader-text--black: 228, 224, 218 !important;
-}
-:host {
-    --d2l-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
-    --d2l-button-icon-background-color-hover: var(--darkreader-bg--d2l-color-gypsum) !important;
-    --d2l-color-ferrite: var(--darkreader-neutral-text) !important;
-    --d2l-color-sylvite: var(--darkreader-bg--d2l-color-sylvite) !important;
-    --d2l-dropdown-background-color: var(--darkreader-neutral-background) !important;
-    --d2l-dropdown-border-color: var(--darkreader-border--d2l-color-mica) !important;
-    --d2l-input-backgroud-color: var(--darkreader-neutral-background) !important;
-    --d2l-menu-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
-    --d2l-tooltip-background-color: var(--darkreader-neutral-background) !important;
-    --d2l-tooltip-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
-}
-:host([_floating]) .d2l-floating-buttons-container {
-    background-color: var(--darkreader-neutral-background) !important;
-    border-top-color: var(--darkreader-border--d2l-color-mica) !important;
-    opacity: 0.88 !important;
-}
-d2l-card {
-    background: var(--darkreader-neutral-background) !important;
-    border-color: var(--darkreader-border--d2l-color-gypsum) !important;
-}
-d2l-dropdown-content > div,
-d2l-menu-item {
-    background-color: var(--darkreader-neutral-background) !important;
-    border-radius: 10px !important;
-}
-d2l-empty-state-simple {
-    border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
-}
-.d2l-button-filter > ul > li > a.vui-button {
-    border-color: var(--darkreader-border--d2l-color-mica) !important;
-}
-.d2l-label-text:has(.d2l-button-subtle-content):hover,
-.d2l-label-text:has(.d2l-button-subtle-content):focus,
-.d2l-label-text:has(.d2l-button-subtle-content):active {
-    background-color: var(--darkreader-bg--d2l-color-gypsum) !important;
-}
-.d2l-navigation-centerer {
-    color: inherit !important;
-}
-.d2l-tabs-layout {
-    border-color: var(--darkreader-border--d2l-color-gypsum) !important;
-}
-.d2l-input,
-.d2l-calendar-date,
-.d2l-htmleditor-container {
-    background-color: var(--darkreader-neutral-background) !important;
-}
-.d2l-collapsible-panel {
-    border: 1px solid var(--darkreader-border--d2l-color-mica) !important;
-    border-radius: 0.4rem !important;
-}
-.d2l-collapsible-panel-divider {
-    border-bottom: 1px solid var(--darkreader-border--d2l-color-mica) !important;
-}
-.d2l-w2d-flex {
-    border-bottom: 2px solid var(--darkreader-border--d2l-color-mica) !important;
-}
-.d2l-collapsible-panel scrolled,
-.d2l-collapsible-panel-header,
-.d2l-w2d-collection-fixed {
-    background-color: var(--darkreader-neutral-background) !important;
-}
-.d2l-loading-spinner-bg {
-    fill: var(--darkreader-bg--d2l-color-gypsum) !important;
-}
-.d2l-loading-spinner-bg-stroke {
-    stroke: var(--darkreader-border--d2l-color-mica) !important;
-}
-.d2l-loading-spinner-wrapper svg path,
-.d2l-loading-spinner-wrapper svg circle {
-    fill: var(--darkreader-neutral-background) !important;
-}
-.d2l-twopanelselector-side.d2l-twopanelselector-side-sep {
-    background: var(--darkreader-bg--d2l-color-mica) !important;
-}
-.d2l-le-TreeAccordionItem-anchor::before {
-    background: var(--darkreader-bg--d2l-color-corundum) !important;
-}
-table[class|="moz-header"] {
-    background: none;
-}
-*[style*="color: rgba(0,0,0,"]:not([style*="color: rgba(0,0,0,0)"]),
-*[style*="color: rgba(0, 0, 0,"]:not([style*="color: rgba(0, 0, 0, 0)"]),
-*[style*="color:#000"]:not(.cell-input > span),
-*[style*="color:black"]:not(.cell-input > span),
-*[style*="color:#282828"]:not(.cell-input > span),
-*[style*="color:#444"]:not(.cell-input > span),
-*[style*="color: #222222"]:not(.cell-input > span) {
-    color: var(--darkreader-neutral-text) !important;
-}
-*[style*="background:#fff"],
-*[style*="background-color:#fff"],
-*[style*="background: #fff"],
-*[style*="background: rgb(255, 255, 255)"] {
-    background: var(--darkreader-neutral-background) !important;
-}
-*[bgcolor="#F5F5F5"],
-*[style*="background-color: #F5F5F5"] {
-    background: var(--darkreader-background-f5f5f5, #1e2021) !important;
-}
-*[style*="background: #e6e6e6"] {
-    background: var(--darkreader-background-e6e6e6, #26292b) !important;
-}
-body[style*="background: rgb(255, 255, 255) !important"] *:not(a),
-.body[style*="background-color: rgb(254, 254, 254) !important"] *:not(a) {
-    background-color: var(--darkreader-neutral-background) !important;
-}
-div[style*="www.gstatic.com/android/"] {
-    background: none !important;
-}
-*[style*="background:#f9f9f9"] {
-    background: var(--darkreader-background-f9f9f9, #1b1e1f) !important;
-}
-body.mediawiki.skin-vector #mw-page-base {
-    background-image: none !important;
-}
-.overflow-hidden .spinning-bg,
-.overflow-hidden .solid-bg {
-    background: transparent !important;
-}
-*[style*="color: rgb(0,0,0) !imoprtant"][style*="--darkreader-inline-color"],
-*[style*="color: rgb(0, 0, 0) !important"][style*="--darkreader-inline-color"] {
-    -webkit-text-fill-color: var(--darkreader-inline-color) !important;
-}
-[class*="v-col--cols"] {
-    --v-col-is-grow:  !important;
-}
-.border-b {
-    border-bottom-style: var(--tw-border-style) !important;
-}
-td[background="https://services.google.com/fh/files/emails/bg_grey.png"] {
-    background-image: none !important;
-}
-embed[type="application/pdf"][src="about:blank"] { filter: invert(100%) contrast(90%); }</style></head>
-  <body class="">
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-      <div class="wrap">
-        <a class="site-name" href="./">Adriel Ventura</a>
-        <nav aria-label="Primary">
-          <ul class="site-nav">
-            <li><a href="index.html#work">Work</a></li>
-            <li><a href="models.html" aria-current="page">Models</a></li>
-            <li><a href="index.html#experience">Experience</a></li>
-            <li><a href="assets/resume/Adriel_Ventura_Resume.pdf">Resume</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
-          </ul>
-        </nav>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Models | Adriel Ventura</title>
+  <meta name="description" content="Selected CAD models from mechanical engineering coursework and student projects.">
+  <link rel="canonical" href="https://adrielvent.github.io/adriel-portfolio/models.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&family=Courier+Prime&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=gallery-20261203">
+  <link rel="stylesheet" href="assets/css/models.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap">
+    <a class="site-name" href="index.html">Adriel Ventura</a>
+    <nav aria-label="Primary"><ul class="site-nav">
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#work">Projects</a></li>
+      <li><a href="models.html" aria-current="page">3D Models</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul></nav>
+  </div></header>
+  <main id="main">
+    <section class="intro wrap models-head">
+      <h1>3D Models</h1>
+      <p class="lede">Selected CAD work. Inspect the geometry and read the design context for each model.</p>
+      <p id="gallery-message" class="meta" role="status">Loading model library…</p>
+      <noscript><p>Enable JavaScript to inspect the interactive models.</p></noscript>
+    </section>
+    <section class="wrap" id="models-app" hidden aria-label="CAD library">
+      <div class="models-dial-wrap"><ul id="models-dial" class="models-dial" aria-label="Choose model"></ul></div>
+      <div class="models-layout">
+        <div>
+          <div class="plate models-stage" id="model-stage" aria-label="Model viewport"></div>
+          <p class="meta" id="viewer-status" role="status">Choose a model.</p>
+          <div class="models-controls">
+            <button type="button" class="button" id="btn-prev">Previous model</button>
+            <button type="button" class="button" id="btn-next">Next model</button>
+            <button type="button" class="button" id="btn-pause" aria-pressed="false">Resume rotation</button>
+            <button type="button" class="button" id="btn-reset">Reset view</button>
+          </div>
+        </div>
+        <div>
+          <p id="model-counter" class="meta models-counter"></p>
+          <h2 id="model-title-display" class="models-title"></h2>
+          <p id="model-context" class="meta models-context"></p>
+          <dl class="facts models-facts"><div><dt>Design context</dt><dd id="model-problem"></dd></div><div><dt>Project source / contribution</dt><dd id="model-contribution"></dd></div></dl>
+          <div class="models-specs-wrap"><table class="models-specs"><caption>Specifications</caption><thead><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead><tbody id="model-specs-body"></tbody></table></div>
+          <p id="model-status" class="models-status"></p>
+        </div>
       </div>
-    </header>
-
-    <main id="main">
-      <section class="section wrap models-head" aria-labelledby="models-title">
-        <div class="section-head">
-          <h2 id="models-title">3D Models Library</h2>
-          <p>12 models &amp; assemblies · rotate in-browser</p>
-        </div>
-        <p class="narrow">
-          Supervisor-cleared CAD assemblies from my co-op at Stellant Systems and
-          coursework at Hofstra. All co-op models are described in words only —
-          no company drawings or proprietary data are shown. Metadata has been
-          sanitized; source files are on request.
-        </p>
-      </section>
-
-      <!-- No-JS fallback: shown when JS is off; hidden when JS loads -->
-      <noscript>
-        <section class="section wrap" aria-labelledby="noscript-title">
-          <h2 id="noscript-title" class="visually-hidden">Model list (no JavaScript)</h2>
-          <ul class="work-list models-noscript-list">
-            <li>
-              <div><h3>15-Fin Aluminum Heat Sink</h3><p class="meta">ENGG 114 Heat Transfer, Hofstra · Spring 2026</p></div>
-              <div class="body"><p><strong>Problem.</strong> Keep a 100 W CPU at or below 85 °C on existing mounts. <strong>Contribution.</strong> All of it: concept screening, MATLAB resistance model, CAD, Fusion 360 thermal study. <strong>Status.</strong> Modeled and analyzed. Not built or bench-tested.</p></div>
-            </li>
-            <li>
-              <div><h3>Gasket Cutting Fixture Assembly</h3><p class="meta">Stellant Systems co-op · 2026</p></div>
-              <div class="body"><p><strong>Problem.</strong> Cutting O-rings to multiple diameters with repeatable blade alignment. <strong>Contribution.</strong> Designed fixture over four FDM iterations; applied GD&amp;T and tolerance stack-up; now in shop-floor use. <strong>Status.</strong> Built and in shop-floor use.</p></div>
-            </li>
-            <li>
-              <div><h3>Multi-Diameter Gasket Cutter v5</h3><p class="meta">Stellant Systems co-op · 2026</p></div>
-              <div class="body"><p><strong>Problem.</strong> Single cutter body for multiple gasket diameters. <strong>Status.</strong> In use.</p></div>
-            </li>
-            <li>
-              <div><h3>Altitude-Chamber Leak-Test Fixture</h3><p class="meta">Stellant Systems co-op · 2026</p></div>
-              <div class="body"><p><strong>Problem.</strong> Hold a hermetic unit under altitude-chamber vacuum to verify seal integrity. <strong>Status.</strong> Design complete; leak test pending.</p></div>
-            </li>
-            <li>
-              <div><h3>Silicone Gasket Injection Mold</h3><p class="meta">Stellant Systems co-op · 2026</p></div>
-              <div class="body"><p><strong>Problem.</strong> Mold to cast a custom silicone gasket profile. <strong>Status.</strong> Mold printed; leak test pending.</p></div>
-            </li>
-            <li>
-              <div><h3>Leak-Test Fixture v2</h3><p class="meta">Stellant Systems co-op · 2026</p></div>
-              <div class="body"><p><strong>Problem.</strong> Revised fixture after first leak-test iteration. <strong>Status.</strong> Iterated from v1.</p></div>
-            </li>
-            <li>
-              <div><h3>O-Ring Cutter Locking Mechanism</h3><p class="meta">Stellant Systems co-op · 2026</p></div>
-              <div class="body"><p><strong>Problem.</strong> Lock the blade holder at the correct cut height. <strong>Status.</strong> In use.</p></div>
-            </li>
-            <li>
-              <div><h3>Syringe and Fluid Rig Assembly</h3><p class="meta">Stellant Systems co-op · 2026</p></div>
-              <div class="body"><p><strong>Problem.</strong> Hold a syringe at a fixed angle for controlled silicone pouring. <strong>Status.</strong> In use.</p></div>
-            </li>
-            <li>
-              <div><h3>Syringe Pouring Tool</h3><p class="meta">Stellant Systems co-op · 2026</p></div>
-              <div class="body"><p><strong>Problem.</strong> Custom syringe tip for precise silicone delivery. <strong>Status.</strong> In use.</p></div>
-            </li>
-            <li>
-              <div><h3>Cup Silicone Pour Test Fixture</h3><p class="meta">Stellant Systems co-op · 2026</p></div>
-              <div class="body"><p><strong>Problem.</strong> Test cup to verify silicone mix ratio before production. <strong>Status.</strong> Used for process validation.</p></div>
-            </li>
-            <li>
-              <div><h3>ASME-SHPE Chapter Logo Assembly</h3><p class="meta">ASME and SHPE, Hofstra · 2026</p></div>
-              <div class="body"><p><strong>Problem.</strong> 3D-printable combined logo for chapter events. <strong>Status.</strong> Printed and displayed at chapter events.</p></div>
-            </li>
-          </ul>
-        </section>
-      </noscript>
-
-      <!-- JS-driven carousel: hidden until JS initializes it -->
-      <section class="section wrap models-viewer-section" id="models-app" aria-labelledby="viewer-heading">
-        <h2 id="viewer-heading" class="visually-hidden">3D model viewer</h2>
-
-        <!-- Dial / Circular Index Strip placed at the top for immediate access -->
-        <nav class="models-dial-wrap" aria-label="Model index">
-          <ol class="models-dial" id="models-dial" role="list">
-            <!-- Populated by JS -->
-          <li class="is-active"><button type="button" aria-label="Model 1: DFMA 15-Fin Aluminum Heat Sink" aria-current="true"><span class="dial-num" aria-hidden="true">[01]</span><span>DFMA 15-Fin</span></button></li><li><button type="button" aria-label="Model 2: O-Ring Cutter Locking Insert (v1)" aria-current="false"><span class="dial-num" aria-hidden="true">[02]</span><span>O-Ring Cutter</span></button></li><li><button type="button" aria-label="Model 3: Gasket Cutter Prototype Guide (v2)" aria-current="false"><span class="dial-num" aria-hidden="true">[03]</span><span>Gasket Cutter</span></button></li><li><button type="button" aria-label="Model 4: Gasket Compression &amp; Alignment Fixture (v3)" aria-current="false"><span class="dial-num" aria-hidden="true">[04]</span><span>Gasket Compression</span></button></li><li><button type="button" aria-label="Model 5: Multi-Diameter O-Ring Cutter Assembly (v4/v5 Release)" aria-current="false"><span class="dial-num" aria-hidden="true">[05]</span><span>Multi-Diameter O-Ring</span></button></li><li><button type="button" aria-label="Model 6: Silicone Pour Test-Holder Fixture (v1)" aria-current="false"><span class="dial-num" aria-hidden="true">[06]</span><span>Silicone Pour</span></button></li><li><button type="button" aria-label="Model 7: Silicone Syringe-Pouring Tool (v2)" aria-current="false"><span class="dial-num" aria-hidden="true">[07]</span><span>Silicone Syringe-Pouring</span></button></li><li><button type="button" aria-label="Model 8: Silicone Pour Fixture Holder Assembly (v3)" aria-current="false"><span class="dial-num" aria-hidden="true">[08]</span><span>Silicone Pour</span></button></li><li><button type="button" aria-label="Model 9: Silicone Gasket Injection Mold" aria-current="false"><span class="dial-num" aria-hidden="true">[09]</span><span>Silicone Gasket</span></button></li><li><button type="button" aria-label="Model 10: Altitude-Chamber Leak-Test Fixture Cover" aria-current="false"><span class="dial-num" aria-hidden="true">[10]</span><span>Altitude-Chamber Leak-Test</span></button></li><li><button type="button" aria-label="Model 11: Altitude-Chamber Leak-Test Assembly (Full Rig)" aria-current="false"><span class="dial-num" aria-hidden="true">[11]</span><span>Altitude-Chamber Leak-Test</span></button></li><li><button type="button" aria-label="Model 12: Hofstra ASME &amp; SHPE Chapter Logo Plaque" aria-current="false"><span class="dial-num" aria-hidden="true">[12]</span><span>Hofstra ASME</span></button></li></ol>
-        </nav>
-
-        <!-- Two-column layout: 7fr viewport / 5fr info panel -->
-        <div class="models-layout">
-
-          <!-- LEFT: 3D Viewport -->
-          <div class="models-stage-col">
-            <div class="viewer plate models-stage" id="model-stage" role="img" aria-label="3D model viewport" aria-describedby="model-title-display">
-              <!-- Canvas injected by JS -->
-            <canvas tabindex="0" role="img" aria-label="3D model — drag to rotate, arrow keys to turn, R to reset" data-engine="three.js r164" width="703" height="527"></canvas></div>
-
-            <!-- Viewport controls -->
-            <div class="viewer-controls models-controls" id="viewer-controls">
-              <button class="button" type="button" id="btn-prev" aria-label="Previous model">← Prev</button>
-              <button class="button" type="button" id="btn-next" aria-label="Next model">Next →</button>
-              <button class="button" type="button" id="btn-pause" aria-pressed="true">Pause rotation</button>
-              <button class="button" type="button" id="btn-reset" aria-label="Reset view">Reset view</button>
-            </div>
-            <p class="viewer-status" id="viewer-status" aria-live="polite">Drag to rotate · arrow keys turn · R resets view</p>
-          </div>
-
-          <!-- RIGHT: Info panel -->
-          <div class="models-info-col" id="model-info">
-            <p class="meta models-counter" id="model-counter" aria-live="polite">1 / 12</p>
-            <h3 class="models-title" id="model-title-display">DFMA 15-Fin Aluminum Heat Sink</h3>
-            <p class="meta models-context" id="model-context">Thermal Design &amp; Simulation · Spring 2026</p>
-
-            <dl class="facts models-facts">
-              <div>
-                <dt>Problem</dt>
-                <dd id="model-problem">Forced-convection 15-fin Al 6061-T6 heat sink sized for a 50.8 × 50.8 mm, 100 W CPU in 25 °C ambient air (85 °C limit, 70 °C target). MATLAB resistance model predicts 69.85 °C (0.4485 °C/W) and Fusion 360 steady-state FEA predicts 69.775 °C max; cut mass 27.5% vs. 17-fin baseline (75.3 g to 54.6 g). Bench test pending.</dd>
-              </div>
-              <div>
-                <dt>My contribution</dt>
-                <dd id="model-contribution">Coursework project (ENGG 114 Heat Transfer, Hofstra University). Analysis and simulation only; not bench-tested.</dd>
-              </div>
-            </dl>
-
-            <div id="model-specs-wrap" class="models-specs-wrap">
-              <table class="models-specs" id="model-specs" aria-label="Model specifications">
-                <thead><tr><th scope="col">Spec</th><th scope="col">Value</th></tr></thead>
-                <tbody id="model-specs-body"><tr><th scope="row">Material</th><td>Al 6061-T6</td></tr><tr><th scope="row">Fins &amp; spacing</th><td>15 fins · 2.557 mm gap</td></tr><tr><th scope="row">Predicted temp</th><td>69.85 °C (MATLAB) / 69.775 °C max (Fusion 360)</td></tr><tr><th scope="row">Mass</th><td>54.6 g (−27.5% vs. 75.3 g baseline)</td></tr><tr><th scope="row">Format</th><td>STL (844 triangles)</td></tr><tr><th scope="row">Status</th><td>Modeled &amp; analyzed; bench validation pending</td></tr></tbody>
-              </table>
-            </div>
-
-            <p class="models-status" id="model-status">Modeled &amp; analyzed; bench validation pending</p>
-            <p class="meta models-privacy">
-              Co-op models: described with manager approval. No company drawings or proprietary data shown.
-            </p>
-          </div>
-        </div>
-
-        <!-- aria-live region for title changes (screen readers) -->
-        <p class="visually-hidden" id="models-live" aria-live="polite" aria-atomic="true">Model 1 of 12: DFMA 15-Fin Aluminum Heat Sink</p>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <h2>Credits</h2>
-        <ul>
-          <li>Type: <a href="https://github.com/adobe-fonts/source-serif">Source Serif 4</a> and <a href="https://github.com/adobe-fonts/source-sans">Source Sans 3</a> by Adobe, and <a href="https://fonts.google.com/specimen/Courier+Prime">Courier Prime</a> by Alan Dague-Greene, all under the SIL Open Font License, via Google Fonts.</li>
-          <li>3D viewer: <a href="https://github.com/mrdoob/three.js">three.js</a> r164, STLLoader and GLTFLoader (MIT).</li>
-          <li>Resume layout: <a href="https://github.com/jakegut/resume">jakegut/resume</a>, based on <a href="https://github.com/sb2nov/resume">sb2nov/resume</a>.</li>
-          <li>Design references, no code copied: <a href="https://github.com/TimWitzdam/astro-minimal-portfolio-template">TimWitzdam/astro-minimal-portfolio-template</a>, <a href="https://github.com/moeyua/astro-theme-typography">moeyua/astro-theme-typography</a>, <a href="https://github.com/lowinertia/free-to-engineer-portfolio-template">lowinertia/free-to-engineer-portfolio-template</a>, <a href="https://github.com/pacocoursey/paco">pacocoursey/paco</a>, <a href="https://github.com/riggraz/no-style-please">riggraz/no-style-please</a>, <a href="https://github.com/edwardtufte/tufte-css">edwardtufte/tufte-css</a>. Details in <a href="https://github.com/AdrielVent/adriel-portfolio/blob/main/DESIGN.md">DESIGN.md</a>.</li>
-        </ul>
-      <p class="meta admin-trigger-wrap"><button type="button" id="admin-login-btn" class="admin-trigger-btn" aria-label="Log into direct on-page editor">Admin Mode</button></p></div>
-    </footer>
-
-    <script type="module" src="assets/js/models.js?v=20261127d"></script>
-    <script defer="" src="assets/js/inline-editor.js"></script>
-  
-
+      <p id="models-live" class="sr-only" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p><a href="index.html#work">Back to engineering projects</a></p><p><a href="admin/?tab=models">Manage models</a></p></div></footer>
+  <script type="module" src="assets/js/models.js?v=gallery-20261203"></script>
 </body></html>

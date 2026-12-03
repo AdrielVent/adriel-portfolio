@@ -1784,7 +1784,7 @@ async function initAdminApp() {
     ]);
     uploadPanel.open = Boolean(state.lastUploadReport || state.stagedFiles.size);
     mount.append(uploadPanel);
-    mount.append(el("p",{className:"meta",textContent:"Model edits affect repository source only. Models are excluded from the current public release manifest. Unchanged legacy model warnings do not block removal; new or changed records must pass validation."}));
+    mount.append(el("p",{className:"meta",textContent:"All models remain manageable here. Only selected, release-eligible models are staged for public viewing. Employer-origin and potentially restricted records remain excluded. Changes require a reviewed deployment."}));
     if (!data.models.length) mount.append(el("p", { className: "meta", textContent: "No model entries. Add a new entry only for material authorized for public release." }));
 
     data.models.forEach((model, idx) => {
@@ -1876,6 +1876,7 @@ async function initAdminApp() {
             }),
           ),
           makeField("Source Note", makeInput(model.sourceNote, (v) => (model.sourceNote = v)), true),
+          el("label",{className:"admin-check-label"},[el("input",{type:"checkbox",checked:model.publicationApproved===true,disabled:!editable,onChange:e=>{if(e.target.checked&&/mona|itar|export.control|proprietary|stellant|co-op|employer/i.test([model.id,model.title,model.sourceNote].join(" "))){e.target.checked=false;window.alert("Employer-origin or potentially restricted model: excluded from public release.");return;}if(e.target.checked&&!window.confirm("Confirm that this model is independently owned or explicitly authorized for public release.")){e.target.checked=false;return;}model.publicationApproved=e.target.checked;updateStatusAndCommitControls();}}),document.createTextNode("Include in public model gallery")]),
           makeField("Summary", makeTextarea(model.summary, (v) => (model.summary = v)), true),
           makeField("Viewer context (optional)", makeInput(model.context, (v) => (model.context = v)), true),
           makeField("Engineering problem (optional)", makeTextarea(model.problem, (v) => (model.problem = v)), true),
