@@ -56,6 +56,15 @@ function link(value,label){
 if(data.site){link(data.site.resume?.pdf,"Resume");for(const [i,n] of (data.site.nav||[]).entries())link(n.href,"Navigation "+i);for(const [i,c] of (data.site.contacts||[]).entries())link(c.href,"Contact "+i);}
 if(data.projects){link(data.projects.featured?.href,"Featured project");link(data.projects.featured?.image,"Featured image");for(const [i,p] of (data.projects.projects||[]).entries()){link(p.href,"Project "+i);link(p.image,"Project image "+i);}}
 if(data.press)for(const [i,p] of (data.press.items||[]).entries())link(p.href,"Press "+i);
+for(const page of ["index.html","models.html","heat-sink.html"]){
+  try{
+    const html=readFileSync(resolve(root,page),"utf8");
+    for(const m of html.matchAll(/(?:src|href)="(assets\/[^"]+|(?:models|heat-sink|index)\.html(?:#[^"]*)?)"/g)){
+      const path=m[1].split(/[?#]/)[0];
+      if(!releaseFiles.includes(path)&&path!=="assets/data/models.json")errors.push(page+": unstaged local dependency "+path);
+    }
+  }catch{errors.push(page+": unreadable page.");}
+}
 if(errors.length){console.error(errors.join("\n"));process.exitCode=1;}
 else{
   console.log("Release validation passed: "+releaseFiles.length+" explicitly listed files, 4 public datasets, "+publicModels.length+" selected models and local links.");

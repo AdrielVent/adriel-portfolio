@@ -12,8 +12,10 @@ experience:{experience:[{id:"exp",order:1,org:"Example company",role:"Student",l
 press:{items:[{id:"article",order:1,date:"2026",title:"Example article",org:"Example news",summary:"Student story.",href:""}]}
 };
 const allowed=new Set(["index.html","models.html","heat-sink.html","assets/js/main.js","admin/index.html","admin/admin.js","admin/admin.css","assets/css/styles.css","assets/css/models.css","assets/js/portfolio-render.js","assets/js/inline-editor.js","assets/js/models.js","assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js"]);
+Object.assign(fixture.projects.featured,{href:"heat-sink.html",image:"assets/projects/heat-sink-render-top.png",imageAlt:"Example heat sink",imageCaption:"Academic CAD example"});
 fixture.models.models[0].publicationApproved=true;
 const syntheticStl="solid example\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid example\n";
+for(const figure of ["assets/projects/heat-sink-render-top.png","assets/projects/heat-sink-matlab-resistance-mass.png","assets/projects/heat-sink-convection-sensitivity.png","assets/projects/heat-sink-fusion-15fin-result.png","assets/projects/heat-sink-fusion-17fin-result.png","assets/projects/heat-sink-drawing-15fin.png"])allowed.add(figure);
 const server=createServer((req,res)=>{
  const pathname=new URL(req.url,"http://localhost").pathname;
  const match=pathname.match(/^\/assets\/data\/(\w+)\.json$/);
@@ -21,7 +23,7 @@ const server=createServer((req,res)=>{
  if(pathname==="/assets/models/alpha.stl"){res.writeHead(200,{"Content-Type":"model/stl"});return res.end(syntheticStl);}
  const path=pathname==="/"?"index.html":pathname==="/admin/"?"admin/index.html":pathname.slice(1);
  if(!allowed.has(path)){res.writeHead(404);return res.end("Not found");}
- const type=path.endsWith(".js")?"text/javascript":path.endsWith(".css")?"text/css":"text/html";
+ const type=path.endsWith(".js")?"text/javascript":path.endsWith(".css")?"text/css":path.endsWith(".png")?"image/png":"text/html";
  res.writeHead(200,{"Content-Type":type});res.end(readFileSync(resolve(root,path)));
 });
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
@@ -45,10 +47,17 @@ try{
      assert.ok(await page.locator("#btn-next").isDisabled());
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
      assert.equal(await page.getByRole("button",{name:/Model 2:/}).count(),0);
-     await page.goto(url+"/heat-sink.html");
+     await page.goto(url+"/");
+     await page.getByRole("link",{name:"Read the engineering case study"}).waitFor();
+     await page.getByAltText("Example heat sink").scrollIntoViewIfNeeded();
+     await page.waitForFunction(()=>{const i=document.querySelector(".engineering-feature img");return i?.complete&&i.naturalWidth>0});
+     await page.getByRole("link",{name:"Read the engineering case study"}).click();
      await page.getByRole("heading",{name:/Heat sink for a 100/}).waitFor();
      assert.ok(await page.getByRole("heading",{name:"Results and limitations",exact:true}).isVisible());
      assert.ok(await page.getByRole("link",{name:"Inspect the CAD model in 3D"}).isVisible());
+     const figure=page.locator(".case-render img");await figure.scrollIntoViewIfNeeded();
+     await page.waitForFunction(()=>{const i=document.querySelector(".case-render img");return i?.complete&&i.naturalWidth>0});
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
      await page.goto(url+"/admin/?mock=1");
      await page.getByText("Mock Local Session: example").waitFor();
      assert.ok(await page.locator("#btn-quick-commit").isDisabled());
