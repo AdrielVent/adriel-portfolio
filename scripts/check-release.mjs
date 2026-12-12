@@ -3,7 +3,7 @@ import {resolve,dirname} from "node:path";
 import {validateSchema,lintPortfolioPayload} from "../admin/admin.js";
 const root=resolve(import.meta.dirname,"..");
 export const releaseFiles=[
-  "index.html","lunar-rover-thermal.html","uav-research.html","draft.html","assets/css/draft-editor.css","assets/js/draft-editor.js","assets/css/styles.css","assets/js/portfolio-render.js","assets/js/inline-editor.js",
+  "index.html","scholarship-profile.html","funding-resources.html","assets/css/scholarships.css","assets/js/funding-resources.js","lunar-rover-thermal.html","uav-research.html","draft.html","assets/css/draft-editor.css","assets/js/draft-editor.js","assets/css/styles.css","assets/js/portfolio-render.js","assets/js/inline-editor.js",
   "admin/index.html","admin/admin.js","admin/admin.css","assets/data/site.json","assets/data/projects.json",
   "assets/data/experience.json","assets/data/press.json","assets/resume/Adriel_Ventura_Resume.pdf",
   "models.html","assets/css/models.css","assets/js/models.js",
@@ -56,7 +56,7 @@ function link(value,label){
 if(data.site){link(data.site.resume?.pdf,"Resume");for(const [i,n] of (data.site.nav||[]).entries())link(n.href,"Navigation "+i);for(const [i,c] of (data.site.contacts||[]).entries())link(c.href,"Contact "+i);}
 if(data.projects){link(data.projects.featured?.href,"Featured project");link(data.projects.featured?.image,"Featured image");for(const [i,p] of (data.projects.projects||[]).entries()){link(p.href,"Project "+i);link(p.image,"Project image "+i);}}
 if(data.press)for(const [i,p] of (data.press.items||[]).entries())link(p.href,"Press "+i);
-for(const page of ["index.html","models.html","heat-sink.html","lunar-rover-thermal.html","uav-research.html","draft.html"]){
+for(const page of ["index.html","models.html","heat-sink.html","lunar-rover-thermal.html","uav-research.html","draft.html","scholarship-profile.html","funding-resources.html"]){
   try{
     const html=readFileSync(resolve(root,page),"utf8");
     for(const m of html.matchAll(/(?:src|href)="(assets\/[^"]+|(?:models|heat-sink|index)\.html(?:#[^"]*)?)"/g)){

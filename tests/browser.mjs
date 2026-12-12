@@ -11,7 +11,7 @@ models:{models:["alpha","beta"].map((id,i)=>({id,order:i+1,title:"Example "+id,c
 experience:{experience:[{id:"exp",order:1,org:"Example company",role:"Student",location:"Example City",dates:"2026",bullets:["Engineering work."]}],leadership:[{id:"lead",order:1,org:"Example club",role:"Member",dates:"2026",bullets:[]}],education:{school:"Example University",degree:"Engineering",expected:"2027",honors:["Example honor"]}},
 press:{items:[{id:"article",order:1,date:"2026",title:"Example article",org:"Example news",summary:"Student story.",href:""}]}
 };
-const allowed=new Set(["draft.html","assets/css/draft-editor.css","assets/js/draft-editor.js","index.html","models.html","heat-sink.html","assets/js/main.js","admin/index.html","admin/admin.js","admin/admin.css","assets/css/styles.css","assets/css/models.css","assets/js/portfolio-render.js","assets/js/inline-editor.js","assets/js/models.js","assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js"]);
+const allowed=new Set(["scholarship-profile.html","funding-resources.html","assets/css/scholarships.css","assets/js/funding-resources.js","draft.html","assets/css/draft-editor.css","assets/js/draft-editor.js","index.html","models.html","heat-sink.html","assets/js/main.js","admin/index.html","admin/admin.js","admin/admin.css","assets/css/styles.css","assets/css/models.css","assets/js/portfolio-render.js","assets/js/inline-editor.js","assets/js/models.js","assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js"]);
 Object.assign(fixture.projects.featured,{href:"heat-sink.html",image:"assets/projects/heat-sink-render-top.png",imageAlt:"Example heat sink",imageCaption:"Academic CAD example"});
 fixture.models.models[0].publicationApproved=true;
 const syntheticStl="solid example\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid example\n";
@@ -70,6 +70,24 @@ try{
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
      await page.getByRole("button",{name:"Discard draft"}).click();
      assert.equal(await page.getByLabel("Name",{exact:true}).inputValue(),"Example Student");
+     await page.goto(url+"/funding-resources.html");
+     await page.getByRole("heading",{name:"Engineering student funding resources",exact:true}).waitFor();
+     await page.getByText("9 of 9 resources",{exact:true}).waitFor();
+     await page.getByLabel("Filter by type").selectOption("Scholarship");
+     await page.getByText("4 of 9 resources",{exact:true}).waitFor();
+     await page.locator('[data-save="eaa"]').check();
+     await page.getByLabel("Filter by type").selectOption("saved");
+     await page.getByText("1 of 9 resources",{exact:true}).waitFor();
+     await page.reload();
+     await page.getByText("9 of 9 resources",{exact:true}).waitFor();
+     assert.ok(await page.locator('[data-save="eaa"]').isChecked());
+     await page.getByRole("button",{name:"Clear saved list"}).click();
+     assert.ok(!(await page.locator('[data-save="eaa"]').isChecked()));
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     await page.goto(url+"/scholarship-profile.html");
+     await page.getByRole("heading",{name:"Education, leadership and service",exact:true}).waitFor();
+     assert.ok(await page.getByRole("link",{name:"University announcement"}).isVisible());
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
      await page.goto(url+"/admin/?mock=1");
      await page.getByText("Mock Local Session: example").waitFor();
      assert.ok(await page.locator("#btn-quick-commit").isDisabled());
