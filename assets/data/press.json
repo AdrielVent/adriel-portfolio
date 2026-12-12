@@ -6,12 +6,21 @@
       "date": "Sep. 18, 2026",
       "title": "Engineering His Path to the Future",
       "org": "Hofstra News",
-      "summary": "University profile.",
+      "summary": "Hofstra profile of my mechanical engineering co-op and how coursework connects to industry.",
       "href": "https://news.hofstra.edu/2026/09/18/engineering-his-path-to-the-future/"
     },
     {
-      "id": "hofstra-chronicle",
+      "id": "hofstra-lions-den",
       "order": 2,
+      "date": "Nov. 30, 2026",
+      "title": "Hofstra Student Entrepreneurs Bring Bold Ideas to Lion’s Den Pitch Competition",
+      "org": "Hofstra News",
+      "summary": "Third place for VNUA Connect, a student organization discovery project.",
+      "href": "https://news.hofstra.edu/2026/11/30/hofstra-student-entrepreneurs-bring-bold-ideas-to-lions-den-pitch-competition/"
+    },
+    {
+      "id": "hofstra-chronicle",
+      "order": 3,
       "date": "2025 – Present",
       "title": "Stories for The Hofstra Chronicle",
       "org": "The Hofstra Chronicle",

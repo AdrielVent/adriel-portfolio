@@ -11,7 +11,7 @@ models:{models:["alpha","beta"].map((id,i)=>({id,order:i+1,title:"Example "+id,c
 experience:{experience:[{id:"exp",order:1,org:"Example company",role:"Student",location:"Example City",dates:"2026",bullets:["Engineering work."]}],leadership:[{id:"lead",order:1,org:"Example club",role:"Member",dates:"2026",bullets:[]}],education:{school:"Example University",degree:"Engineering",expected:"2027",honors:["Example honor"]}},
 press:{items:[{id:"article",order:1,date:"2026",title:"Example article",org:"Example news",summary:"Student story.",href:""}]}
 };
-const allowed=new Set(["index.html","models.html","heat-sink.html","assets/js/main.js","admin/index.html","admin/admin.js","admin/admin.css","assets/css/styles.css","assets/css/models.css","assets/js/portfolio-render.js","assets/js/inline-editor.js","assets/js/models.js","assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js"]);
+const allowed=new Set(["draft.html","assets/css/draft-editor.css","assets/js/draft-editor.js","index.html","models.html","heat-sink.html","assets/js/main.js","admin/index.html","admin/admin.js","admin/admin.css","assets/css/styles.css","assets/css/models.css","assets/js/portfolio-render.js","assets/js/inline-editor.js","assets/js/models.js","assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js"]);
 Object.assign(fixture.projects.featured,{href:"heat-sink.html",image:"assets/projects/heat-sink-render-top.png",imageAlt:"Example heat sink",imageCaption:"Academic CAD example"});
 fixture.models.models[0].publicationApproved=true;
 const syntheticStl="solid example\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid example\n";
@@ -38,7 +38,7 @@ try{
      page.on("dialog",d=>d.accept());
      await page.goto(url+"/");
      await page.getByRole("heading",{name:"Example Student",exact:true}).waitFor();
-     for(const id of ["experience","work","press","contact"])assert.equal(await page.locator("#"+id).count(),1);
+     for(const id of ["experience","work","leadership","press","contact"])assert.equal(await page.locator("#"+id).count(),1);
      assert.ok(await page.getByRole("link",{name:"View resume (PDF)"}).isVisible());
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
      await page.getByRole("link",{name:"Browse interactive CAD models"}).click();
@@ -58,6 +58,18 @@ try{
      const figure=page.locator(".case-render img");await figure.scrollIntoViewIfNeeded();
      await page.waitForFunction(()=>{const i=document.querySelector(".case-render img");return i?.complete&&i.naturalWidth>0});
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     await page.goto(url+"/draft.html");
+     await page.getByText("Local draft ready. Nothing was published.").waitFor();
+     await page.getByLabel("Name",{exact:true}).fill("Example edited student");
+     await page.getByRole("button",{name:"Preview",exact:true}).click();
+     await page.locator("#draft-preview-mount").getByRole("heading",{name:"Example edited student",exact:true}).waitFor();
+     await page.getByRole("button",{name:"Save on this device"}).click();
+     await page.reload();
+     await page.getByText("Local draft ready. Nothing was published.").waitFor();
+     assert.equal(await page.getByLabel("Name",{exact:true}).inputValue(),"Example edited student");
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     await page.getByRole("button",{name:"Discard draft"}).click();
+     assert.equal(await page.getByLabel("Name",{exact:true}).inputValue(),"Example Student");
      await page.goto(url+"/admin/?mock=1");
      await page.getByText("Mock Local Session: example").waitFor();
      assert.ok(await page.locator("#btn-quick-commit").isDisabled());
