@@ -3,7 +3,7 @@
     "id": "dfma-heatsink",
     "title": "100 W CPU heat sink design study",
     "eyebrow": "Hofstra coursework · Heat transfer",
-    "summary": "Designed a forced-convection heat sink for a 100 W CPU. Compared fin configurations using a MATLAB thermal-resistance model and Fusion 360 simulation. The selected 15-fin concept predicts 69.85 °C without contact resistance; it has not been built or bench tested.",
+    "summary": "I compared 15- and 17-fin aluminum heat sinks for a 100 W CPU. I chose the lighter 15-fin design to improve tool clearance: the model estimates a 27.5% mass reduction and a 69.85 °C chip temperature with zero interface resistance. This is a design study, not a bench-tested result.",
     "metrics": [
       {
         "label": "Design heat load",
@@ -34,20 +34,53 @@
       "order": 1,
       "group": "thermal",
       "title": "Lunar rover thermal concept",
-      "dates": "",
-      "context": "NASA L'SPACE Mission Concept Academy · Team 6 · Thermal role",
-      "summary": "Contributed to a student mission concept through thermal requirements and thermal design trade studies.",
+      "dates": "Fall 2026",
+      "context": "NASA L'SPACE Mission Concept Academy participant (Team 6, Thermal role)",
+      "summary": "I wrote thermal requirements, examined survival-heating energy, and planned procurement for a multidisciplinary lunar rover concept. Concept development only.",
       "image": "",
       "imageAlt": "",
-      "href": "",
+      "href": "lunar-rover-thermal.html",
       "tags": [
         "Thermal analysis",
         "Systems engineering"
       ]
     },
     {
-      "id": "drawings-nx-assembly",
+      "id": "uav-research",
       "order": 2,
+      "group": "mechanical",
+      "title": "72-inch electric UAV — design and test plan",
+      "dates": "Fall 2026 – Spring 2027 (planned build)",
+      "context": "Hofstra AIAA student project",
+      "summary": "Our DBF proposal did not advance. I am using the judges’ feedback on manufacturing, structural testing and sensor design to plan a better research testbed. Flight and test results are not available yet.",
+      "image": "",
+      "imageAlt": "",
+      "href": "uav-research.html",
+      "tags": [
+        "Aircraft design",
+        "Test planning"
+      ]
+    },
+    {
+      "id": "vr-pump",
+      "order": 3,
+      "group": "mechanical",
+      "title": "Virtual pump assembly and error-proofing",
+      "dates": "2026",
+      "context": "Independent project",
+      "summary": "I explored a full-scale virtual CAD review on a standalone headset, then prototyped an assembly sequence that prevents installing a cover before the impeller. The pump geometry is credited to its original creator; this is a workflow demonstration.",
+      "image": "",
+      "imageAlt": "",
+      "href": "https://github.com/AdrielVent/VR-Pump-Project",
+      "tags": [
+        "CAD review",
+        "Assembly sequence",
+        "Prototyping"
+      ]
+    },
+    {
+      "id": "drawings-nx-assembly",
+      "order": 4,
       "group": "mechanical",
       "title": "GD&T and CAD assembly coursework",
       "dates": "",
@@ -63,34 +96,18 @@
     },
     {
       "id": "structural-fea",
-      "order": 3,
+      "order": 5,
       "group": "mechanical",
       "title": "Structural finite element analysis",
       "dates": "",
       "context": "Hofstra coursework",
-      "summary": "Evaluated stress, displacement and factor of safety in static FEA studies.",
+      "summary": "Evaluated stress, displacement and factor of safety in static FEA studies. Detailed results are not published here.",
       "image": "",
       "imageAlt": "",
       "href": "",
       "tags": [
         "SOLIDWORKS",
         "FEA"
-      ]
-    },
-    {
-      "id": "confirm-ai-triage",
-      "order": 4,
-      "group": "software",
-      "title": "SHPE × Rockwell AI Hackathon",
-      "dates": "",
-      "context": "Team project · 2026",
-      "summary": "One of 27 advancing to the live SHPE x Rockwell AI Hackathon.",
-      "image": "",
-      "imageAlt": "",
-      "href": "",
-      "tags": [
-        "Engineering problem solving",
-        "Teamwork"
       ]
     }
   ]

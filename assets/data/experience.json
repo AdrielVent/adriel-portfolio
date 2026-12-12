@@ -8,7 +8,8 @@
       "location": "Melville, NY",
       "dates": "May–December 2026",
       "bullets": [
-        "Thermal analysis, mechanical design, prototyping and engineering automation. Employer-specific work details are confidential."
+        "Supported mechanical design, tooling, rapid prototyping and thermal analysis under engineering-team guidance.",
+        "Investigated nonphysical simulation results by reviewing boundary conditions, material interfaces and contact assumptions. Employer-specific work remains confidential."
       ]
     }
   ],
@@ -19,7 +20,9 @@
       "org": "Hofstra Engineering Student Council (HESC)",
       "role": "Chair",
       "dates": "2026",
-      "bullets": []
+      "bullets": [
+        "Coordinating a January 2027 leadership summit to connect engineering organizations; event outcomes are pending."
+      ]
     },
     {
       "id": "asme",
@@ -27,7 +30,10 @@
       "org": "Hofstra ASME",
       "role": "Co-President and Social Media Manager",
       "dates": "2026",
-      "bullets": []
+      "bullets": [
+        "Co-organized an engineering mixer with approximately 30 attendees (my reported event count).",
+        "Represented Hofstra at Student Leadership Weekend and contributed to recruitment and officer handoff procedures."
+      ]
     },
     {
       "id": "shpe",
@@ -35,7 +41,10 @@
       "org": "Hofstra SHPE",
       "role": "Chapter leadership",
       "dates": "2026",
-      "bullets": []
+      "bullets": [
+        "Coordinated chapter rebuilding, officer recruitment and delegation. Received the Region 4 IGGY Biggest Cheerleader Award for service in 2026.",
+        "Recruited student officers and encouraged newer students to take responsibility for chapter activities."
+      ]
     },
     {
       "id": "aiaa",
@@ -43,7 +52,10 @@
       "org": "Hofstra AIAA",
       "role": "Chapter leadership",
       "dates": "2026",
-      "bullets": []
+      "bullets": [
+        "Helped reactivate the AIAA student branch in November 2026 and organize officer onboarding and chapter documentation.",
+        "Working on classroom outreach and research opportunities with faculty; proposed activities and funding remain pending."
+      ]
     }
   ],
   "education": {

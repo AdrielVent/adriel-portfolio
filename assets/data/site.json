@@ -6,7 +6,7 @@
     "availability": "Expected graduation: December 2027 · Seeking Summer 2027 internships",
     "headline": "Mechanical engineering · Aerospace",
     "tagline": "",
-    "bio": "Mechanical engineering student at Hofstra University, focused on aerospace hardware, thermal analysis and mechanical design.",
+    "bio": "I'm a mechanical engineering student at Hofstra University. I like taking a design from a calculation to a CAD model, figuring out where it fails, and making the next version easier to build. My interests are aerospace hardware, thermal analysis and mechanical design.",
     "skills": [
       "SOLIDWORKS",
       "ANSYS Mechanical",
@@ -21,16 +21,28 @@
   },
   "nav": [
     {
-      "label": "Experience",
-      "href": "#experience"
-    },
-    {
       "label": "Projects",
       "href": "#work"
     },
     {
+      "label": "Experience",
+      "href": "#experience"
+    },
+    {
+      "label": "Leadership",
+      "href": "#leadership"
+    },
+    {
+      "label": "Scholarship profile",
+      "href": "scholarship-profile.html"
+    },
+    {
       "label": "3D Models",
       "href": "models.html"
+    },
+    {
+      "label": "Writing",
+      "href": "#press"
     },
     {
       "label": "Resume",
