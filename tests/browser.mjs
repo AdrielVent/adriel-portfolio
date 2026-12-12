@@ -74,14 +74,14 @@ try{
      await page.getByRole("link",{name:"Education, leadership and service",exact:true}).waitFor();
      await page.getByRole("link",{name:"Official funding resources for students",exact:true}).click();
      await page.getByRole("heading",{name:"Engineering student funding resources",exact:true}).waitFor();
-     await page.getByText("9 of 9 resources",{exact:true}).waitFor();
+     await page.getByText("10 of 10 resources",{exact:true}).waitFor();
      await page.getByLabel("Filter by type").selectOption("Scholarship");
-     await page.getByText("4 of 9 resources",{exact:true}).waitFor();
+     await page.getByText("5 of 10 resources",{exact:true}).waitFor();
      await page.locator('[data-save="eaa"]').check();
      await page.getByLabel("Filter by type").selectOption("saved");
-     await page.getByText("1 of 9 resources",{exact:true}).waitFor();
+     await page.getByText("1 of 10 resources",{exact:true}).waitFor();
      await page.reload();
-     await page.getByText("9 of 9 resources",{exact:true}).waitFor();
+     await page.getByText("10 of 10 resources",{exact:true}).waitFor();
      assert.ok(await page.locator('[data-save="eaa"]').isChecked());
      await page.getByRole("button",{name:"Clear saved list"}).click();
      assert.ok(!(await page.locator('[data-save="eaa"]').isChecked()));

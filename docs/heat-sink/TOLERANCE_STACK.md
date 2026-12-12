@@ -1,0 +1,3 @@
+# Heat sink drawing and tolerance-stack checklist — proposed
+
+The existing academic assembly drawing is in the [case study](../../heat-sink.html). It is not yet established as a released fabrication drawing. Identify the real functional dimension chain (mounting, interface contact and tool clearance); define datums, nominal dimensions, justified process-specific tolerances, and inspection method. Calculate worst-case stack as sum of absolute component tolerances; use statistical stack only when assumptions are justified. Record nominal/minimum/maximum clearance and compare to functional requirement. Do not invent tolerances or claim a completed stack. Have faculty review before fabrication.
