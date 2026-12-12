@@ -59,7 +59,7 @@ if(data.press)for(const [i,p] of (data.press.items||[]).entries())link(p.href,"P
 for(const page of ["index.html","models.html","heat-sink.html","lunar-rover-thermal.html","uav-research.html","draft.html","scholarship-profile.html","funding-resources.html"]){
   try{
     const html=readFileSync(resolve(root,page),"utf8");
-    for(const m of html.matchAll(/(?:src|href)="(assets\/[^"]+|(?:models|heat-sink|index)\.html(?:#[^"]*)?)"/g)){
+    for(const m of html.matchAll(/(?:src|href)="(assets\/[^"]+|(?:models|heat-sink|index|scholarship-profile|funding-resources|lunar-rover-thermal|uav-research|draft)\.html(?:#[^"]*)?)"/g)){
       const path=m[1].split(/[?#]/)[0];
       if(!releaseFiles.includes(path)&&path!=="assets/data/models.json")errors.push(page+": unstaged local dependency "+path);
     }

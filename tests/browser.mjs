@@ -70,7 +70,9 @@ try{
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
      await page.getByRole("button",{name:"Discard draft"}).click();
      assert.equal(await page.getByLabel("Name",{exact:true}).inputValue(),"Example Student");
-     await page.goto(url+"/funding-resources.html");
+     await page.goto(url+"/");
+     await page.getByRole("link",{name:"Education, leadership and service",exact:true}).waitFor();
+     await page.getByRole("link",{name:"Official funding resources for students",exact:true}).click();
      await page.getByRole("heading",{name:"Engineering student funding resources",exact:true}).waitFor();
      await page.getByText("9 of 9 resources",{exact:true}).waitFor();
      await page.getByLabel("Filter by type").selectOption("Scholarship");
