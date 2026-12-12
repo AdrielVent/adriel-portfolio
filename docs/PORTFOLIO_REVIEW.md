@@ -9,6 +9,12 @@
 - [Google Sites preview and publishing](https://support.google.com/sites/answer/9652270?hl=en): separate editing, review and publishing.
 - [Reddit UX discussion](https://www.reddit.com/r/UX_Design/comments/1v3tghy/what_gives_away_a_website_as_fully_vibecoded/): anecdotal feedback on repetitive grids and weak hierarchy. Keep existing editorial design and real engineering figures rather than decorative cards.
 
+## Recruiting requirements (current Summer 2027 examples)
+- [ASML mechanical analysis](https://www.asml.com/en/careers/find-your-job/internship-mechanical-analysis-engineer-j00356966): analytical and numerical models in a multidisciplinary team.
+- [ASML mechanical design](https://www.asml.com/en/careers/find-your-job/internship-mechanical-design-engineer-j00356215): design hardware and use first-principles analysis / FEA.
+- [ASML mechanical engineer](https://www.asml.com/en/careers/find-your-job/internship-mechanical-engineer-j00357020): concepts, CAD, analysis, prototypes, test execution, data and troubleshooting.
+- [ASME historical awardees](https://www.asme.org/asme-programs/students-and-faculty/scholarships/scholarship-winners), [ScholarSHPE program](https://shpe.org/engage/programs/scholarshpe/): official archives, not evidence of portfolio-based selection.
+
 ## Changes
 Public projects before experience, separate leadership, public press links, corrected status language, reachable lunar concept and UAV journal, local draft editor. Existing PDF remains unchanged until reviewed. No team review documents or employer-specific figures are added. The source release still requires manual approval.
 

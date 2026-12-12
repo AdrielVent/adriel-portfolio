@@ -62,7 +62,7 @@ try{
      await page.getByText("Local draft ready. Nothing was published.").waitFor();
      await page.getByLabel("Name",{exact:true}).fill("Example edited student");
      await page.getByRole("button",{name:"Preview",exact:true}).click();
-     await page.locator("#draft-preview-mount").getByRole("heading",{name:"Example edited student",exact:true}).waitFor();
+     assert.equal(await page.locator("#draft-preview-mount h1").textContent(),"Example edited student");
      await page.getByRole("button",{name:"Save on this device"}).click();
      await page.reload();
      await page.getByText("Local draft ready. Nothing was published.").waitFor();
