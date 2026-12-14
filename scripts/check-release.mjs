@@ -8,7 +8,7 @@ export const releaseFiles=[
   "assets/data/experience.json","assets/data/press.json","assets/resume/Adriel_Ventura_Resume.pdf",
   "models.html","assets/css/models.css","assets/js/models.js",
   "assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js",
-  "heat-sink.html","assets/js/main.js",
+  "heat-sink.html","assets/js/main.js","assets/docs/heat-sink-thermal-design-report.pdf",
   "assets/projects/heat-sink-render-top.png",
   "assets/projects/heat-sink-matlab-resistance-mass.png",
   "assets/projects/heat-sink-convection-sensitivity.png",

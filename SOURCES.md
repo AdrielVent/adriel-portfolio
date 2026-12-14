@@ -183,3 +183,12 @@ Key findings used in resume/cover-letter framing:
 
 No private contact details, guessed emails, or non-public data were collected.
 Outreach drafts are drafts only — not sent.
+
+## December 14, 2026 evidence reconciliation
+
+- Heat sink: [original ENGG 114 report](assets/docs/heat-sink-thermal-design-report.pdf), §§ I.D, IV–IX and Tables 4–8, 11–12. Two plastic geometry models, estimated mass and modeled temperatures; no functional aluminum thermal test. The report's electrical equipment ratings must be reconciled before a supervised test.
+- L'SPACE: individual work record and team task manager (off repo, unpublished). Ten preliminary requirements, four risks and three assigned PDR sections marked completed. No final certificate or executed qualification test asserted.
+- Co-op: owner-confirmed résumé claim bank (off repo); public general responsibilities only, no employer documents or technical results.
+- CSWA credential, Siemens NX experience and AIAA/SHPE leadership titles: owner confirmation December 14; credential record available privately upon request. Python foundational; Simulink not claimed.
+- AIAA sponsorship: sponsor and university correspondence (off repo) supports $4,900 for five students; deposit and expenditure not established. Rockwell hackathon advancement and Lockheed competition selection: organizer/faculty correspondence (off repo). Ralph Lauren Gives Back: event coordination correspondence and owner-confirmed participation.
+- Presentation references (not hiring causality): [Willem Bell](https://wrbell.github.io/), [Chance Shepherd](https://www.chanceshepherd.com/), [Reagan Bagnol](https://reaganbagnol.com/), [Caden McCarthy](https://cadenmccarthy.github.io/portfolio/). Apply requirements, decision, analysis, verification, limitations and ownership structure without copying other portfolios or implying their sites earned an offer.

@@ -1,25 +1,25 @@
 {
   "featured": {
     "id": "dfma-heatsink",
-    "title": "100 W CPU heat sink design study",
+    "title": "100 W CPU heat sink — DFMA design study",
     "eyebrow": "Hofstra coursework · Heat transfer",
-    "summary": "I compared 15- and 17-fin aluminum heat sinks for a 100 W CPU. I chose the lighter 15-fin design to improve tool clearance: the model estimates a 27.5% mass reduction and a 69.85 °C chip temperature with zero interface resistance. This is a design study, not a bench-tested result.",
+    "summary": "I screened three cooling concepts and selected a 15-fin Al-6061 design over a cooler 17-fin baseline to improve spacing, tool access and manufacturability. Two plastic geometry models supported the design review. The thermal predictions have not been bench tested.",
     "metrics": [
       {
-        "label": "Design heat load",
-        "value": "100 W"
+        "label": "Estimated mass reduction",
+        "value": "27.5%"
       },
       {
-        "label": "Chip temperature limit",
-        "value": "85 °C"
+        "label": "Clear fin spacing",
+        "value": "2.557 mm"
       },
       {
-        "label": "MATLAB prediction",
+        "label": "MATLAB chip prediction",
         "value": "69.85 °C"
       },
       {
-        "label": "Estimated thermal resistance",
-        "value": "0.4485 °C/W"
+        "label": "Required chip limit at 100 W",
+        "value": "85 °C"
       }
     ],
     "href": "heat-sink.html",
@@ -36,7 +36,7 @@
       "title": "Lunar rover thermal concept",
       "dates": "Fall 2026",
       "context": "NASA L'SPACE Mission Concept Academy participant (Team 6, Thermal role)",
-      "summary": "I wrote thermal requirements, examined survival-heating energy, and planned procurement for a multidisciplinary lunar rover concept. Concept development only.",
+      "summary": "I developed 10 preliminary thermal requirements, identified a heater-energy shortfall and documented four risks. My assigned PDR overview, recovery and redundancy, and verification-planning documentation is complete. Student concept; no flight hardware or executed verification.",
       "image": "",
       "imageAlt": "",
       "href": "lunar-rover-thermal.html",
@@ -85,7 +85,7 @@
       "title": "GD&T and CAD assembly coursework",
       "dates": "",
       "context": "Hofstra coursework",
-      "summary": "Applied engineering drawing and assembly modeling skills to mechanical design coursework.",
+      "summary": "Mechanical CAD and engineering drawing coursework, including Siemens NX. The gallery documents selected approved geometry; no unreleased employer drawings are included.",
       "image": "",
       "imageAlt": "",
       "href": "",
@@ -101,7 +101,7 @@
       "title": "Structural finite element analysis",
       "dates": "",
       "context": "Hofstra coursework",
-      "summary": "Evaluated stress, displacement and factor of safety in static FEA studies. Detailed results are not published here.",
+      "summary": "Academic structural analysis work; detailed results and verification artifacts are not published here.",
       "image": "",
       "imageAlt": "",
       "href": "",

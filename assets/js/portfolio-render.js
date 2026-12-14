@@ -17,13 +17,13 @@ function renderPortfolio(data,main,nav,{preview=false}={}){
  const actions=add(intro,"ul",null,"recruiter-actions");const resume=safeHref(site.resume?.pdf);
  if(resume)link(add(actions,"li"),"View resume (PDF)",resume,"recruiter-action recruiter-action--primary");
  for(const c of site.contacts||[])if(/email|linkedin/i.test(c.label))link(add(actions,"li"),c.label,c.href,"recruiter-action");
- const ex=section(root,"experience","Experience");ex.className+=" recruiter-experience";
+ const ex=section(root,"experience","Engineering experience and education");ex.className+=" recruiter-experience";
  const roles=add(ex,"ol",null,"roles compact-roles");
  function role(r){const li=add(roles,"li");add(li,"p",r.dates,"role-when");const body=add(li,"div");add(body,"h3",r.role);add(body,"p",[r.org,r.location].filter(Boolean).join(" · "),"org");for(const b of r.bullets||[])add(body,"p",b);}
  sorted(experience.experience).forEach(role);
  const li=add(roles,"li");add(li,"p",ed.expected,"role-when");const body=add(li,"div");add(body,"h3",ed.degree);add(body,"p",[ed.school,ed.location].filter(Boolean).join(" · "),"org");add(body,"p",(ed.honors||[]).join(" · "));
  
- if(o.skills?.length){const d=add(ex,"details",null,"recruiter-details");add(d,"summary","Technical skills");add(d,"p",o.skills.join(" · "));}
+ if(o.skills?.length){const d=add(ex,"details",null,"recruiter-details");d.open=true;add(d,"summary","Technical skills and certification");add(d,"p",o.skills.join(" · "));}
  const work=section(root,"work","Selected engineering projects");
  const f=projects.featured||{};const art=add(work,"article",null,"feature engineering-feature");
  if(f.image&&safeHref(f.image)){const figure=add(art,"figure",null,"feature-media");const img=add(figure,"img");img.src=safeHref(f.image);img.alt=f.imageAlt||"";img.decoding="async";img.loading="lazy";if(f.imageCaption)add(figure,"figcaption",f.imageCaption);}
@@ -32,9 +32,9 @@ function renderPortfolio(data,main,nav,{preview=false}={}){
  if(f.metrics?.length){const dl=add(details,"dl",null,"facts feature-metrics");for(const m of f.metrics){const d=add(dl,"div");add(d,"dt",m.label);add(d,"dd",m.value);}}
  const projectLinks=add(details,"ul",null,"project-links");if(f.href&&f.href!=="#work")link(add(projectLinks,"li"),"Read the engineering case study",f.href,"more");
  link(add(projectLinks,"li"),"Browse interactive CAD models","models.html","more");
- add(work,"h3","Additional projects","subhead");
+ add(work,"h3","Additional engineering work","subhead");
  const ul=add(work,"ul",null,"work-list");
- for(const p of sorted(projects.projects)){const li=add(ul,"li");const head=add(li,"div");add(head,"h3",p.title);add(head,"p",[p.context,p.dates].filter(Boolean).join(" · "),"meta");const b=add(li,"div",null,"body");add(b,"p",p.summary);if(p.tags?.length)add(b,"p",p.tags.join(" · "),"meta");if(p.image&&safeHref(p.image)){const img=add(b,"img");img.src=safeHref(p.image);img.alt=p.imageAlt||"";img.loading="lazy";}if(p.href)link(b,"Project details",p.href,"more");}
+ for(const p of sorted(projects.projects)){const li=add(ul,"li");const head=add(li,"div");add(head,"h3",p.title);add(head,"p",[p.context,p.dates].filter(Boolean).join(" · "),"meta");const b=add(li,"div",null,"body");add(b,"p",p.summary);if(p.tags?.length)add(b,"p",p.tags.join(" · "),"meta");if(p.image&&safeHref(p.image)){const img=add(b,"img");img.src=safeHref(p.image);img.alt=p.imageAlt||"";img.loading="lazy";}if(p.href)link(b,"Project details",p.href,"more");else add(b,"p","Detailed case study not published.","meta");}
  const lead=section(root,"leadership","Leadership and service");const leadList=add(lead,"ul",null,"work-list");for(const r of sorted(experience.leadership)){const li=add(leadList,"li");const head=add(li,"div");add(head,"h3",r.org);add(head,"p",[r.role,r.dates].filter(Boolean).join(" · "),"meta");const b=add(li,"div",null,"body");for(const t of r.bullets||[])add(b,"p",t);}
  {const sec=section(root,"press","Press and writing");const ul=add(sec,"ul",null,"press");for(const p of sorted(press.items)){const li=add(ul,"li");const h=add(li,"h3");if(!link(h,p.title,p.href))h.textContent=p.title;add(li,"p",[p.org,p.date].filter(Boolean).join(" · "),"meta");add(li,"p",p.summary);}}
  const support=add(root,"section",null,"section wrap");const sh=add(support,"div",null,"section-head");add(sh,"h2","Scholarship and student resources");const sp=add(support,"p");link(sp,"Education, leadership and service","scholarship-profile.html");add(sp,"span"," · ");link(sp,"Official funding resources for students","funding-resources.html");
