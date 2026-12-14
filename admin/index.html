@@ -12,7 +12,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../assets/css/styles.css" />
-    <link rel="stylesheet" href="admin.css?v=layout-20261203" />
+    <link rel="stylesheet" href="admin.css?v=content-grid-20261214" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
       <section class="admin-head" aria-labelledby="admin-title">
         <h1 id="admin-title">Portfolio Admin</h1>
         <p class="lede">
-          Manage your portfolio in one workspace. Select a section, edit one entry at a time, then review and commit changes. Public deployment is a separate reviewed release.
+          Manage your portfolio in one workspace. Use the Content table to select what appears on the website, edit titles and order, or open a document directly. Detailed editing remains available in the other tabs. Public deployment is a separate reviewed release.
         </p>
       </section>
 
@@ -67,6 +67,7 @@
 
       <nav class="admin-tabs-wrap" aria-label="Editor sections">
         <div class="admin-tabs" role="tablist" id="admin-tablist">
+          <button class="button admin-tab" type="button" role="tab" id="tab-grid" aria-selected="false" aria-controls="editor-mount" data-tab="grid">Content table</button>
           <button class="button admin-tab" type="button" role="tab" id="tab-projects" aria-selected="false" aria-controls="editor-mount" data-tab="projects">Projects</button>
           <button class="button admin-tab" type="button" role="tab" id="tab-models" aria-selected="false" aria-controls="editor-mount" data-tab="models">3D Models</button>
           <button class="button admin-tab" type="button" role="tab" id="tab-experience" aria-selected="false" aria-controls="editor-mount" data-tab="experience">Experience &amp; Leadership</button>
@@ -89,6 +90,6 @@
       </div>
     </footer>
 
-    <script type="module" src="admin.js?v=evidence-20261203"></script>
+    <script type="module" src="admin.js?v=content-grid-20261214"></script>
   </body>
 </html>

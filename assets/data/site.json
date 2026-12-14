@@ -33,6 +33,10 @@
       "href": "#work"
     },
     {
+      "label": "Documents",
+      "href": "#documents"
+    },
+    {
       "label": "Experience",
       "href": "#experience"
     },
@@ -82,5 +86,30 @@
     "clientId": "",
     "proxyUrl": "",
     "allowedLogin": "AdrielVent"
-  }
+  },
+  "visibility": {
+    "work": true,
+    "experience": true,
+    "leadership": true,
+    "press": true,
+    "resources": true,
+    "models": true,
+    "documents": true
+  },
+  "documents": [
+    {
+      "id": "heat-sink-report",
+      "title": "100 W CPU heat sink — full engineering report",
+      "href": "assets/docs/heat-sink-thermal-design-report.pdf",
+      "description": "Original ENGG 114 report · 26 pages · PDF",
+      "visible": true
+    },
+    {
+      "id": "resume",
+      "title": "Engineering résumé",
+      "href": "assets/resume/Adriel_Ventura_Resume.pdf",
+      "description": "Current public résumé · PDF",
+      "visible": true
+    }
+  ]
 }

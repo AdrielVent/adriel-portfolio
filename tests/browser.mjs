@@ -14,6 +14,7 @@ press:{items:[{id:"article",order:1,date:"2026",title:"Example article",org:"Exa
 const allowed=new Set(["scholarship-profile.html","funding-resources.html","assets/css/scholarships.css","assets/js/funding-resources.js","draft.html","assets/css/draft-editor.css","assets/js/draft-editor.js","index.html","models.html","heat-sink.html","assets/js/main.js","admin/index.html","admin/admin.js","admin/admin.css","assets/css/styles.css","assets/css/models.css","assets/js/portfolio-render.js","assets/js/inline-editor.js","assets/js/models.js","assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js"]);
 Object.assign(fixture.projects.featured,{href:"heat-sink.html",image:"assets/projects/heat-sink-render-top.png",imageAlt:"Example heat sink",imageCaption:"Academic CAD example"});
 fixture.models.models[0].publicationApproved=true;
+fixture.site.documents=[{id:"heat-sink-report",title:"Heat sink report",description:"Example PDF",href:"assets/docs/heat-sink-thermal-design-report.pdf",visible:true}];
 const syntheticStl="solid example\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendloop\nendfacet\nendsolid example\n";
 for(const figure of ["assets/projects/heat-sink-render-top.png","assets/projects/heat-sink-matlab-resistance-mass.png","assets/projects/heat-sink-convection-sensitivity.png","assets/projects/heat-sink-fusion-15fin-result.png","assets/projects/heat-sink-fusion-17fin-result.png","assets/projects/heat-sink-drawing-15fin.png"])allowed.add(figure);
 const server=createServer((req,res)=>{
@@ -40,6 +41,8 @@ try{
      await page.getByRole("heading",{name:"Example Student",exact:true}).waitFor();
      for(const id of ["experience","work","leadership","press","contact"])assert.equal(await page.locator("#"+id).count(),1);
      assert.ok(await page.getByRole("link",{name:"View resume (PDF)"}).isVisible());
+     assert.equal(await page.getByRole("link",{name:"Open full heat sink report (PDF)"}).getAttribute("href"),"assets/docs/heat-sink-thermal-design-report.pdf");
+     assert.equal(await page.locator("#documents").getByRole("link",{name:"Open PDF"}).count(),1);
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
      await page.getByRole("link",{name:"Browse interactive CAD models"}).click();
      await page.getByRole("heading",{name:"Example alpha",exact:true}).waitFor();
@@ -93,6 +96,11 @@ try{
      await page.goto(url+"/admin/?mock=1");
      await page.getByText("Mock Local Session: example").waitFor();
      assert.ok(await page.locator("#btn-quick-commit").isDisabled());
+     await page.getByRole("tab",{name:"Content table"}).click();
+     await page.getByLabel("Filter content type").selectOption("Project");
+     const visibility=page.getByRole("checkbox",{name:"Show Example project"});
+     assert.ok(await visibility.isChecked());await visibility.uncheck();
+     await page.getByRole("tab",{name:"Profile & Links"}).click();
      await page.getByLabel("Headline",{exact:true}).fill("Edited headline");
      await page.getByRole("tab",{name:"3D Models"}).click();
      const picker=page.getByRole("combobox",{name:"Select a 3D model",exact:true});
@@ -122,6 +130,11 @@ try{
      await page.reload();await page.getByText("Mock Local Session: example").waitFor();
      await page.getByRole("tab",{name:"Profile & Links"}).click();
      assert.equal(await page.getByLabel("Headline",{exact:true}).inputValue(),"Edited headline");
+     await page.getByRole("tab",{name:"Content table"}).click();
+     await page.getByLabel("Filter content type").selectOption("Project");
+     assert.ok(!(await page.getByRole("checkbox",{name:"Show Edited project"}).isChecked()));
+     await page.getByLabel("Filter content type").selectOption("Document");
+     assert.equal(await page.locator(".content-grid").getByRole("link",{name:"Open"}).getAttribute("href"),"../assets/docs/heat-sink-thermal-design-report.pdf");
      const denied=await context.newPage();
      await denied.goto(url+"/admin/?mock=1&mockRole=nonowner");
      await denied.getByText("Access Denied (403)",{exact:true}).waitFor();
