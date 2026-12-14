@@ -54,7 +54,7 @@
           </div>
         </div>
         <div id="admin-token-panel" class="admin-notice" hidden>
-          <p>Owner access: use a repository-scoped GitHub token with Contents read/write permission in your own browser. It is stored for this tab only, never in portfolio files. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub instructions</a>.</p>
+          <p>Owner access: use a repository-scoped GitHub token with Contents read/write permission (and Actions write permission to publish) in your own browser. It is stored for this tab only, never in portfolio files. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub instructions</a>.</p>
           <label for="admin-token-input">GitHub token</label>
           <input id="admin-token-input" class="admin-input" type="password" autocomplete="off" spellcheck="false">
           <button type="button" class="button" id="btn-token">Verify owner access</button>
@@ -78,6 +78,7 @@
         <div class="admin-bar-actions">
           <span id="quick-commit-status" class="meta" aria-live="polite"></span>
           <button class="button" type="button" id="btn-quick-commit" disabled>Save source changes</button>
+          <button class="button" type="button" id="btn-publish" disabled>Publish website</button>
         </div>
       </nav>
 

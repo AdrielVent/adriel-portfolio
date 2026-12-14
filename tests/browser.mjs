@@ -127,6 +127,8 @@ try{
      await page.locator("#btn-commit").click();
      await page.getByText(/Saved \d+ operation/).waitFor();
      assert.ok(await page.locator("#btn-quick-commit").isDisabled());
+     await page.getByRole("button",{name:"Publish website"}).click();
+     await page.getByText("Mock release requested. Nothing was published.").waitFor();
      await page.reload();await page.getByText("Mock Local Session: example").waitFor();
      await page.getByRole("tab",{name:"Profile & Links"}).click();
      assert.equal(await page.getByLabel("Headline",{exact:true}).inputValue(),"Edited headline");
@@ -140,6 +142,7 @@ try{
      await denied.getByText("Access Denied (403)",{exact:true}).waitFor();
      assert.ok(await denied.getByLabel("Headline",{exact:true}).isDisabled());
      assert.ok(await denied.locator("#btn-quick-commit").isDisabled());
+     assert.ok(await denied.locator("#btn-publish").isDisabled());
      assert.deepEqual(errors,[]);
      console.log(name+": homepage, responsive width, mock authentication, model selection/reorder/removal, draft editing, commit typing, persistence and owner gate passed.");
    }finally{await browser.close();}
