@@ -663,6 +663,8 @@ export function validateSchema(kind, data) {
       }
     }
 
+    if(data.visibility!==undefined&&(!isPlainObject(data.visibility)||Object.entries(data.visibility).some(([k,v])=>!["work","experience","leadership","press","resources","models","documents"].includes(k)||typeof v!=="boolean")))errors.push({path:"site.visibility",message:"Visibility entries must use known section names and boolean values."});
+    if(data.documents!==undefined){if(!Array.isArray(data.documents))errors.push({path:"site.documents",message:"Documents must be an array."});else{const ids=new Set();for(const [i,d] of data.documents.entries()){if(!isPlainObject(d)||!isNonEmptyString(d.id)||ids.has(d.id)||!isNonEmptyString(d.title)||!isSafeUrl(d.href)||typeof d.visible!=="boolean")errors.push({path:`site.documents[${i}]`,message:"Document requires a unique ID, title, safe link and visibility."});else ids.add(d.id);}}}
     if (!Array.isArray(data.nav)) {
       errors.push({ path: "site.nav", message: "nav must be an array." });
     } else {
@@ -1088,7 +1090,7 @@ async function initAdminApp() {
   const state = {
     isMockMode,
     mockRole,
-    activeTab: ["site","projects","models","experience","press","commit"].includes(params.get("tab")) ? params.get("tab") : "site",
+    activeTab: ["grid","site","projects","models","experience","press","commit"].includes(params.get("tab")) ? params.get("tab") : "site",
     sourceHead: null,
     saving: false,
     uploading: false,
@@ -1169,6 +1171,7 @@ async function initAdminApp() {
     tokenPanel: document.getElementById("admin-token-panel"),
     btnMockReset: document.getElementById("btn-mock-reset"),
     btnQuickCommit: document.getElementById("btn-quick-commit"),
+    btnPublish: document.getElementById("btn-publish"),
     quickCommitStatus: document.getElementById("quick-commit-status"),
     tabs: Array.from(document.querySelectorAll(".admin-tab")),
     tabCommit: document.getElementById("tab-commit"),
@@ -1316,6 +1319,7 @@ async function initAdminApp() {
     if (els.btnQuickCommit) {
       els.btnQuickCommit.disabled = !isEditingAllowed() || total > 0 || ops.length === 0;
     }
+    if(els.btnPublish)els.btnPublish.disabled=!isEditingAllowed()||total>0||ops.length!==0;
     els.lintSummary.replaceChildren();
     if (total === 0) {
       els.lintSummary.hidden = true;
@@ -1427,6 +1431,51 @@ async function initAdminApp() {
         },
       }),
     ]);
+  }
+
+  function renderContentGrid(mount) {
+    const {site,projects,experience,press,models}=state.current;
+    const editable=isEditingAllowed();
+    const rows=[];
+    const sectionNames={work:"Engineering projects",experience:"Experience & education",leadership:"Leadership & service",press:"Press & writing",resources:"Scholarship resources",models:"3D model links",documents:"Documents"};
+    for(const [key,title] of Object.entries(sectionNames))rows.push({kind:"Section",title,visible:site.visibility?.[key]!==false,set:v=>{site.visibility??={};site.visibility[key]=v;}});
+    function record(kind,obj,titleKey,href,arr,model=false){
+      rows.push({kind,title:obj[titleKey],href,visible:model?obj.publicationApproved===true:obj.visible!==false,order:obj.order,
+        rename:v=>{obj[titleKey]=v;},set:v=>{
+          if(model&&v&&!window.confirm("Only approve independently owned or explicitly release-approved models. This repository is public."))return false;
+          if(model)obj.publicationApproved=v;else obj.visible=v;
+          return true;
+        },move:arr?direction=>{arr.sort((a,b)=>a.order-b.order);const i=arr.indexOf(obj);const j=i+direction;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];arr.forEach((x,k)=>x.order=k+1);renderAll();}:null});
+    }
+    record("Featured project",projects.featured,"title",projects.featured.href);
+    for(const p of [...projects.projects].sort((a,b)=>a.order-b.order))record("Project",p,"title",p.href,projects.projects);
+    for(const e of [...experience.experience].sort((a,b)=>a.order-b.order))record("Experience",e,"role",null,experience.experience);
+    for(const e of [...experience.leadership].sort((a,b)=>a.order-b.order))record("Leadership",e,"org",null,experience.leadership);
+    for(const e of [...press.items].sort((a,b)=>a.order-b.order))record("Press",e,"title",e.href,press.items);
+    for(const m of [...models.models].sort((a,b)=>a.order-b.order))record("3D model",m,"title","models.html",models.models,true);
+    for(const d of site.documents||[])record("Document",d,"title",d.href);
+    mount.append(el("h2",{textContent:"Content table"}),el("p",{className:"meta",textContent:"Check a row to display it; uncheck to hide it from the public homepage or document list. Hidden content is not private: previously published files and repository history may remain accessible. Model approval is subject to existing release checks. Save source changes, then use the reviewed deployment workflow."}));
+    const filter=el("select",{className:"admin-select","aria-label":"Filter content type"},["All",...new Set(rows.map(r=>r.kind))].map(k=>el("option",{value:k,textContent:k})));
+    const search=el("input",{className:"admin-input",type:"search",placeholder:"Search entries","aria-label":"Search content table"});
+    mount.append(el("div",{className:"content-grid-tools"},[filter,search]));
+    const table=el("table",{className:"content-grid","aria-label":"Portfolio content table"});
+    table.append(el("thead",{},[el("tr",{},["Show","Type","Title / name","Order","Open"].map(t=>el("th",{scope:"col",textContent:t})))]));
+    const body=el("tbody");table.append(body);mount.append(el("div",{className:"content-grid-scroll"},[table]));
+    function draw(){
+      body.replaceChildren();
+      for(const row of rows.filter(r=>(filter.value==="All"||r.kind===filter.value)&&r.title.toLowerCase().includes(search.value.toLowerCase()))){
+        const checkbox=el("input",{type:"checkbox",checked:row.visible,disabled:!editable,"aria-label":"Show "+row.title,onChange:e=>{const v=e.target.checked;if(row.set(v)===false){e.target.checked=row.visible;return;}row.visible=v;updateStatusAndCommitControls();}});
+        const title=row.rename?makeInput(row.title,v=>{row.rename(v);row.title=v;}):el("span",{textContent:row.title});
+        if(row.rename)title.setAttribute("aria-label","Title for "+row.title);
+        const order=el("div",{className:"content-grid-order"},[el("span",{textContent:row.order??"—"})]);
+        if(row.move)for(const [symbol,direction,label] of [["↑",-1,"Move up"],["↓",1,"Move down"]])order.append(el("button",{type:"button",className:"button",disabled:!editable,textContent:symbol,"aria-label":label+" "+row.title,onClick:()=>row.move(direction)}));
+        const href=row.href&&isSafeUrl(row.href)?(/^https:\/\//i.test(row.href)?row.href:row.href.startsWith("#")?"../index.html"+row.href:"../"+row.href):null;
+        const open=href?el("a",{href,target:"_blank",rel:"noopener noreferrer",textContent:"Open"}):el("span",{textContent:"—"});
+        body.append(el("tr",{},[el("td",{},checkbox),el("td",{textContent:row.kind}),el("td",{},title),el("td",{},order),el("td",{},open)]));
+      }
+    }
+    filter.addEventListener("change",draw);search.addEventListener("input",draw);draw();
+    mount.append(el("p",{className:"meta"},["For descriptions, project details, model uploads and contact links, use the other editor tabs. ",el("a",{href:"../draft.html",textContent:"Local preview editor"})]));
   }
 
   function renderProjectsTab(mount) {
@@ -2527,7 +2576,8 @@ async function initAdminApp() {
     mount.replaceChildren();
     mount.setAttribute("aria-labelledby", `tab-${state.activeTab}`);
 
-    if (state.activeTab === "projects") renderProjectsTab(mount);
+    if (state.activeTab === "grid") renderContentGrid(mount);
+    else if (state.activeTab === "projects") renderProjectsTab(mount);
     else if (state.activeTab === "models") renderModelsTab(mount);
     else if (state.activeTab === "experience") renderExperienceTab(mount);
     else if (state.activeTab === "press") renderPressTab(mount);
@@ -2604,7 +2654,7 @@ async function initAdminApp() {
       for (const kind of DATA_KINDS) state.original[kind]=deepClone(state.current[kind]);
       state.stagedFiles.clear();state.deletedFiles.clear();state.orphanCandidateFiles.clear();state.lastUploadReport=null;
       if (state.isMockMode) window.sessionStorage.setItem(MOCK_STORE_KEY,JSON.stringify({data:state.current,commitLog:state.commitLog}));
-      if (els.quickCommitStatus) els.quickCommitStatus.textContent=`Saved ${ops.length} operation(s). Public release requires separate review in GitHub Actions.`;
+      if (els.quickCommitStatus) els.quickCommitStatus.textContent=`Saved ${ops.length} operation(s). Review changes and use Publish website.`;
     } catch(err) {
       state.commitLog.push(`${new Date().toISOString()} | ERROR: ${err.message}`);
       if (els.quickCommitStatus) els.quickCommitStatus.textContent=`Save failed: ${err.message} Draft retained.`;
@@ -2924,6 +2974,24 @@ async function initAdminApp() {
       );
     });
   }
+
+  if(els.btnPublish)els.btnPublish.addEventListener("click",async()=>{
+    if(!isEditingAllowed()||getPendingOps().length||getAllDiagnostics().total)return;
+    if(!window.confirm("Publish the saved website? Confirm you reviewed the public résumé, documents, and all selected content for permission and confidentiality. This starts the existing reviewed release workflow."))return;
+    if(state.isMockMode){els.quickCommitStatus.textContent="Mock release requested. Nothing was published.";return;}
+    const o=state.original.site.oauth;const root=`https://api.github.com/repos/${encodeURIComponent(o.githubOwner)}/${encodeURIComponent(o.githubRepo)}`;
+    const headers={Authorization:`Bearer ${state.auth.token}`,Accept:"application/vnd.github+json","Content-Type":"application/json"};
+    state.saving=true;renderAll();
+    try{
+      if((o.branch||"main")!=="main")throw Error("Publishing requires the main branch.");
+      const current=await fetch(root+"/git/ref/heads/main",{headers,cache:"no-store"});
+      if(!current.ok||(await current.json()).object?.sha!==state.sourceHead)throw Error("Source changed since review; reload and review the current source.");
+      const response=await fetch(root+"/actions/workflows/pages.yml/dispatches",{method:"POST",headers,body:JSON.stringify({ref:"main",inputs:{release_reviewed:"APPROVED"}})});
+      if(!response.ok)throw Error(`GitHub returned HTTP ${response.status}. Publishing requires repository Actions write permission.`);
+      els.quickCommitStatus.textContent="Release requested. GitHub must validate and deploy it before the live site changes.";
+    }catch(error){els.quickCommitStatus.textContent="Release not requested: "+error.message;}
+    finally{state.saving=false;renderAll();}
+  });
 
   for (const tab of els.tabs) {
     tab.addEventListener("click", () => {

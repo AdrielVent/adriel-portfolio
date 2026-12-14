@@ -8,7 +8,7 @@ export const releaseFiles=[
   "assets/data/experience.json","assets/data/press.json","assets/resume/Adriel_Ventura_Resume.pdf",
   "models.html","assets/css/models.css","assets/js/models.js",
   "assets/vendor/three.module.min.js","assets/vendor/STLLoader.js","assets/vendor/GLTFLoader.js","assets/vendor/BufferGeometryUtils.js",
-  "heat-sink.html","assets/js/main.js",
+  "heat-sink.html","assets/js/main.js","assets/docs/heat-sink-thermal-design-report.pdf",
   "assets/projects/heat-sink-render-top.png",
   "assets/projects/heat-sink-matlab-resistance-mass.png",
   "assets/projects/heat-sink-convection-sensitivity.png",
@@ -49,11 +49,11 @@ function link(value,label){
   }
   if(/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(raw))return;
   const [path,hash]=raw.replace(/^\.\//,"").split("#");
-  if(!path){if(!["experience","work","leadership","press","contact","main"].includes(hash))errors.push(label+": unknown section.");return;}
+  if(!path){if(!["experience","work","leadership","press","contact","main","documents","resources"].includes(hash))errors.push(label+": unknown section.");return;}
   if(!releaseFiles.includes(path))errors.push(label+": file is not approved for this release manifest.");
   if(hash&&path!=="index.html"&&path!=="heat-sink.html")errors.push(label+": unexpected local fragment.");
 }
-if(data.site){link(data.site.resume?.pdf,"Resume");for(const [i,n] of (data.site.nav||[]).entries())link(n.href,"Navigation "+i);for(const [i,c] of (data.site.contacts||[]).entries())link(c.href,"Contact "+i);}
+if(data.site){for(const [i,d] of (data.site.documents||[]).entries())link(d.href,"Document "+i);link(data.site.resume?.pdf,"Resume");for(const [i,n] of (data.site.nav||[]).entries())link(n.href,"Navigation "+i);for(const [i,c] of (data.site.contacts||[]).entries())link(c.href,"Contact "+i);}
 if(data.projects){link(data.projects.featured?.href,"Featured project");link(data.projects.featured?.image,"Featured image");for(const [i,p] of (data.projects.projects||[]).entries()){link(p.href,"Project "+i);link(p.image,"Project image "+i);}}
 if(data.press)for(const [i,p] of (data.press.items||[]).entries())link(p.href,"Press "+i);
 for(const page of ["index.html","models.html","heat-sink.html","lunar-rover-thermal.html","uav-research.html","draft.html","scholarship-profile.html","funding-resources.html"]){

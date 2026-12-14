@@ -46,10 +46,10 @@
         <h1>Heat sink for a 100&nbsp;W CPU</h1>
         <p class="lede">
           I designed a forced-convection heat sink to keep a 50.8&nbsp;mm CPU at or below 85&nbsp;&deg;C. My model predicts
-          69.85&nbsp;&deg;C. Nothing has been built or bench tested yet, and this page says where the prediction could be
-          wrong.
+          69.85&nbsp;&deg;C. I made two plastic geometry demonstration models; the functional aluminum heat sink has not been manufactured or thermally tested.
         </p>
 
+        <p><a class="recruiter-action recruiter-action--primary" href="assets/docs/heat-sink-thermal-design-report.pdf">Open full engineering report (PDF, 26 pages)</a></p>
         <div class="case-top">
           <figure>
             <div class="case-render"><img src="assets/projects/heat-sink-render-top.png" alt="CAD render of the final 15-fin Al-6061 heat sink, seen from above at an angle" width="948" height="881" />
@@ -64,7 +64,7 @@
             <div><dt>Design</dt><dd>15-fin plate-fin heat sink, 50&nbsp;mm fan</dd></div>
             <div><dt>Material</dt><dd>Al-6061 / Al-6061-T6</dd></div>
             <div><dt>Tools</dt><dd>MATLAB, Fusion 360, SOLIDWORKS</dd></div>
-            <div><dt>Status</dt><dd>Analysis and simulation only. Not built or bench tested.</dd></div>
+            <div><dt>Status</dt><dd>Analytical and simulated thermal results; two plastic demonstration models. No functional aluminum prototype or bench-test result.</dd></div>
             <div><dt>Evidence</dt><dd>Coursework analysis, simulation plots and assembly drawing reproduced below.</dd></div>
           </dl>
         </div>
@@ -183,8 +183,7 @@
             <p>
               Inside the plate-fin concept, I first modeled an idealized 17-fin baseline, then traded it for 15 fins. The
               17-fin version ran 8.3&nbsp;&deg;C cooler in Fusion 360, but its 2.11&nbsp;mm gaps are hard to machine and
-              reach with tools. Fifteen fins open the gap to 2.557&nbsp;mm and cut the mass 27.5% (75.3&nbsp;g to
-              54.6&nbsp;g), while still meeting 85&nbsp;&deg;C with margin.
+              reach with tools. Fifteen fins open the gap to 2.557&nbsp;mm, incorporate 7&nbsp;mm tool-access notches, and reduce estimated mass 27.5% (75.3&nbsp;g to 54.6&nbsp;g). The model predicts compliance with the 85&nbsp;&deg;C limit; formal fabrication approval and experimental validation remain pending.
             </p>
           </div>
           <figure class="figure-white figure-wide">
@@ -251,7 +250,7 @@
             <p>
               <strong>Not tested yet.</strong> I wrote a bench-test plan but have not run it: a 100&nbsp;W cartridge heater in
               a 50.8&nbsp;mm block standing in for the CPU, the fan at rated voltage, and Type-K thermocouples logged until
-              steady state. The test equipment is budgeted at $376.92 if bought new.
+              steady state. The report budgets $376.92 for test equipment if bought new. Before any lab test, resolve the report's heater and supply rating mismatch with faculty and use approved, compatible equipment.
             </p>
           </div>
           <div class="table-scroll">
@@ -270,8 +269,8 @@
                 <tr class="chosen">
                   <th scope="row">Interface</th>
                   <td>Type-K thermocouple</td>
-                  <td>Measure simulated CPU junction / interface temperature</td>
-                  <td class="num">69.85&nbsp;&deg;C (MATLAB), 69.775&nbsp;&deg;C (Fusion max)</td>
+                  <td>Measure heater-block / interface temperature; not a direct CPU junction measurement</td>
+                  <td class="num">69.85&nbsp;&deg;C (MATLAB chip prediction); Fusion maximum is a separate quantity</td>
                   <td>&le;&nbsp;70&nbsp;&deg;C target, &le;&nbsp;85&nbsp;&deg;C limit</td>
                 </tr>
                 <tr>
@@ -367,7 +366,7 @@
             <li>Add a mesh convergence check to the Fusion 360 study.</li>
           </ol>
           <p><a href="models.html">Inspect the interactive model</a></p>
-          <p class="meta sources-note">Source: existing ENGG 114 design report and the coursework figures identified throughout this case study. Calculated and simulated results are not experimental measurements.</p>
+          <p><a href="assets/docs/heat-sink-thermal-design-report.pdf">Download the original ENGG 114 design report (PDF, 26 pages)</a></p><p class="meta sources-note">Report §§ I.D, IV–IX and Tables 4–8, 11–12 document the geometry prototypes, DFMA trade, calculations, simulation, BOMs and proposed test plan. The drawings are for design review; calculated and simulated results are not experimental measurements.</p>
         </div>
       </section>
     </main>

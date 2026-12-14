@@ -6,55 +6,87 @@
       "org": "Stellant Systems",
       "role": "Mechanical Engineering Co-op",
       "location": "Melville, NY",
-      "dates": "May–December 2026",
+      "dates": "May 2026 – Present",
       "bullets": [
-        "Supported mechanical design, tooling, rapid prototyping and thermal analysis under engineering-team guidance.",
-        "Investigated nonphysical simulation results by reviewing boundary conditions, material interfaces and contact assumptions. Employer-specific work remains confidential."
+        "Converted legacy AutoCAD drawings into parametric Autodesk Inventor models and updated engineering drawings and assembly documentation.",
+        "Iterated mechanical fixtures and tooling using GD&T, tolerance stack-up considerations and FDM fit-check prototypes.",
+        "Prepared bills of materials (BOMs) using CAD records and Excel; supported engineering change notices (ECNs) and drawing revisions.",
+        "Performed mentor-guided thermal and vibration finite element analysis in ANSYS Mechanical, reviewing mesh, contacts and boundary conditions. Employer-specific hardware, documents and results remain confidential."
       ]
     }
   ],
   "leadership": [
     {
       "id": "hesc",
-      "order": 1,
+      "order": 4,
       "org": "Hofstra Engineering Student Council (HESC)",
       "role": "Chair",
-      "dates": "2026",
+      "dates": "2026 – Present",
       "bullets": [
         "Coordinating a January 2027 leadership summit to connect engineering organizations; event outcomes are pending."
       ]
     },
     {
       "id": "asme",
-      "order": 2,
+      "order": 3,
       "org": "Hofstra ASME",
       "role": "Co-President and Social Media Manager",
-      "dates": "2026",
+      "dates": "2026 – Present",
       "bullets": [
-        "Co-organized an engineering mixer with approximately 30 attendees (my reported event count).",
-        "Represented Hofstra at Student Leadership Weekend and contributed to recruitment and officer handoff procedures."
+        "Presented an event readiness framework at ASME Student Leadership Weekend; co-organized engineering programming and outreach."
       ]
     },
     {
       "id": "shpe",
-      "order": 3,
+      "order": 2,
       "org": "Hofstra SHPE",
-      "role": "Chapter leadership",
-      "dates": "2026",
+      "role": "President and Chapter Revamp Lead",
+      "dates": "2026 – Present",
       "bullets": [
-        "Coordinated chapter rebuilding, officer recruitment and delegation. Received the Region 4 IGGY Biggest Cheerleader Award for service in 2026.",
-        "Recruited student officers and encouraged newer students to take responsibility for chapter activities."
+        "Recruited officers, coordinated chapter revitalization and organized cross-chapter programming.",
+        "Received the Region 4 IGGY Biggest Cheerleader Award for service in 2026 (personal award record)."
       ]
     },
     {
       "id": "aiaa",
-      "order": 4,
+      "order": 1,
       "org": "Hofstra AIAA",
-      "role": "Chapter leadership",
+      "role": "President and Chapter Revamp Lead",
+      "dates": "2026 – Present",
+      "bullets": [
+        "Co-led national student branch reactivation and helped secure $4,900 in sponsorship for five students to attend AIAA SciTech 2027. Campus recognition and university-account transfer are separate matters.",
+        "Coordinate officer onboarding, faculty collaboration and future engineering programming."
+      ]
+    },
+    {
+      "id": "engineering-recognition",
+      "order": 5,
+      "org": "Engineering competitions",
+      "role": "Selected recognition",
       "dates": "2026",
       "bullets": [
-        "Helped reactivate the AIAA student branch in November 2026 and organize officer onboarding and chapter documentation.",
-        "Working on classroom outreach and research opportunities with faculty; proposed activities and funding remain pending."
+        "Selected to represent Hofstra at the 2027 Lockheed Martin Ethics in Engineering Case Competition.",
+        "One of 27 advancing to the live SHPE × Rockwell AI Hackathon."
+      ]
+    },
+    {
+      "id": "vnua-connect",
+      "order": 6,
+      "org": "Vnua Connect",
+      "role": "Founder",
+      "dates": "Fall 2026",
+      "bullets": [
+        "Campus club discovery platform; placed third among nine ventures at Hofstra's Lion's Den Pitch Competition."
+      ]
+    },
+    {
+      "id": "community-service",
+      "order": 7,
+      "org": "Ralph Lauren Gives Back",
+      "role": "Community volunteer",
+      "dates": "2026",
+      "bullets": [
+        "Coordinated outreach and volunteered alongside a Ralph Lauren manager at Hofstra's Shake-A-Rake."
       ]
     }
   ],
@@ -66,8 +98,7 @@
     "honors": [
       "Rabinowitz Honors College",
       "Provost Scholar",
-      "CSTEP Scholar",
-      "SOLIDWORKS certification"
+      "CSTEP Scholar"
     ]
   }
 }

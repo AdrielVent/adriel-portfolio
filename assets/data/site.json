@@ -6,23 +6,35 @@
     "availability": "Expected graduation: December 2027 · Seeking Summer 2027 internships",
     "headline": "Mechanical engineering · Aerospace",
     "tagline": "",
-    "bio": "I'm a mechanical engineering student at Hofstra University. I like taking a design from a calculation to a CAD model, figuring out where it fails, and making the next version easier to build. My interests are aerospace hardware, thermal analysis and mechanical design.",
+    "bio": "I'm a mechanical engineering undergraduate at Hofstra University concentrating in aerospace. My co-op experience covers mechanical CAD, drawings, fixtures, manufacturing documentation and mentor-guided finite element analysis. My project work explores how design requirements translate into buildable hardware and verification plans.",
     "skills": [
-      "SOLIDWORKS",
-      "ANSYS Mechanical",
-      "Autodesk Inventor",
-      "MATLAB",
-      "Fusion 360",
+      "Certified SOLIDWORKS Associate (CSWA)",
       "Siemens NX",
+      "Autodesk Inventor",
+      "AutoCAD",
+      "Fusion 360",
+      "ANSYS Mechanical",
+      "MATLAB",
+      "Thermal and vibration FEA",
       "GD&T",
-      "3D printing",
-      "Python"
+      "DFMA",
+      "Fixture design",
+      "FDM 3D printing",
+      "Engineering drawings",
+      "BOMs and ECNs",
+      "Test planning",
+      "Excel",
+      "Python (foundational)"
     ]
   },
   "nav": [
     {
       "label": "Projects",
       "href": "#work"
+    },
+    {
+      "label": "Documents",
+      "href": "#documents"
     },
     {
       "label": "Experience",
@@ -33,16 +45,8 @@
       "href": "#leadership"
     },
     {
-      "label": "Scholarship profile",
-      "href": "scholarship-profile.html"
-    },
-    {
       "label": "3D Models",
       "href": "models.html"
-    },
-    {
-      "label": "Writing",
-      "href": "#press"
     },
     {
       "label": "Resume",
@@ -55,7 +59,7 @@
   ],
   "resume": {
     "pdf": "assets/resume/Adriel_Ventura_Resume.pdf",
-    "updated": "Nov. 2026",
+    "updated": "Dec. 14, 2026",
     "pages": 1
   },
   "contacts": [
@@ -82,5 +86,30 @@
     "clientId": "",
     "proxyUrl": "",
     "allowedLogin": "AdrielVent"
-  }
+  },
+  "visibility": {
+    "work": true,
+    "experience": true,
+    "leadership": true,
+    "press": true,
+    "resources": true,
+    "models": true,
+    "documents": true
+  },
+  "documents": [
+    {
+      "id": "heat-sink-report",
+      "title": "100 W CPU heat sink — full engineering report",
+      "href": "assets/docs/heat-sink-thermal-design-report.pdf",
+      "description": "Original ENGG 114 report · 26 pages · PDF",
+      "visible": true
+    },
+    {
+      "id": "resume",
+      "title": "Engineering résumé",
+      "href": "assets/resume/Adriel_Ventura_Resume.pdf",
+      "description": "Current public résumé · PDF",
+      "visible": true
+    }
+  ]
 }
