@@ -17,7 +17,7 @@ Every claim on the site, and where it comes from. If a claim isn't in this file,
 | 2.557 mm fin gap, 54.6 g, 50.8 × 50.8 mm | report (design tables) |
 | Mass down 27.5% (75.3 g → 54.6 g) | report; (75.3 − 54.6) / 75.3 = 0.275 |
 | Geometry | [`assets/models/dfma-heatsink-3d-model.stl`](assets/models/dfma-heatsink-3d-model.stl) |
-| Not yet tested on hardware | report says results are simulation only |
+| Two plastic demonstration models; no thermal bench test | Original report §I.D and §IX; plastic models are for geometry review, not thermal validation. |
 
 ## Other projects
 
@@ -78,7 +78,7 @@ Every claim on the site, and where it comes from. If a claim isn't in this file,
 | Aviation Week 20 Twenties nominee, Class of 2027 | Email from Aviation Week program staff, Oct 15 2026, "Aviation Week's 20 Twenties – You've been Nominated!", sent to Adriel's personal Gmail with a Hofstra faculty advisor cc'd. Says nominees are "recognized by your university" and winners are announced early Jan 2027 |
 | ASME Co-President (with Dara Khaimov) and Social Media Chair, 2026–27; steam-turbine and catapult builds; SLW Philadelphia, Oct 2026 | Executive-board email, Jul 13 2026; earliest Co-President email, Aug 24 2026 (title "Social Media Chair" in ASME mail); LinkedIn export + resumes for the builds; "SLW Update" email thread with faculty advisor, Oct 20 2026 |
 | Night Shift Engineering Mixer with SHPE, SWE and the Commuter Student Association, 30 attendees | ASME after-activity report confirmation, Oct 22 2026 (30 participants; collaborators listed as "Society of Professional Engineers", Society of Women Engineers, Commuter Student Association). Adriel's invitation email, Oct 15 2026: "we've collaborated with SHPE, CSA, and SWE" |
-| AIAA Co-President and Reactivation Lead | LinkedIn profile export (Oct 2026) + resumes |
+| AIAA President and Chapter Revamp Lead | Owner-confirmed title, Dec. 14, 2026; older October export superseded |
 | Drafted two AIAA Classroom Grant proposals for an Earth and Space Science teacher, who submitted both | Email thread with the teacher, Sep 21 to Oct 2 2026 (his signature: "Earth and Space Science Teacher"); his Oct 2 2026 email to K-12STEM@aiaa.org attaching both proposals |
 | Aerospace Concentration | LinkedIn profile export, Education section |
 | CSTEP board: 5 people, 50+ students, about 40% attendance growth | LinkedIn + resumes |
@@ -106,13 +106,13 @@ These were on the site or the old resume PDF. I couldn't find a record for any o
 | "Fully funded travel sponsorship and stage slot" | Travel money came from Hofstra awards. No stage slot on record |
 | Vibration analysis; heat pipes up to 270 °C (old resume PDF) | No project or log shows either |
 | "Founding President"; "6-person delegation"; SGA chartering; 70+ members; Brookhaven and Cradle of Aviation visits | Chapter existed before 2007. Delegation, funding, member count, and trips have no record (Brookhaven trip was planned, not done) |
-| L'SPACE: PDR complete, 14-day lunar night, MG-2, pyrolytic graphite straps | Only in one summary file. Resumes say MCR and "thermal straps" |
+| L'SPACE: entire PDR or academy complete, fixed lunar-night duration, MG-2, pyrolytic graphite straps | Do not claim. Current team task manager confirms only the owner's three assigned PDR sections as completed. |
 | Hofstra Spotlight card | Was removed while no link existed. The Hofstra News story is now published and is back under Press |
 | "Chapter inactive since 2007" | Only Adriel's own LinkedIn. The Dean's email calls SHPE an interest group on the new-org path, which is what the site now says |
 | ASME "Recruitment Chair" (May 2025 to Apr 2026); "two networking events connecting 20+ students with industry mentors" | No email or sign-in sheet found. Can return with a record |
 | L'SPACE requirement SYS-10, −133 °C to +121 °C; "compared MLI, coatings, and thermal straps" | Only in my own resumes and dossier, not in any academy document |
 | SHPE "held" the first Meet the Board event | Room booking is on record, attendance isn't. Now "organized" |
-| ASME "Apr 2026" start and "Social Media Manager" | Earliest Co-President email is Aug 24 2026; ASME mail says "Social Media Chair" |
+| ASME April 2026 start | Earliest Co-President email is Aug 24 2026; use 2026 and owner-confirmed Co-President and Social Media Manager title. |
 | CSTEP "5-person board serving 50+" | No roster or count found |
 | Chronicle "Contributing writer" | Bylines are on record, a staff title isn't |
 | ASME Great Neck facility tour | Not completed |
