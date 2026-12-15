@@ -85,7 +85,7 @@
       "title": "GD&T and CAD assembly coursework",
       "dates": "",
       "context": "Hofstra coursework",
-      "summary": "Mechanical CAD and engineering drawing coursework, including Siemens NX. The gallery documents selected approved geometry; no unreleased employer drawings are included.",
+      "summary": "Mechanical CAD and engineering drawing coursework. The gallery documents selected approved geometry; no employer drawings are included.",
       "image": "",
       "imageAlt": "",
       "href": "",
@@ -108,7 +108,8 @@
       "tags": [
         "SOLIDWORKS",
         "FEA"
-      ]
+      ],
+      "visible": false
     }
   ]
 }
