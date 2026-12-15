@@ -202,7 +202,7 @@ This update supersedes inconsistent historical entries above. The private eviden
 | $4,900 SciTech sponsorship commitment for five students | Owner claim bank AL03 and sponsor outreach records. Commitment only; no payment or sole fundraising claim. |
 | October 20 engineering mixer, 30 reported participants | Organizer activity report dated October 22, 2026; attendance, not membership. |
 | CSTEP peer mentoring | Owner claim bank CP01 and retained records; no unverified outcome counts. |
-| SHPE/AIAA chapter leadership | Generic wording until exact titles are confirmed for publication; national branch standing is separate from university recognition. |
+| AIAA President and Chapter Reactivation Lead; SHPE President and Chapter Revamp Lead | Owner-confirmed December 15, 2026; national branch standing is separate from university recognition. |
 | NX coursework | Coursework and resume record; no proficiency certification or disputed assembly metrics. |
 | VNUA Connect launch counts | [Hofstra announcement](https://news.hofstra.edu/2026/11/30/hofstra-student-entrepreneurs-bring-bold-ideas-to-lions-den-pitch-competition/); 21 sign-ups and two participating organizations as of announcement, not current usage. |
 | UAV ground-test milestones | Proposed work only, based on the existing design journal; no fabricated test evidence. |
