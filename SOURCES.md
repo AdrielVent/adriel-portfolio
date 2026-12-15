@@ -192,3 +192,19 @@ Outreach drafts are drafts only — not sent.
 - CSWA credential, Siemens NX experience and AIAA/SHPE leadership titles: owner confirmation December 14; credential record available privately upon request. Python foundational; Simulink not claimed.
 - AIAA sponsorship: sponsor and university correspondence (off repo) supports $4,900 for five students; deposit and expenditure not established. Rockwell hackathon advancement and Lockheed competition selection: organizer/faculty correspondence (off repo). Ralph Lauren Gives Back: event coordination correspondence and owner-confirmed participation.
 - Presentation references (not hiring causality): [Willem Bell](https://wrbell.github.io/), [Chance Shepherd](https://www.chanceshepherd.com/), [Reagan Bagnol](https://reaganbagnol.com/), [Caden McCarthy](https://cadenmccarthy.github.io/portfolio/). Apply requirements, decision, analysis, verification, limitations and ownership structure without copying other portfolios or implying their sites earned an offer.
+
+## December 15, 2026 — current public claim corrections
+
+This update supersedes inconsistent historical entries above. The private evidence ledger is not published.
+
+| Current public claim | Evidence and scope |
+|---|---|
+| $4,900 SciTech sponsorship commitment for five students | Owner claim bank AL03 and sponsor outreach records. Commitment only; no payment or sole fundraising claim. |
+| October 20 engineering mixer, 30 reported participants | Organizer activity report dated October 22, 2026; attendance, not membership. |
+| CSTEP peer mentoring | Owner claim bank CP01 and retained records; no unverified outcome counts. |
+| SHPE/AIAA chapter leadership | Generic wording until exact titles are confirmed for publication; national branch standing is separate from university recognition. |
+| NX coursework | Coursework and resume record; no proficiency certification or disputed assembly metrics. |
+| VNUA Connect launch counts | [Hofstra announcement](https://news.hofstra.edu/2026/11/30/hofstra-student-entrepreneurs-bring-bold-ideas-to-lions-den-pitch-competition/); 21 sign-ups and two participating organizations as of announcement, not current usage. |
+| UAV ground-test milestones | Proposed work only, based on the existing design journal; no fabricated test evidence. |
+
+Unsubstantiated structural FEA detail is hidden from the homepage without deleting the original project record. The heat-sink report remains the source for analytical predictions and geometry prototypes; no thermal bench test is implied.
