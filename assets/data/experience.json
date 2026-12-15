@@ -33,14 +33,15 @@
       "role": "Co-President and Social Media Manager",
       "dates": "2026 – Present",
       "bullets": [
-        "Presented an event readiness framework at ASME Student Leadership Weekend; co-organized engineering programming and outreach."
+        "Presented an event readiness framework at ASME Student Leadership Weekend; co-organized engineering programming and outreach.",
+        "Co-organized the October 20, 2026 engineering mixer, with 30 participants reported in the event record."
       ]
     },
     {
       "id": "shpe",
       "order": 2,
       "org": "Hofstra SHPE",
-      "role": "President and Chapter Revamp Lead",
+      "role": "Chapter leadership",
       "dates": "2026 – Present",
       "bullets": [
         "Recruited officers, coordinated chapter revitalization and organized cross-chapter programming.",
@@ -51,10 +52,10 @@
       "id": "aiaa",
       "order": 1,
       "org": "Hofstra AIAA",
-      "role": "President and Chapter Revamp Lead",
+      "role": "Chapter leadership",
       "dates": "2026 – Present",
       "bullets": [
-        "Co-led national student branch reactivation and helped secure $4,900 in sponsorship for five students to attend AIAA SciTech 2027. Campus recognition and university-account transfer are separate matters.",
+        "Co-led national student branch reactivation and coordinated outreach for a $4,900 sponsorship commitment for five students to attend AIAA SciTech 2027. Payment is not confirmed; campus recognition is a separate matter.",
         "Coordinate officer onboarding, faculty collaboration and future engineering programming."
       ]
     },
@@ -76,7 +77,8 @@
       "role": "Founder",
       "dates": "Fall 2026",
       "bullets": [
-        "Campus club discovery platform; placed third among nine ventures at Hofstra's Lion's Den Pitch Competition."
+        "Campus club discovery platform; placed third among nine ventures at Hofstra's Lion's Den Pitch Competition.",
+        "Hofstra reported 21 sign-ups and two participating organizations in its November 2026 announcement; these are launch figures, not current usage."
       ]
     },
     {
@@ -87,6 +89,16 @@
       "dates": "2026",
       "bullets": [
         "Coordinated outreach and volunteered alongside a Ralph Lauren manager at Hofstra's Shake-A-Rake."
+      ]
+    },
+    {
+      "id": "cstep-mentoring",
+      "order": 8,
+      "org": "Hofstra CSTEP",
+      "role": "Peer mentor",
+      "dates": "Undergraduate student service",
+      "bullets": [
+        "Supported students navigating the transition to college and engineering student life."
       ]
     }
   ],
