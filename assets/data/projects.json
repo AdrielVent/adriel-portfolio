@@ -3,7 +3,7 @@
     "id": "dfma-heatsink",
     "title": "100 W CPU heat sink — DFMA design study",
     "eyebrow": "Hofstra coursework · Heat transfer",
-    "summary": "I screened three cooling concepts and selected a 15-fin Al-6061 design over a cooler 17-fin baseline to improve spacing, tool access and manufacturability. Two plastic geometry models supported the design review. The thermal predictions have not been bench tested.",
+    "summary": "I screened three cooling concepts and selected a 15-fin Al-6061 design over a cooler 17-fin baseline to improve spacing, tool access and manufacturability. Two plastic geometry models supported the design review. The thermal predictions have not been bench tested. A preliminary fabrication specification and revised validation plan are documented; machining and test approval remain pending.",
     "metrics": [
       {
         "label": "Estimated mass reduction",

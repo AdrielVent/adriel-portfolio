@@ -208,3 +208,15 @@ This update supersedes inconsistent historical entries above. The private eviden
 | UAV ground-test milestones | Proposed work only, based on the existing design journal; no fabricated test evidence. |
 
 Unsubstantiated structural FEA detail is hidden from the homepage without deleting the original project record. The heat-sink report remains the source for analytical predictions and geometry prototypes; no thermal bench test is implied.
+
+
+## Heat sink fabrication-readiness revision — December 15, 2026
+
+| Claim / planning input | Source and limit |
+| --- | --- |
+| 50.8 × 50.8 mm footprint, 15 fins, 29.29 mm height, 1.00 mm fin and base thickness, 2.557 mm gap, 7 mm notches | [Original report](assets/docs/heat-sink-thermal-design-report.pdf), Table 4; nominal values, not released drawing. |
+| 30.29 mm nominal fin-plus-base envelope; 11.45 depth/gap ratio | Calculated from Table 4; not manufacturing capability or as-built data. |
+| 120 V/100 W heater and 0–30 V/5 A supply mismatch; 144 ohms, 6.25 W at 30 V | Original report Table 10 and nominal resistive-load arithmetic. |
+| 24 V/100 W alternative; 5.76 ohms, 4.17 A | Proposed rating-based concept; hardware selection, safety design and lab approval pending. |
+| Historical component part numbers and costs | Report Tables 9–10; no authenticated API lookup or current quote. Candidate catalog URLs in [procurement plan](docs/heat-sink/PROCUREMENT_PLAN.md). |
+| Fabrication and experimental validation | [Procurement plan](docs/heat-sink/PROCUREMENT_PLAN.md), [drawing checklist](docs/heat-sink/TOLERANCE_STACK.md), [test plan](docs/heat-sink/TEST_PLAN.md). Planning only; no quote, approved lab access, fabricated aluminum or bench data. No private correspondence or unrelated sponsorship commitments published. |
