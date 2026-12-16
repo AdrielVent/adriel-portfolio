@@ -6,7 +6,7 @@
     <title>Heat sink for a 100 W CPU, a case study | Adriel Ventura</title>
     <meta
       name="description"
-      content="Case study: a 15-fin Al-6061 plate-fin heat sink for a 100 W CPU. Requirements, concept trade, MATLAB resistance model, Fusion 360 results, limitations and an untested bench plan."
+      content="Case study: a 15-fin Al-6061 plate-fin heat sink for a 100 W CPU. Requirements, concept trade, MATLAB resistance model, Fusion 360 results, limitations, fabrication readiness and an untested bench plan."
     />
     <link rel="canonical" href="https://adrielvent.github.io/adriel-portfolio/heat-sink.html" />
     <meta property="og:type" content="article" />
@@ -64,7 +64,7 @@
             <div><dt>Design</dt><dd>15-fin plate-fin heat sink, 50&nbsp;mm fan</dd></div>
             <div><dt>Material</dt><dd>Al-6061 / Al-6061-T6</dd></div>
             <div><dt>Tools</dt><dd>MATLAB, Fusion 360, SOLIDWORKS</dd></div>
-            <div><dt>Status</dt><dd>Analytical and simulated thermal results; two plastic demonstration models. No functional aluminum prototype or bench-test result.</dd></div>
+            <div><dt>Status</dt><dd>Analytical and simulated thermal results; two plastic geometry models. Fabrication specification and bench-test plan under review; no functional aluminum prototype or bench-test result.</dd></div>
             <div><dt>Evidence</dt><dd>Coursework analysis, simulation plots and assembly drawing reproduced below.</dd></div>
           </dl>
         </div>
@@ -84,6 +84,7 @@
             <li><a href="#decisions">Decisions and tradeoffs</a></li>
             <li><a href="#analysis">Analysis</a></li>
             <li><a href="#simulation">Simulation and testing</a></li>
+            <li><a href="#fabrication">Fabrication readiness</a></li>
             <li><a href="#results">Results and limitations</a></li>
             <li><a href="#next">What I'd change next</a></li>
           </ol>
@@ -248,9 +249,7 @@
           </figure>
           <div class="note">
             <p>
-              <strong>Not tested yet.</strong> I wrote a bench-test plan but have not run it: a 100&nbsp;W cartridge heater in
-              a 50.8&nbsp;mm block standing in for the CPU, the fan at rated voltage, and Type-K thermocouples logged until
-              steady state. The report budgets $376.92 for test equipment if bought new. Before any lab test, resolve the report's heater and supply rating mismatch with faculty and use approved, compatible equipment.
+              <strong>Not tested yet.</strong> The original report proposes a 100&nbsp;W heater in a 50.8&nbsp;mm CPU surrogate, rated fan voltage and Type-K temperature logging. Its $376.92 test-equipment budget is historical, not a current quotation. The heater and power supply specified there are incompatible at the intended power; a revised concept and a supervised lab review are required before procurement or testing.
             </p>
           </div>
           <div class="table-scroll">
@@ -307,6 +306,51 @@
         </div>
       </section>
 
+      <section class="chapter" id="fabrication" aria-labelledby="fabrication-title">
+        <div class="wrap">
+          <h2 id="fabrication-title">Fabrication readiness</h2>
+          <div class="prose">
+            <p>The next phase is to manufacture one functional aluminum prototype and test the original design, not to claim that the plastic models cooled a CPU. I prepared a preliminary procurement and validation revision in December 2026. A preliminary component quotation has been received; no machining quotation, laboratory approval, component order or physical thermal result is confirmed.</p>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <caption>Preliminary machining specification — not released for production</caption>
+              <thead><tr><th scope="col">Feature</th><th scope="col">Nominal design</th><th scope="col">Release question</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Material / footprint</th><td>6061-T6 candidate; 50.8 &times; 50.8 mm</td><td>Confirm temper and stock allowance against part-only CAD.</td></tr>
+                <tr><th scope="row">Fin array</th><td>15 fins; height 29.29 mm; thickness 1.00 mm; clear gap 2.557 mm</td><td>Tool access, deflection, deburring and measurable tolerances.</td></tr>
+                <tr><th scope="row">Base</th><td>1.00 mm; nominal fin-plus-base height 30.29 mm</td><td>Flatness, contact surface, distortion and mounting loads.</td></tr>
+                <tr><th scope="row">Assembly</th><td>7 mm access notches; 50 mm fan; separate mounting plate</td><td>Verify hole pattern, fastener engagement and stack-up.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose">
+            <p>The nominal channel-depth-to-gap ratio is 29.29 / 2.557 &asymp; 11.45. This is a geometric screening ratio, not a machining-process capability claim. A shop must confirm feasible tooling and tolerances. I requested preliminary pricing for one and two parts and keep any proposed changes separate from the original geometry. A modified part would require updated analysis before comparison.</p>
+          </div>
+          <h3>Component verification and interface materials</h3>
+          <div class="prose">
+            <p>Supplier review confirmed that the original 25 &times; 50 mm stock is too small for the nominal heat-sink envelope. A 63.5 mm square 6061-T6511 bar is a candidate alternative; material substitution, machining allowance and cost require shop review. The proposed 0.508 mm, 3 W/(m K) thermal pad is a reference candidate, not a validated interface.</p>
+            <p>After establishing a repeatable test setup, I plan to compare low-, medium- and high-conductivity interface materials at comparable thickness and controlled contact pressure. Conductivity alone does not establish installed thermal resistance. Sample availability and experimental results are pending.</p>
+          </div>
+          <h3>Electrical design correction</h3>
+          <div class="prose">
+            <p>The historical test BOM pairs a 120 V, 100 W heater with a 0&ndash;30 V, 5 A DC supply. At nominal resistance, R = 120&sup2;/100 = 144 &Omega;; at 30 V it would dissipate only 6.25 W. A preliminary alternative is a matched low-voltage heater assembly rated for a nominal 100 W at 24 V, equivalent resistance 5.76 &Omega; and current 4.17 A. Those are rating-based calculations, not measured heat delivered into the part. Exact heater fit, tolerances, operating temperature, independent thermal cutoff and electrical protection require laboratory approval. No circuit is released for construction.</p>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <caption>Release gates and evidence to collect</caption>
+              <thead><tr><th scope="col">Gate</th><th scope="col">Required evidence</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Fabrication</th><td>Part-only STEP and drawing, material and finish, tolerances, inspection plan, approved quotation</td><td>Pending</td></tr>
+                <tr><th scope="row">Test equipment</th><td>Compatible heater and supply, multichannel calibrated temperature instrumentation, approved independent shutdown and fixture</td><td>Pending</td></tr>
+                <tr><th scope="row">Bench validation</th><td>As-built dimensions and mass, measured power and heat-loss estimate, repeated steady-state trials, uncertainty and comparison with limits</td><td>Not performed</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="meta sources-note">Basis: original <a href="assets/docs/heat-sink-thermal-design-report.pdf">ENGG 114 report</a>, Table 4 and Tables 9&ndash;10; arithmetic and proposed release gates are a subsequent planning revision. See the <a href="https://github.com/AdrielVent/adriel-portfolio/tree/main/docs/heat-sink">engineering planning documents</a> for procurement and verification details.</p>
+        </div>
+      </section>
+
       <section class="chapter" id="results" aria-labelledby="results-title">
         <div class="wrap">
           <h2 id="results-title">Results and limitations</h2>
@@ -360,13 +404,13 @@
         <div class="wrap prose">
           <h2 id="next-title">What I'd change next</h2>
           <ol>
-            <li>Measure the fan's airflow and the pressure drop through the fins, so h is a measured input instead of an assumption.</li>
-            <li>Run the 100&nbsp;W bench test, reading interface temperature first, since the interface decides the 70&nbsp;&deg;C target.</li>
+            <li>Measure installed airflow and pressure drop, and use an appropriate correlation or thermal experiment to estimate the effective convection coefficient with uncertainty.</li>
+            <li>Complete fabrication and laboratory release checks before a supervised bench test. Compare the interface-surrogate temperature and its uncertainty with the original requirements.</li>
             <li>Replace the MATLAB mass with the CAD mass, and fill in the drawing's material, tolerances and title block.</li>
             <li>Add a mesh convergence check to the Fusion 360 study.</li>
           </ol>
           <p><a href="models.html">Inspect the interactive model</a></p>
-          <p><a href="assets/docs/heat-sink-thermal-design-report.pdf">Download the original ENGG 114 design report (PDF, 26 pages)</a></p><p class="meta sources-note">Report §§ I.D, IV–IX and Tables 4–8, 11–12 document the geometry prototypes, DFMA trade, calculations, simulation, BOMs and proposed test plan. The drawings are for design review; calculated and simulated results are not experimental measurements.</p>
+          <p><a href="assets/docs/heat-sink-thermal-design-report.pdf">Download the original ENGG 114 design report (PDF, 26 pages)</a></p><p class="meta sources-note">Report §§ I.D, IV–IX and Tables 4–8, 11–12 document the geometry prototypes, DFMA trade, calculations, simulation, BOMs and proposed test plan. The drawings are for design review; calculated and simulated results are not experimental measurements. The December 2026 fabrication-readiness section is a subsequent planning revision, not a result from the original course report.</p>
         </div>
       </section>
     </main>
