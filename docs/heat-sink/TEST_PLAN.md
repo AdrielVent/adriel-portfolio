@@ -1,6 +1,6 @@
-# Heat sink verification plan — Rev 0, proposed, not executed
+# Heat sink verification plan — Rev 1, proposed, not executed
 
-Date: December 15, 2026. Scope: individual academic 100 W heat sink design; no employer data. See the [case study](../../heat-sink.html), [original ENGG 114 report](../../assets/docs/heat-sink-thermal-design-report.pdf), [procurement plan](PROCUREMENT_PLAN.md) and [drawing checklist](TOLERANCE_STACK.md). The original report is retained unchanged.
+Date: December 16, 2026. Scope: individual academic 100 W heat sink design; no employer data. See the [case study](../../heat-sink.html), [original ENGG 114 report](../../assets/docs/heat-sink-thermal-design-report.pdf), [procurement plan](PROCUREMENT_PLAN.md) and [drawing checklist](TOLERANCE_STACK.md). The original report is retained unchanged.
 
 ## Release prerequisites — all pending
 
@@ -16,10 +16,14 @@ Date: December 15, 2026. Scope: individual academic 100 W heat sink design; no e
 - Define safe test limits, stop rules, power levels, ambient tolerance, steady-state criterion and uncertainty before testing with the supervisor. The historical proposed steady-state criterion was temperature change below 0.5 °C over five minutes; confirm a criterion appropriate to the full fixture. Plan at least three repeats under comparable conditions, recording run IDs and deviations.
 - Report electrical-input-based apparent thermal resistance (T_surrogate − T_inlet)/P_electrical; report heat-sink-path resistance only if heat through the sink is established. Report both with uncertainty where possible. Do not compare a fin temperature or FEA maximum directly to the CPU-interface proxy.
 
+## Optional interface-material comparison (after reference fixture validation)
+
+Compare documented low-, medium- and high-conductivity candidates at comparable installed thickness and controlled contact pressure. Record material ID, nominal and installed thickness, supplier test conditions, interface preparation and repeatability. Randomize or alternate trial order as practical; distinguish bulk conduction from total installed thermal resistance. Compare apparent system resistance and interface temperature difference, not intrinsic conductivity unless a suitable independent measurement method is used. Sample supply and test approval are pending.
+
 ## Proposed acceptance criteria
 
 At the original 100 W heat load and nominal 25 °C inlet ambient, the 85 °C coursework limit corresponds to 0.600 °C/W and the self-imposed 70 °C target to 0.450 °C/W. The 69.85 °C MATLAB prediction assumes zero interface resistance and h = 65 W/(m² K); the 69.775 °C Fusion maximum is a separate quantity. No pass/fail assertion until the measured quantity, heat load and boundary conditions are comparable, with uncertainty considered. If uncertainty overlaps a limit, report the outcome as inconclusive rather than claiming a pass. If a surrogate cannot represent chip temperature, report its result as a surrogate measurement only.
 
 ## Deliverables
 
-Approved drawing and BOM, vendor quote and as-built inspection, actual assembly photos, instrument calibration records, raw timestamped readings, measured power and loss estimates, uncertainty budget, repeatability, comparison against predictions and limits, limitations, and supervisor-reviewed report. No measurements, quotations, purchase commitments or lab approval recorded yet.
+Approved drawing and BOM, vendor quote and as-built inspection, actual assembly photos, instrument calibration records, raw timestamped readings, measured power and loss estimates, uncertainty budget, repeatability, comparison against predictions and limits, limitations, and supervisor-reviewed report. A preliminary component quotation has been received; fabrication quotations, measurements, purchase commitments and lab approval remain pending.
